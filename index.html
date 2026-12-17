@@ -209,6 +209,7 @@ button,.btn{border-radius:999px;border-width:2px}
 @media(prefers-reduced-motion:no-preference){.cala svg{animation:bob 3s ease-in-out infinite alternate}.cala.c2 svg{animation-delay:-1s}.cala.c3 svg{animation-delay:-2s}}
 @keyframes bob{to{transform:translateY(-6px) rotate(3deg)}}
 #mt{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;min-width:0}
+.fz{display:block;font-style:normal;font-weight:600;font-size:.85em;color:#b5179e;margin-top:2px}
 </style>
 </head>
 <body>
@@ -244,6 +245,7 @@ button,.btn{border-radius:999px;border-width:2px}
 
 <section class="band pzband tiles"><div class="wrap">
   <h2>Tu puzle – Dein Puzzle</h2>
+  <p id="pzfz" class="fz"></p>
   <p>Jeder Stempel bringt dir ein Puzzleteil. Tippe unten auf ein Teil und dann auf die passende Stelle im Bild. <span id="pzbonus">Das letzte Teil gibt es für die ausgefüllte Selbsteinschätzung weiter unten.</span></p>
   <div class="pzgrid">
     <div id="board"></div>
@@ -1203,9 +1205,237 @@ document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="
  <rect x="268" y="110" width="70" height="40" fill="#f6efe2"/><path d="M262 112l41-24 41 24Z" fill="#bc4749"/><rect x="296" y="126" width="14" height="24" fill="#6b4226"/><rect x="274" y="120" width="14" height="10" fill="#8ecae6"/><rect x="318" y="120" width="14" height="10" fill="#8ecae6"/><path d="M303 88V70" stroke="#264653" stroke-width="2"/><path d="M303 70h14v8h-14Z" fill="#d62828"/><path d="M303 74h14" stroke="#fff" stroke-width="2"/>
  <g transform="translate(90 140)"><ellipse cx="0" cy="0" rx="24" ry="13" fill="#fff8ee"/><rect x="14" y="-38" width="10" height="36" rx="5" fill="#fff8ee"/><ellipse cx="22" cy="-40" rx="10" ry="7" fill="#fff8ee"/><path d="M16-48l2-8 4 7M24-48l3-8 3 8" fill="#fff8ee" stroke="#fff8ee" stroke-width="2"/><circle cx="25" cy="-41" r="1.6" fill="#264653"/><path d="M-16 8v20M-6 10v20M8 10v20M18 8v20" stroke="#fff8ee" stroke-width="5" stroke-linecap="round"/><path d="M12-20h14v6H12Z" fill="#e63946"/></g>
 </symbol>
+
+<linearGradient id="gp-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1d4d"/><stop offset=".7" stop-color="#3a2a7a"/><stop offset="1" stop-color="#7a3a8a"/></linearGradient>
+<linearGradient id="gp-sunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5e62"/><stop offset=".55" stop-color="#ff9966"/><stop offset="1" stop-color="#ffd27f"/></linearGradient>
+<linearGradient id="gp-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe259"/><stop offset="1" stop-color="#ffa751"/></linearGradient>
+<radialGradient id="gp-glow"><stop offset="0" stop-color="#fff6b0"/><stop offset=".4" stop-color="#ffd34d" stop-opacity=".8"/><stop offset="1" stop-color="#ffd34d" stop-opacity="0"/></radialGradient>
+<radialGradient id="gp-fire"><stop offset="0" stop-color="#fff3a0"/><stop offset=".5" stop-color="#ff9a1f"/><stop offset="1" stop-color="#e63946"/></radialGradient>
+
+<!-- Feria de Abril: Farolillos und Casetas -->
+<symbol id="pz-hola" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="url(#gp-night)"/>
+ ${[...Array(30)].map((_,i)=>`<circle cx="${(i*137)%400}" cy="${(i*53)%70}" r="${i%3?1:1.6}" fill="#fff" opacity=".8"/>`).join('')}
+ ${[0,1,2,3].map(k=>`<rect x="${k*100+6}" y="92" width="88" height="80" fill="#fff"/>${[0,1,2,3,4,5].map(j=>`<rect x="${k*100+6+j*15}" y="92" width="7.5" height="80" fill="${['#e63946','#2a9d8f','#e63946','#3a7bd5'][k]}"/>`).join('')}<path d="M${k*100} 94 ${k*100+50} 66 ${k*100+100} 94Z" fill="${['#e63946','#2a9d8f','#e63946','#3a7bd5'][k]}"/><path d="M${k*100} 94h100" stroke="#fff" stroke-width="4"/>${[0,1,2,3,4,5,6].map(j=>`<path d="M${k*100+j*14+4} 96q7 10 14 0" fill="#fff"/>`).join('')}`).join('')}
+ <rect y="172" width="400" height="28" fill="#e9b872"/><path d="M0 178h400" stroke="#d79f55" stroke-width="2"/>
+ ${[24,52,82].map((y,r)=>`<path d="M-10 ${y}Q200 ${y+34} 410 ${y}" stroke="#ffeeb0" stroke-width="1.2" fill="none"/>`+[...Array(11)].map((_,i)=>{const x=10+i*38+r*12,t=x/400,yy=y+34*2*t*(1-t)*1+ (r?0:0);return `<g transform="translate(${x} ${yy+4})"><circle r="9" fill="${['#ff4d6d','#ffd60a','#06d6a0','#fff','#4cc9f0'][(i+r)%5]}"/>${[0,1,2,3].map(d=>`<circle cx="${[-4,3,-1,4][d]}" cy="${[-3,-4,4,2][d]}" r="1.8" fill="${(i+r)%5===3?'#e63946':'#fff'}"/>`).join('')}<circle r="14" fill="url(#gp-glow)" opacity=".5"/></g>`}).join('')).join('')}
+</symbol>
+
+<!-- Día de Muertos: Ofrenda -->
+<symbol id="pz-mi-mundo" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="#3b1c4a"/>
+ ${[...Array(8)].map((_,i)=>`<path d="M${i*50} 0h50v30l-6 6-6-6-7 6-6-6-7 6-6-6-6 6-6-6Z" fill="${['#ff006e','#fb5607','#ffbe0b','#3a86ff','#8338ec','#06d6a0','#ff006e','#ffbe0b'][i]}"/><circle cx="${i*50+25}" cy="14" r="6" fill="#3b1c4a"/><path d="M${i*50+12} 22h26" stroke="#3b1c4a" stroke-width="2" stroke-dasharray="3 3"/>`).join('')}
+ <rect x="60" y="140" width="280" height="60" fill="#7b2cbf"/><rect x="90" y="108" width="220" height="34" fill="#9d4edd"/><rect x="120" y="80" width="160" height="30" fill="#c77dff"/>
+ <path d="M60 140h280M90 108h220M120 80h160" stroke="#ffbe0b" stroke-width="3"/>
+ <g transform="translate(200 62)"><ellipse rx="22" ry="20" fill="#fff"/><ellipse cx="0" cy="16" rx="13" ry="8" fill="#fff"/><circle cx="-8" cy="-2" r="6" fill="#06d6a0"/><circle cx="8" cy="-2" r="6" fill="#ff006e"/><path d="M-2 8l2-5 2 5Z" fill="#3b1c4a"/><path d="M-8 16h16M-4 13v6M0 13v6M4 13v6" stroke="#3b1c4a" stroke-width="1.5"/><path d="M-6-16c3-5 9-5 12 0" stroke="#ffbe0b" stroke-width="3" fill="none"/></g>
+ ${[[140,100],[260,100],[105,132],[295,132],[80,166],[320,166]].map(([x,y],i)=>`<rect x="${x-4}" y="${y-22}" width="8" height="22" fill="#fff4d6"/><ellipse cx="${x}" cy="${y-30}" rx="4" ry="8" fill="url(#gp-fire)"/><circle cx="${x}" cy="${y-28}" r="14" fill="url(#gp-glow)" opacity=".5"/>`).join('')}
+ ${[[160,104],[240,104],[130,136],[270,136],[180,136],[220,136],[120,170],[280,170],[200,170],[160,170],[240,170]].map(([x,y],i)=>`<g transform="translate(${x} ${y-4})">${[0,1,2,3,4,5,6,7].map(a=>`<ellipse cx="0" cy="-5" rx="3.5" ry="6" fill="${i%2?'#ff9f1c':'#ffbf00'}" transform="rotate(${a*45})"/>`).join('')}<circle r="3.5" fill="#e85d04"/></g>`).join('')}
+ <g transform="translate(200 128)"><ellipse rx="16" ry="9" fill="#d4a373"/><path d="M-10-4l20 6M-10 2l20-6" stroke="#bc8a5f" stroke-width="3"/><circle cy="-7" r="4" fill="#bc8a5f"/></g>
+</symbol>
+
+<!-- Las Fallas: Ninot und Feuerwerk -->
+<symbol id="pz-el-barrio" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="url(#gp-night)"/>
+ ${[[70,50,'#ff006e'],[330,40,'#ffd60a'],[260,70,'#06d6a0'],[130,30,'#4cc9f0']].map(([x,y,c])=>`<g transform="translate(${x} ${y})">${[...Array(16)].map((_,a)=>`<path d="M0 0L${(28*Math.cos(a*Math.PI/8)).toFixed(1)} ${(28*Math.sin(a*Math.PI/8)).toFixed(1)}" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 4"/><circle cx="${(30*Math.cos(a*Math.PI/8)).toFixed(1)}" cy="${(30*Math.sin(a*Math.PI/8)).toFixed(1)}" r="2" fill="${c}"/>`).join('')}<circle r="22" fill="${c}" opacity=".12"/></g>`).join('')}
+ <path d="M0 200V150l20-6v-20h16v14l20-4v-30h18v26l26-6v56Z" fill="#1b1442"/><path d="M300 200v-60l18-4v-30h20v26l22-6v-20h14v18l26-6v82Z" fill="#1b1442"/>
+ <path d="M150 200l10-40h80l10 40Z" fill="#8338ec"/><path d="M160 160h80" stroke="#ffbe0b" stroke-width="4"/>
+ <path d="M170 160c-6-30 0-60 30-70 30 10 36 40 30 70Z" fill="#ff006e"/><path d="M178 120h44" stroke="#ffbe0b" stroke-width="5"/>
+ <circle cx="200" cy="72" r="22" fill="#ffd6a5"/><path d="M176 66q24-36 48 0" fill="#3a86ff"/><path d="M174 66h52" stroke="#3a86ff" stroke-width="6"/><circle cx="192" cy="72" r="3" fill="#222"/><circle cx="208" cy="72" r="3" fill="#222"/><path d="M190 82q10 9 20 0" stroke="#c1121f" stroke-width="3" fill="none"/><circle cx="186" cy="80" r="4" fill="#ff8fab"/><circle cx="214" cy="80" r="4" fill="#ff8fab"/>
+ <path d="M174 110l-30-24M226 110l30-30" stroke="#ff006e" stroke-width="10" stroke-linecap="round"/><circle cx="142" cy="84" r="7" fill="#ffd6a5"/><circle cx="258" cy="78" r="7" fill="#ffd6a5"/><path d="M258 78l6-24" stroke="#ffbe0b" stroke-width="3"/><path d="M256 52l8-10 8 10Z" fill="#06d6a0"/>
+ <text x="200" y="190" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="14" fill="#ffbe0b">FALLAS</text>
+</symbol>
+
+<!-- Castells: Menschentürme -->
+<symbol id="pz-mi-colegio" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="url(#g-sky)"/>
+ <path d="M0 200V60h60v-14h10v14h40V200Z" fill="#e9c89b"/><path d="M290 200V70h110V200Z" fill="#f1d3a8"/>
+ ${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${12+c*32}" y="${74+r*30}" width="14" height="20" rx="7" fill="#7a5c3e"/><rect x="${300+c*34}" y="${84+r*28}" width="14" height="18" fill="#7a5c3e"/><rect x="${296+c*34}" y="${100+r*28}" width="22" height="4" fill="#b08968"/>`).join('')).join('')}
+ <rect y="180" width="400" height="20" fill="#c9ab83"/>
+ ${(()=>{const rows=[[6,184],[4,152],[3,122],[2,94],[1,68],[1,44]];let o='';rows.forEach(([n,y],ri)=>{for(let i=0;i<n;i++){const x=200+(i-(n-1)/2)*24;const shirt=ri%2?'#c1121f':'#e63946';o+=`<g transform="translate(${x} ${y})"><rect x="-9" y="-28" width="18" height="22" rx="5" fill="${ri===5?'#ffbe0b':shirt}"/><rect x="-9" y="-10" width="18" height="5" fill="#111"/><circle cy="-34" r="${ri===5?5:6}" fill="#e0ac69"/>${ri<5?`<path d="M-8 -6v12M8 -6v12" stroke="#fff" stroke-width="5"/>`:''}</g>`}});return o})()}
+ <path d="M196 4l4 8 4-8" stroke="#ffbe0b" stroke-width="3" fill="none"/>
+ ${[[40,180],[70,186],[330,182],[360,186],[110,188],[290,188]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle cy="-30" r="6" fill="#c68642"/><rect x="-8" y="-24" width="16" height="22" rx="5" fill="#457b9d"/><path d="M-8-20l-8-14M8-20l8-14" stroke="#457b9d" stroke-width="4" stroke-linecap="round"/></g>`).join('')}
+</symbol>
+
+<!-- Reyes Magos: drei Kronen und Stern -->
+<symbol id="pz-mi-habitacion" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="url(#gp-night)"/>
+ ${[...Array(40)].map((_,i)=>`<circle cx="${(i*97)%400}" cy="${(i*41)%120}" r="${i%4?0.9:1.6}" fill="#fff"/>`).join('')}
+ <g transform="translate(330 40)"><circle r="30" fill="url(#gp-glow)"/><path d="M0-18 4-4 18 0 4 4 0 18-4 4-18 0-4-4Z" fill="#fff6b0"/><path d="M0 18 -60 150" stroke="#fff6b0" stroke-width="2" opacity=".4"/></g>
+ <path d="M0 170q100-30 200-6t200-10V200H0Z" fill="#c9a66b"/><path d="M0 182q120-16 240 0t160 0V200H0Z" fill="#b08455"/>
+ ${[[90,'#e63946','#ffd60a'],[180,'#3a86ff','#ffd60a'],[270,'#2a9d8f','#ffd60a']].map(([x,c,g],i)=>`<g transform="translate(${x} 160)"><path d="M-34 0q-4-34 10-44 18-8 40 0 16 10 12 44Z" fill="#5c3d2e"/><path d="M14-40q14-26 10-50l8-4 4 10-8 6q4 22-6 40Z" fill="#5c3d2e"/><path d="M-26 0v22M-14 0v22M8 0v22M20 0v22" stroke="#5c3d2e" stroke-width="5"/><path d="M-20-44q0-26 18-30 18 4 18 30Z" fill="${c}"/><path d="M-20-44h36" stroke="${g}" stroke-width="3"/><circle cx="-2" cy="-82" r="8" fill="${['#e0ac69','#8d5524','#f1c27d'][i]}"/><path d="M-11-88l3-12 5 7 3-9 3 9 5-7 3 12Z" fill="${g}"/><circle cx="-2" cy="-92" r="2" fill="${c}"/></g>`).join('')}
+</symbol>
+
+<!-- Piñata -->
+<symbol id="pz-el-cumpleanos" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="#fff1e6"/>
+ ${[...Array(10)].map((_,i)=>`<path d="M${i*40} 0h40l-20 22Z" fill="${['#ff006e','#ffbe0b','#06d6a0','#3a86ff','#8338ec'][i%5]}"/>`).join('')}
+ <path d="M200 0v40" stroke="#6b4226" stroke-width="2"/>
+ <g transform="translate(200 96)">${[0,1,2,3,4,5,6].map(a=>`<path d="M-12-14 0-70 12-14Z" fill="${['#ff006e','#ffbe0b','#06d6a0','#3a86ff','#8338ec','#fb5607','#ff006e'][a]}" transform="rotate(${a*360/7})"/>`).join('')}${[0,1,2,3,4,5,6].map(a=>`<path d="M-4-66 0-90 4-66Z" fill="${['#ffbe0b','#06d6a0','#3a86ff','#8338ec','#fb5607','#ff006e','#06d6a0'][a]}" transform="rotate(${a*360/7})"/>`).join('')}<circle r="26" fill="#ffd166"/>${[0,1,2,3,4].map(k=>`<circle r="${24-k*5}" fill="none" stroke="${['#ff006e','#06d6a0','#3a86ff','#8338ec','#fb5607'][k]}" stroke-width="3"/>`).join('')}</g>
+ ${[...Array(22)].map((_,i)=>`<rect x="${60+(i*61)%280}" y="${140+(i*23)%50}" width="8" height="5" rx="2" fill="${['#ff006e','#ffbe0b','#06d6a0','#3a86ff','#8338ec'][i%5]}" transform="rotate(${i*37} ${64+(i*61)%280} ${142+(i*23)%50})"/>`).join('')}
+ <path d="M40 200l50-90" stroke="#8c5e3c" stroke-width="7" stroke-linecap="round"/><path d="M84 120l10-16" stroke="#ff006e" stroke-width="7" stroke-linecap="round" stroke-dasharray="4 4"/>
+ <g transform="translate(340 130)"><ellipse rx="22" ry="16" fill="#ff006e"/><path d="M-22 0q22 10 44 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M0 16v20" stroke="#555"/></g><g transform="translate(366 110)"><ellipse rx="16" ry="20" fill="#3a86ff"/><path d="M0 20v40" stroke="#555"/></g>
+</symbol>
+
+<!-- Traje de flamenca -->
+<symbol id="pz-la-ropa" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="url(#gp-sunset)"/>
+ <g opacity=".25">${[...Array(12)].map((_,i)=>`<path d="M${i*36} 200V120q18-26 36 0V200" fill="#fff"/>`).join('')}</g>
+ <g transform="translate(200 24) scale(.86)">
+  <path d="M-30 96q30-10 60 0l10 40h-80Z" fill="#e63946"/>
+  ${[0,1,2].map(k=>{const y=128+k*24,w=50+k*24;return `<path d="M${-w} ${y+26}q${w/4} -6 ${w/2} 0t${w/2} 0 ${w/2} 0 ${w/2} 0L${w-12} ${y}H${-w+12}Z" fill="#e63946"/><path d="M${-w} ${y+26}q${w/4} -6 ${w/2} 0t${w/2} 0 ${w/2} 0 ${w/2} 0" stroke="#fff" stroke-width="4" fill="none"/>`}).join('')}
+  ${[...Array(30)].map((_,i)=>{const y=104+(i*23)%90,hw=26+(y-100)*.55;return `<circle cx="${(-hw+((i*37)%100)/100*2*hw).toFixed(1)}" cy="${y}" r="3" fill="#fff"/>`}).join('')}
+  <path d="M-22 60h44l8 40h-60Z" fill="#e63946"/>${[[-12,72],[6,66],[12,86],[-6,90]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`).join('')}
+  <path d="M-28 62q-40 0-46-40" stroke="#e0ac69" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M26 62q24 10 34-16" stroke="#e0ac69" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <g transform="translate(-76 16) rotate(-30)">${[...Array(9)].map((_,i)=>`<path d="M0 0L${(30*Math.cos((-160+i*17.5)*Math.PI/180)).toFixed(1)} ${(30*Math.sin((-160+i*17.5)*Math.PI/180)).toFixed(1)}" stroke="${i%2?'#ffbe0b':'#3a86ff'}" stroke-width="7"/>`).join('')}</g>
+  <circle cy="40" r="16" fill="#e0ac69"/><path d="M-17 38q0-24 17-24t17 24q-6-12-17-12t-17 12Z" fill="#1b1b1b"/><circle cx="12" cy="20" r="9" fill="#1b1b1b"/>
+  <g transform="translate(-10 22)">${[0,1,2,3,4].map(a=>`<ellipse cy="-5" rx="3.5" ry="6" fill="#ff006e" transform="rotate(${a*72})"/>`).join('')}<circle r="3" fill="#ffbe0b"/></g>
+  <circle cx="16" cy="46" r="3" fill="#ffd60a"/>
+ </g>
+ <path d="M30 60q20-30 40 0t40 0M290 60q20-30 40 0t40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>
+</symbol>
+
+<!-- La Tomatina -->
+<symbol id="pz-b2-vacaciones" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="#ffe8d6"/>
+ <path d="M0 200V40h70v20h50V30h60v30h40V20h80v40h40V36h60v164Z" fill="#f4d6b0"/>${[...Array(10)].map((_,i)=>`<rect x="${14+i*40}" y="${70+(i%2)*10}" width="16" height="22" fill="#9c6644"/><rect x="${10+i*40}" y="${92+(i%2)*10}" width="24" height="4" fill="#6b4226"/>`).join('')}
+ <path d="M0 150q50-16 100 0t100 0 100 0 100 0V200H0Z" fill="#d62828"/><path d="M0 165q60-12 120 0t140 0 140 0V200H0Z" fill="#9d0208"/>
+ ${[...Array(14)].map((_,i)=>{const x=20+i*28,y=150-(i%3)*6;return `<g transform="translate(${x} ${y})"><circle cy="-30" r="8" fill="${['#e0ac69','#8d5524','#f1c27d','#c68642'][i%4]}"/><rect x="-9" y="-22" width="18" height="24" rx="6" fill="#fff"/><path d="M-9-18q9 14 18 0" fill="#d62828" opacity=".8"/>${i%2?`<path d="M8-18l12-20" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`:''}</g>`}).join('')}
+ ${[...Array(24)].map((_,i)=>{const x=(i*73)%400,y=20+(i*31)%100;return `<g transform="translate(${x} ${y})"><circle r="${5+i%3*2}" fill="#e63946"/><path d="M-3-${5+i%3*2}l3 3 3-3" stroke="#2d6a4f" stroke-width="2" fill="none"/><path d="M${8+i%3*2} 0h12" stroke="#e63946" stroke-width="2" opacity=".5"/></g>`}).join('')}
+ ${[...Array(10)].map((_,i)=>`<circle cx="${(i*91)%400}" cy="${110+(i*13)%40}" r="${3+i%3}" fill="#e63946" opacity=".7"/>`).join('')}
+</symbol>
+
+<!-- San Fermín: Pañuelos und Chupinazo -->
+<symbol id="pz-b2-dia-a-dia" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="url(#g-sky)"/>
+ <rect x="80" y="10" width="240" height="190" fill="#e9c46a"/><path d="M80 10h240" stroke="#bc6c25" stroke-width="6"/>
+ ${[0,1].map(r=>[0,1,2,3].map(c=>`<rect x="${100+c*56}" y="${30+r*62}" width="30" height="40" fill="#264653"/><rect x="${94+c*56}" y="${70+r*62}" width="42" height="5" fill="#333"/>${[0,1,2,3,4].map(k=>`<path d="M${96+c*56+k*9} ${75+r*62}v-12" stroke="#333" stroke-width="1.5"/>`).join('')}<path d="M${98+c*56} ${62+r*62}q17 16 34 0" fill="#d62828"/>`).join('')).join('')}
+ <path d="M0 200V60h80v140ZM320 200V70h80v130Z" fill="#f4a261"/>
+ <path d="M200 0v-10" />
+ <g transform="translate(200 40)"><path d="M0 0l-4 18h8Z" fill="#d62828"/><circle r="40" fill="url(#gp-glow)" opacity=".7"/>${[...Array(12)].map((_,a)=>`<path d="M0 0L${(24*Math.cos(a*Math.PI/6)).toFixed(1)} ${(24*Math.sin(a*Math.PI/6)).toFixed(1)}" stroke="#fff" stroke-width="2"/>`).join('')}</g>
+ <rect y="160" width="400" height="40" fill="#fff"/>
+ ${[...Array(16)].map((_,i)=>{const x=12+i*25,y=178+(i%2)*6;return `<g transform="translate(${x} ${y})"><circle cy="-18" r="7" fill="${['#e0ac69','#f1c27d','#8d5524','#c68642'][i%4]}"/><path d="M-7-12l7 8 7-8Z" fill="#d62828"/><rect x="-8" y="-12" width="16" height="22" rx="5" fill="#fff" stroke="#ddd"/><path d="M-8-4h16" stroke="#d62828" stroke-width="3"/><path d="M${i%2?6:-6}-10l${i%2?10:-10}-22" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M${i%2?16:-16}-34l${i%2?6:-6} -8 4 10Z" fill="#d62828"/></g>`}).join('')}
+</symbol>
+
+<!-- Nochevieja: 12 uvas -->
+<symbol id="pz-b2-alimentos" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="url(#gp-night)"/>
+ ${[[60,40,'#ffbe0b'],[340,50,'#ff006e'],[300,20,'#4cc9f0']].map(([x,y,c])=>`<g transform="translate(${x} ${y})">${[...Array(12)].map((_,a)=>`<circle cx="${(20*Math.cos(a*Math.PI/6)).toFixed(1)}" cy="${(20*Math.sin(a*Math.PI/6)).toFixed(1)}" r="2" fill="${c}"/>`).join('')}</g>`).join('')}
+ <rect x="150" y="40" width="100" height="160" fill="#c96f53"/><path d="M140 40h120l-10-14H150Z" fill="#8c3b2a"/><rect x="190" y="6" width="20" height="22" fill="#8c3b2a"/><circle cx="200" cy="4" r="6" fill="#ffd60a"/>
+ <circle cx="200" cy="80" r="30" fill="#fff8e1" stroke="#3d2b1f" stroke-width="4"/>${[...Array(12)].map((_,a)=>`<path d="M${(200+24*Math.cos(a*Math.PI/6)).toFixed(1)} ${(80+24*Math.sin(a*Math.PI/6)).toFixed(1)}L${(200+28*Math.cos(a*Math.PI/6)).toFixed(1)} ${(80+28*Math.sin(a*Math.PI/6)).toFixed(1)}" stroke="#3d2b1f" stroke-width="2"/>`).join('')}<path d="M200 80V58M200 80v-18" stroke="#3d2b1f" stroke-width="3" stroke-linecap="round"/>
+ ${[0,1,2].map(r=>[0,1].map(c=>`<rect x="${166+c*44}" y="${124+r*26}" width="24" height="16" fill="#fff3b0"/>`).join('')).join('')}
+ <path d="M0 200v-30h150v30ZM250 200v-30h150v30Z" fill="#14123a"/>
+ <g transform="translate(80 140)"><path d="M-6-40q6-10 12 0" stroke="#2d6a4f" stroke-width="3" fill="none"/>${[[0,-30],[-8,-22],[8,-22],[-14,-12],[0,-12],[14,-12],[-8,-2],[8,-2],[0,8],[-16,-28],[16,-28],[0,-40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#7cb518"/><circle cx="${x-2}" cy="${y-2}" r="2" fill="#fff" opacity=".6"/>`).join('')}</g>
+ <g transform="translate(320 140)"><path d="M-14-44h28l-4 34h-20Z" fill="#ffd60a" opacity=".5" stroke="#ffe8a3" stroke-width="2"/><path d="M0-10v30M-10 20h20" stroke="#ffe8a3" stroke-width="3"/><path d="M-12-34h24" stroke="#ffd60a" stroke-width="6" opacity=".8"/><circle cx="-4" cy="-40" r="1.5" fill="#fff"/><circle cx="4" cy="-46" r="1.5" fill="#fff"/></g>
+ ${[...Array(20)].map((_,i)=>`<rect x="${(i*67)%400}" y="${(i*29)%180}" width="5" height="3" fill="${['#ff006e','#ffbe0b','#06d6a0','#4cc9f0'][i%4]}" transform="rotate(${i*40} ${(i*67)%400} ${(i*29)%180})"/>`).join('')}
+</symbol>
+
+<!-- Rapa Nui: Moai am Meer -->
+<symbol id="pz-b2-chile" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="url(#gp-sunset)"/><circle cx="300" cy="110" r="40" fill="#ffe66d"/>
+ <rect y="120" width="400" height="40" fill="#2a6f97"/>${[...Array(8)].map((_,i)=>`<path d="M${250+i*14} ${126+i*4}h${40-i*4}" stroke="#ffe66d" stroke-width="2" opacity=".7"/>`).join('')}
+ <path d="M0 150q100-20 200 0t200 0V200H0Z" fill="#6a994e"/><path d="M0 170q120-14 240 0t160 0V200H0Z" fill="#386641"/>
+ <rect x="40" y="148" width="250" height="12" fill="#7f7f7f"/>
+ ${[60,110,160,210,255].map((x,i)=>{const h=[86,96,80,92,84][i];return `<g transform="translate(${x} 148)"><path d="M-14 0v-${h-30}q0-30 14-30t14 30v${h-30}Z" fill="#4a4e69"/><path d="M-14-${h-24}h28" stroke="#22223b" stroke-width="6"/><path d="M-4-${h-38}l4 18h-6" stroke="#22223b" stroke-width="3" fill="none"/><path d="M-8-${h-58}h16" stroke="#22223b" stroke-width="3"/>${i===1||i===3?`<rect x="-12" y="-${h+6}" width="24" height="10" rx="4" fill="#bc4749"/>`:''}</g>`}).join('')}
+ <path d="M360 160c-2-30 4-60 10-80M370 80q-20-6-30 6M370 80q16-12 28 0M370 80q-10-16-26-14M370 80q20-4 26 12" stroke="#2d6a4f" stroke-width="4" fill="none" stroke-linecap="round"/>
+</symbol>
+
+<!-- Fiestas Patrias Chile: Volantines und Cueca -->
+<symbol id="pz-b2-santiago" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="url(#g-sky)"/>
+ <path d="M0 140 50 80l40 30 50-60 50 40 50-50 60 60 40-30 60 40v80H0Z" fill="#8d99ae"/><path d="M134 58l16-8 14 10-8 4-8-4ZM236 42l14-6 14 8-8 4Z" fill="#fff"/>
+ <rect y="150" width="400" height="50" fill="#80b918"/>
+ ${[[70,40,'#e63946','#fff'],[130,24,'#3a86ff','#ffbe0b'],[330,30,'#ffbe0b','#e63946'],[270,56,'#06d6a0','#8338ec']].map(([x,y,c1,c2],i)=>`<g transform="translate(${x} ${y}) rotate(${i*10-12})"><path d="M0-16 14 0 0 18-14 0Z" fill="${c1}"/><path d="M0-16V18M-14 0h28" stroke="${c2}" stroke-width="2"/><path d="M0 18q-6 14 4 24t-2 26" stroke="#333" stroke-width="1" fill="none"/></g><path d="M${x} ${y+18}L${[140,180,240,200][i]} 190" stroke="#555" stroke-width=".6"/>`).join('')}
+ <g transform="translate(150 178)"><circle cy="-58" r="8" fill="#e0ac69"/><ellipse cy="-66" rx="16" ry="4" fill="#3d2b1f"/><rect x="-6" y="-70" width="12" height="6" fill="#3d2b1f"/><rect x="-9" y="-50" width="18" height="26" fill="#fff"/><path d="M-12-50l12 22 12-22" fill="#e63946" opacity=".9"/><path d="M-6-24v24M6-24v24" stroke="#3d2b1f" stroke-width="6"/><path d="M9-46l18-14" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M26-62l8-6 2 8Z" fill="#fff"/></g>
+ <g transform="translate(240 178)"><circle cy="-58" r="8" fill="#c68642"/><path d="M-8-60q8-14 16 0v8h-16Z" fill="#1b1b1b"/><rect x="-8" y="-50" width="16" height="18" fill="#3a86ff"/><path d="M-8-32-24 0h48L8-32Z" fill="#3a86ff"/>${[...Array(8)].map((_,i)=>`<circle cx="${-14+i*4}" cy="${-14+(i%2)*6}" r="2" fill="#fff"/>`).join('')}<path d="M-8-46l-18-14" stroke="#c68642" stroke-width="4" stroke-linecap="round"/><path d="M-28-62l-8-6-2 8Z" fill="#fff"/></g>
+ <g transform="translate(60 150)"><path d="M0 0v-40" stroke="#555" stroke-width="2"/><rect y="-40" width="26" height="16" fill="#fff"/><rect y="-32" width="26" height="8" fill="#d62828"/><rect y="-40" width="9" height="8" fill="#0033a0"/></g>
+</symbol>
+
+<!-- Sant Jordi: Bücher und Rosen -->
+<symbol id="pz-b2-internet" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="#ffe5ec"/>
+ ${[...Array(9)].map((_,i)=>`<rect x="${i*46-6}" y="0" width="40" height="200" fill="${i%2?'#ffd60a':'#e63946'}" opacity=".18"/>`).join('')}
+ <rect x="20" y="150" width="360" height="12" fill="#8c5e3c"/><rect x="30" y="162" width="10" height="38" fill="#6b4226"/><rect x="360" y="162" width="10" height="38" fill="#6b4226"/>
+ ${[[40,'#3a86ff',70],[64,'#8338ec',56],[84,'#06d6a0',80],[108,'#fb5607',62],[128,'#ffbe0b',74],[150,'#264653',58]].map(([x,c,h])=>`<rect x="${x}" y="${150-h}" width="${x===150?20:18}" height="${h}" fill="${c}"/><path d="M${x+3} ${150-h+10}h12M${x+3} ${150-h+14}h12" stroke="#fff" stroke-width="1.5" opacity=".7"/>`).join('')}
+ <g transform="translate(240 150)"><rect x="-40" y="-14" width="80" height="14" fill="#2a9d8f"/><rect x="-34" y="-26" width="68" height="12" fill="#e76f51"/><rect x="-38" y="-38" width="76" height="12" fill="#3a86ff"/></g>
+ ${[[230,40],[262,30],[294,46]].map(([x,y],i)=>`<path d="M${x} ${y+10}q${-10+i*10} 50 ${20-i*10} 74" stroke="#2d6a4f" stroke-width="3" fill="none"/><path d="M${x+2} ${y+40}q-14-6-18 4 12 4 18-4Z" fill="#40916c"/><g transform="translate(${x} ${y})"><circle r="13" fill="#c1121f"/><path d="M-8-2q8-10 16 0M-6 4q6-8 12 0M-4-6q4-4 8 0" stroke="#780000" stroke-width="2" fill="none"/></g>`).join('')}
+ <g transform="translate(340 70)"><path d="M-20 20q-6-26 14-34 20-6 30 10 10 18-8 30Z" fill="#40916c"/><path d="M-6-14l-6-16 12 8ZM8-18l4-16 6 14Z" fill="#2d6a4f"/><circle cx="12" cy="-4" r="3" fill="#fff"/><circle cx="13" cy="-4" r="1.5" fill="#111"/><path d="M22 6q8 2 10-4" stroke="#ff6b6b" stroke-width="3" fill="none"/><path d="M-16 4l-16-10 6 16Z" fill="#95d5b2"/></g>
+</symbol>
+
+<!-- Mariachi -->
+<symbol id="pz-b3-mexico" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="#ff006e"/>
+ ${[...Array(8)].map((_,i)=>`<path d="M${i*50} 0h50v34l-25 10-25-10Z" fill="${['#ffbe0b','#06d6a0','#3a86ff','#fb5607'][i%4]}"/><path d="M${i*50+15} 16l10-8 10 8-10 8Z" fill="#ff006e"/>`).join('')}
+ <circle cx="200" cy="120" r="110" fill="#ff4d94" opacity=".5"/>
+ <g transform="translate(200 108)"><ellipse rx="110" ry="22" fill="#1b1b1b"/><ellipse rx="96" ry="16" fill="#2b2b2b"/>${[...Array(18)].map((_,i)=>`<circle cx="${(100*Math.cos(i*Math.PI/9)).toFixed(1)}" cy="${(19*Math.sin(i*Math.PI/9)).toFixed(1)}" r="2.5" fill="#ffd60a"/>`).join('')}<path d="M-34 0q0-56 34-56t34 56Z" fill="#1b1b1b"/><path d="M-32-10q32 8 64 0" stroke="#ffd60a" stroke-width="5" fill="none"/><path d="M-26-30q26 6 52 0" stroke="#ffd60a" stroke-width="2" fill="none" stroke-dasharray="4 3"/></g>
+ <g transform="translate(76 160) rotate(-25)"><ellipse rx="34" ry="28" fill="#c97b3a"/><circle r="9" fill="#5c3d2e"/><rect x="28" y="-5" width="70" height="10" fill="#5c3d2e"/><rect x="92" y="-8" width="16" height="16" rx="3" fill="#3d2b1f"/><path d="M-6 0h110" stroke="#fff" stroke-width=".8"/></g>
+ <g transform="translate(320 150) rotate(20)"><path d="M-50 0h60" stroke="#ffd60a" stroke-width="8" stroke-linecap="round"/><path d="M10-10l34-10v40l-34-10Z" fill="#ffd60a"/><rect x="-30" y="-14" width="6" height="10" fill="#ffbe0b"/><rect x="-20" y="-14" width="6" height="10" fill="#ffbe0b"/><rect x="-10" y="-14" width="6" height="10" fill="#ffbe0b"/></g>
+ <g fill="#fff">${[[150,170],[250,176],[180,40],[300,60],[100,60]].map(([x,y])=>`<text x="${x}" y="${y}" font-size="22">♪</text>`).join('')}</g>
+</symbol>
+
+<!-- Noche de San Juan: Feuer am Strand -->
+<symbol id="pz-b3-anecdotas" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="url(#gp-night)"/>
+ ${[...Array(40)].map((_,i)=>`<circle cx="${(i*89)%400}" cy="${(i*37)%100}" r="${i%5?0.8:1.6}" fill="#fff"/>`).join('')}
+ <circle cx="70" cy="40" r="18" fill="#fff6d5"/>
+ <rect y="110" width="400" height="40" fill="#1d3557"/><path d="M0 116h400M0 126h400" stroke="#457b9d" stroke-width="1" opacity=".6"/>
+ <path d="M0 140q100-14 200 0t200 0V200H0Z" fill="#c9a66b"/>
+ <g transform="translate(200 168)"><circle cy="-30" r="70" fill="url(#gp-glow)" opacity=".7"/><path d="M-30 0l30-14 30 14M-24 4l24-26 24 26" stroke="#5c3d2e" stroke-width="5"/><path d="M-26 0q-6-40 14-60 0 20 12 10 4-24 18-30-6 26 8 40 4 22-6 40Z" fill="url(#gp-fire)"/><path d="M-10 0q-4-22 8-34 4 14 10 4 8 18-2 30Z" fill="#fff3a0"/>${[...Array(10)].map((_,i)=>`<circle cx="${-30+(i*17)%60}" cy="${-70-(i*13)%60}" r="1.6" fill="#ffd60a"/>`).join('')}</g>
+ ${[[90,176,1],[130,170,0],[280,170,1],[320,178,0]].map(([x,y,j])=>`<g transform="translate(${x} ${y-(j?12:0)})"><circle cy="-36" r="7" fill="#3d2b1f"/><path d="M0-28v18" stroke="#3d2b1f" stroke-width="8" stroke-linecap="round"/><path d="M0-24l${j?-14:-10}-${j?14:-4}M0-24l${j?14:10}-${j?14:-4}" stroke="#3d2b1f" stroke-width="5" stroke-linecap="round"/><path d="M0-10l${j?-12:-6} ${j?6:14}M0-10l${j?12:6} ${j?6:14}" stroke="#3d2b1f" stroke-width="5" stroke-linecap="round"/></g>`).join('')}
+</symbol>
+
+<!-- Galicia: Gaita, Hórreo, Queimada -->
+<symbol id="pz-b3-galicia" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="#bde0fe"/>
+ <path d="M0 110q60-40 130-10t140-20 130 20V200H0Z" fill="#52b788"/><path d="M0 150q100-30 200 0t200-6V200H0Z" fill="#2d6a4f"/>
+ <g transform="translate(90 140)"><rect x="-36" y="-40" width="72" height="34" fill="#d9c5a0"/>${[...Array(8)].map((_,i)=>`<path d="M${-32+i*9} -38v30" stroke="#b8a07a" stroke-width="3"/>`).join('')}<path d="M-42-40 0-62 42-40Z" fill="#9c6644"/><path d="M0-62v-10M-4-68h8" stroke="#555" stroke-width="2"/>${[-28,0,28].map(x=>`<rect x="${x-4}" y="-6" width="8" height="18" fill="#a5a5a5"/><rect x="${x-8}" y="-8" width="16" height="4" fill="#8a8a8a"/>`).join('')}</g>
+ <g transform="translate(220 150)"><circle cy="-66" r="10" fill="#f1c27d"/><path d="M-10-72h20v-6h-20Z" fill="#1b1b1b"/><rect x="-10" y="-56" width="20" height="30" fill="#fff"/><rect x="-11" y="-30" width="22" height="22" fill="#1b1b1b"/><path d="M-8-8v28M8-8v28" stroke="#fff" stroke-width="6"/><path d="M-8 14v6M8 14v6" stroke="#1b1b1b" stroke-width="6"/><rect x="-14" y="-56" width="28" height="10" fill="#c1121f"/><ellipse cx="-22" cy="-44" rx="14" ry="10" fill="#3a0ca3"/><path d="M-34-50l-6-40M-30-52l2-38M-26-52l14-36" stroke="#5c3d2e" stroke-width="3" stroke-linecap="round"/><path d="M-12-48l18 30" stroke="#5c3d2e" stroke-width="4"/></g>
+ <g transform="translate(320 168)"><path d="M-24-20q0 26 24 26t24-26Z" fill="#a0522d"/><ellipse cy="-20" rx="24" ry="5" fill="#8b4513"/><path d="M-16-22q-4-24 10-30 0 12 8 6 2-14 10-16-2 16 4 22 0 14-8 18Z" fill="#4cc9f0" opacity=".85"/><path d="M-6-22q-2-12 6-18 2 8 6 4 2 8-2 14Z" fill="#caf0f8"/></g>
+ <path d="M0 0h400v18H0Z" fill="#fff" opacity=".0"/>
+ <g transform="translate(350 50)"><path d="M0 20-22-8a28 28 0 0 1 44 0Z" fill="#ffd60a"/><path d="M0 20-14-6M0 20-6-10M0 20V-12M0 20 6-10M0 20 14-6" stroke="#e09f00" stroke-width="2"/></g>
+</symbol>
+
+<!-- Tango in La Boca -->
+<symbol id="pz-b3-amistades" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="#ffe8a3"/>
+ ${[['#e63946',0,70],['#ffbe0b',60,50],['#3a86ff',110,64],['#06d6a0',170,40],['#8338ec',230,60],['#fb5607',290,46],['#2a9d8f',340,66]].map(([c,x,y])=>`<rect x="${x}" y="${y}" width="${x===340?60:60}" height="${170-y}" fill="${c}"/><path d="M${x} ${y}h60" stroke="#1b1b1b" stroke-width="3"/>${[0,1].map(r=>`<rect x="${x+12}" y="${y+16+r*42}" width="14" height="22" fill="#fff" opacity=".85"/><rect x="${x+34}" y="${y+16+r*42}" width="14" height="22" fill="#fff" opacity=".85"/><path d="M${x+8} ${y+40+r*42}h44" stroke="#1b1b1b" stroke-width="2"/>`).join('')}`).join('')}
+ <rect y="168" width="400" height="32" fill="#6c757d"/><path d="M0 176h400" stroke="#adb5bd" stroke-width="2"/>
+ <g transform="translate(200 170)"><circle cx="-14" cy="-92" r="9" fill="#e0ac69"/><path d="M-24-96q10-14 20 0v-6h-20Z" fill="#1b1b1b"/><ellipse cx="-14" cy="-100" rx="14" ry="3" fill="#1b1b1b"/><path d="M-22-82h16l2 40h-20Z" fill="#1b1b1b"/><path d="M-20-42l-6 42M-8-42l6 42" stroke="#1b1b1b" stroke-width="7" stroke-linecap="round"/><path d="M-8-76l24 4" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"/><path d="M-20-78l-10 18" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="14" cy="-90" r="8" fill="#c68642"/><path d="M10-98q10-6 14 6l-4 4Z" fill="#1b1b1b"/><circle cx="20" cy="-96" r="3" fill="#e63946"/><path d="M6-80h16l10 40q-8 6-18 2Z" fill="#e63946"/><path d="M14-40l26 34M22-40l-2 40" stroke="#c68642" stroke-width="4" stroke-linecap="round"/><path d="M32-42 50-60" stroke="#e63946" stroke-width="3"/><path d="M8-76l-14 4" stroke="#c68642" stroke-width="4" stroke-linecap="round"/></g>
+</symbol>
+
+<!-- Carnaval de Oruro: Diablada-Maske -->
+<symbol id="pz-b3-conflictos" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="#240046"/>
+ ${[...Array(14)].map((_,i)=>`<path d="M200 100L${(200+260*Math.cos(i*Math.PI/7)).toFixed(0)} ${(100+260*Math.sin(i*Math.PI/7)).toFixed(0)}L${(200+260*Math.cos((i+.5)*Math.PI/7)).toFixed(0)} ${(100+260*Math.sin((i+.5)*Math.PI/7)).toFixed(0)}Z" fill="${['#7b2cbf','#3c096c'][i%2]}"/>`).join('')}
+ <g transform="translate(200 108)">
+  <path d="M-40-40q-40-30-30-80 10 30 40 50ZM40-40q40-30 30-80-10 30-40 50Z" fill="#ffd60a"/><path d="M-44-48q-24-24-20-56M44-48q24-24 20-56" stroke="#e85d04" stroke-width="4" fill="none"/>
+  <path d="M-70-10q-20-20 0-40 10 10 14 30ZM70-10q20-20 0-40-10 10-14 30Z" fill="#06d6a0"/>
+  <path d="M-50-40q50-30 100 0 16 50-10 90-40 20-80 0-26-40-10-90Z" fill="#d00000"/>
+  <path d="M-40-30q40-18 80 0" stroke="#ffd60a" stroke-width="5" fill="none"/>
+  <circle cx="-20" cy="-4" r="15" fill="#fff"/><circle cx="20" cy="-4" r="15" fill="#fff"/><circle cx="-20" cy="-4" r="8" fill="#3a86ff"/><circle cx="20" cy="-4" r="8" fill="#3a86ff"/><circle cx="-20" cy="-4" r="3" fill="#111"/><circle cx="20" cy="-4" r="3" fill="#111"/>
+  <path d="M-8 6 0 22 8 6Z" fill="#ffbe0b"/>
+  <path d="M-30 32q30 20 60 0-10 18-30 18t-30-18Z" fill="#111"/>${[-22,-12,0,12,22].map(x=>`<path d="M${x-4} 34l4 ${x===0?12:8} 4-${x===0?12:8}Z" fill="#fff"/>`).join('')}
+  ${[[-44,20],[44,20],[-36,-20],[36,-20]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#ffd60a"/><circle cx="${x}" cy="${y}" r="2" fill="#06d6a0"/>`).join('')}
+  <path d="M-12-60q12-30 24 0-12-8-24 0Z" fill="#06d6a0"/><circle cy="-48" r="6" fill="#ff006e"/>
+ </g>
+ ${[...Array(18)].map((_,i)=>`<circle cx="${(i*71)%400}" cy="${(i*43)%200}" r="2" fill="#ffd60a" opacity=".8"/>`).join('')}
+</symbol>
+
+<!-- Inti Raymi in Cusco -->
+<symbol id="pz-b3-otros-jovenes" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="url(#gp-gold)"/>
+ <g transform="translate(200 62)"><circle r="70" fill="url(#gp-glow)"/>${[...Array(16)].map((_,a)=>`<path d="M-5-34 0-54 5-34Z" fill="#e85d04" transform="rotate(${a*22.5})"/>`).join('')}<circle r="32" fill="#ffbe0b" stroke="#e85d04" stroke-width="4"/><circle cx="-10" cy="-4" r="4" fill="#9d0208"/><circle cx="10" cy="-4" r="4" fill="#9d0208"/><path d="M-12 12q12 10 24 0" stroke="#9d0208" stroke-width="3" fill="none"/><path d="M-3 0 0 8 3 0" stroke="#9d0208" stroke-width="2" fill="none"/></g>
+ <path d="M0 140V120l40-4 30 6 40-6 50 4V140ZM240 140v-22l50-4 40 6 70-4v24Z" fill="#a68a64"/>
+ ${[...Array(16)].map((_,i)=>`<path d="M${i*25} 120l${12+i%3*4} 0" stroke="#7f5539" stroke-width="2"/>`).join('')}
+ <rect y="138" width="400" height="62" fill="#6a994e"/>
+ ${[...Array(9)].map((_,i)=>{const x=24+i*44,c=['#d00000','#ffbe0b','#06d6a0','#3a86ff','#ff006e','#8338ec'][i%6];return `<g transform="translate(${x} ${180-(i%2)*6})"><circle cy="-40" r="7" fill="#8d5524"/><path d="M-10-46h20l-4-14h-12Z" fill="${c}"/><path d="M0-60v-8" stroke="#ffd60a" stroke-width="3"/><path d="M-12-32h24l6 30h-36Z" fill="${c}"/>${[0,1,2].map(k=>`<path d="M-14 ${-24+k*8}h28" stroke="#fff" stroke-width="2" opacity=".8"/>`).join('')}<path d="M-12-30l-12-${i%2?20:6}M12-30l12-${i%2?20:6}" stroke="#8d5524" stroke-width="4" stroke-linecap="round"/><path d="M-6-2v8M6-2v8" stroke="#3d2b1f" stroke-width="4"/></g>`}).join('')}
+</symbol>
+
 </defs>
 </svg>
 `);
+const pzimg=(id,cls)=>`<svg class="${cls||'scene'}" viewBox="0 0 400 200" role="img" aria-label="${FIESTA[id]?FIESTA[id][0]:'Puzzlebild'}"><use href="#pz-${id}" width="400" height="200"/></svg>`;
+const FIESTA={'hola':['La Feria de Abril','Sevilla, España'],'mi-mundo':['El Día de Muertos','México'],'el-barrio':['Las Fallas','Valencia, España'],'mi-colegio':['Los castells','Cataluña, España'],'mi-habitacion':['Los Reyes Magos','España y Latinoamérica'],'el-cumpleanos':['La piñata','México y Latinoamérica'],'la-ropa':['El traje de flamenca','Andalucía, España'],'b2-vacaciones':['La Tomatina','Buñol, España'],'b2-dia-a-dia':['San Fermín','Pamplona, España'],'b2-alimentos':['Las doce uvas de Nochevieja','España'],'b2-chile':['La Tapati Rapa Nui','Isla de Pascua, Chile'],'b2-santiago':['Las Fiestas Patrias','Chile'],'b2-internet':['Sant Jordi: libros y rosas','Cataluña, España'],'b3-mexico':['El mariachi','México'],'b3-anecdotas':['La Noche de San Juan','España'],'b3-galicia':['La gaita y la queimada','Galicia, España'],'b3-amistades':['El tango','Buenos Aires, Argentina'],'b3-conflictos':['La Diablada del Carnaval de Oruro','Bolivia'],'b3-otros-jovenes':['El Inti Raymi','Cusco, Perú']};
 const scene=(id,cls)=>`<svg class="${cls||'scene'}" viewBox="0 0 400 200" role="img" aria-label="Bild zur Unidad"><use href="#sc-${id}" width="400" height="200"/></svg>`;
 
 /* ---------- Bilder: Kleiderstange (La ropa) und Stempelkarte ---------- */
@@ -1242,16 +1472,17 @@ function piecePath(i,g,E){const c=i%g.cols,r=Math.floor(i/g.cols),x=c*g.w,y=r*g.
  return `M${x} ${y}${seg(x,y,X,y,top)}${seg(X,y,X,Y,right)}${seg(X,Y,x,Y,bot)}${seg(x,Y,x,y,left)}Z`}
 function earned(m,s){const g=grid(m),e=m.st.map((x,i)=>(s.st[x.id]|0)===2?i:-1).filter(i=>i>=0);if(g.bonus&&s.bil.every(v=>v>0))e.push(g.n);return e}
 const placedOf=(m,s)=>(s.placed||[]).filter(i=>earned(m,s).includes(i));
-function pieceSVG(i,cls){const g=grid(M),E=edges(M,g),c=i%g.cols,r=Math.floor(i/g.cols);return `<svg class="${cls||''}" viewBox="${c*g.w-26} ${r*g.h-26} ${g.w+52} ${g.h+52}" aria-hidden="true"><g clip-path="url(#pc-${M.id}-${i})"><use href="#sc-${M.id}" width="400" height="200"/></g><path class="edge" d="${piecePath(i,g,E)}"/></svg>`}
+function pieceSVG(i,cls){const g=grid(M),E=edges(M,g),c=i%g.cols,r=Math.floor(i/g.cols);return `<svg class="${cls||''}" viewBox="${c*g.w-26} ${r*g.h-26} ${g.w+52} ${g.h+52}" aria-hidden="true"><g clip-path="url(#pc-${M.id}-${i})"><use href="#pz-${M.id}" width="400" height="200"/></g><path class="edge" d="${piecePath(i,g,E)}"/></svg>`}
 let SEL=null,FRESH=null,NEWP=null;
 function renderPuzzle(){
  const g=grid(M),E=edges(M,g),ear=earned(M,S),pl=placedOf(M,S);S.placed=pl;
  const done=pl.length===g.tot,all=[...Array(g.tot).keys()];
  let b=`<svg class="board${done?' done':''}" viewBox="-30 -30 460 260" role="group" aria-label="Puzzle: ${pl.length} von ${g.tot} Teilen gelegt"><defs>${all.map(i=>`<clipPath id="pc-${M.id}-${i}"><path d="${piecePath(i,g,E)}"/></clipPath>`).join('')}</defs>`;
- b+=`<g class="ghost"><use href="#sc-${M.id}" width="400" height="200"/></g>`;
- b+=all.map(i=>pl.includes(i)?`<g class="placed${i===NEWP?' snap':''}"><g clip-path="url(#pc-${M.id}-${i})"><use href="#sc-${M.id}" width="400" height="200"/></g><path class="edge" d="${piecePath(i,g,E)}"/></g>`:`<path class="slot" tabindex="0" role="button" aria-label="Platz ${i+1}" data-slot="${i}" d="${piecePath(i,g,E)}"/>`).join('')+'</svg>';
+ b+=`<g class="ghost"><use href="#pz-${M.id}" width="400" height="200"/></g>`;
+ b+=all.map(i=>pl.includes(i)?`<g class="placed${i===NEWP?' snap':''}"><g clip-path="url(#pc-${M.id}-${i})"><use href="#pz-${M.id}" width="400" height="200"/></g><path class="edge" d="${piecePath(i,g,E)}"/></g>`:`<path class="slot" tabindex="0" role="button" aria-label="Platz ${i+1}" data-slot="${i}" d="${piecePath(i,g,E)}"/>`).join('')+'</svg>';
  const tray=shuffle(ear.filter(i=>!pl.includes(i)),M.id.length*13+ear.length);
  $('board').innerHTML=b;
+ $('pzfz').innerHTML=FIESTA[M.id]?(done?`🎉 <b>${esc(FIESTA[M.id][0])}</b> · ${esc(FIESTA[M.id][1])}`:'Hinter dem Puzzle steckt ein Fest aus der spanischsprachigen Welt. ¿Cuál es? – Welches ist es?'):'';
  $('tray').innerHTML=tray.length?tray.map(i=>`<button class="piece${SEL===i?' sel':''}" data-piece="${i}" aria-pressed="${SEL===i}" aria-label="Puzzleteil">${pieceSVG(i)}</button>`).join(''):`<p class="small">${done?'Alle Teile liegen.':'Noch keine freien Teile. Hol dir Stempel an den Stationen!'}</p>`;
  $('pz').textContent=`${ear.length} von ${g.tot} Teilen gewonnen · ${pl.length} gelegt`;
  $('pzbonus').hidden=!g.bonus;$('pzwin').hidden=!done;NEWP=null;
@@ -1274,7 +1505,7 @@ function placeAt(slot){
 
 /* ---------- Startseite ---------- */
 function renderHub(){
- $('coll').innerHTML=MODS.map(m=>{const s=load(m),g=grid(m),n=placedOf(m,s).length,ok=n===g.tot;return `<a class="ci${ok?'':' locked'}" href="#${m.id}">${scene(m.id)}<span><b>${esc(m.unit)} · ${esc(m.t)}</b><small>${ok?'¡Completo! – Fertig!':`${n} von ${g.tot} Teilen gelegt`}</small></span></a>`}).join('');
+ $('coll').innerHTML=MODS.map(m=>{const s=load(m),g=grid(m),n=placedOf(m,s).length,ok=n===g.tot;return `<a class="ci${ok?'':' locked'}" href="#${m.id}">${pzimg(m.id)}<span><b>${esc(m.unit)} · ${esc(m.t)}</b><em class="fz">${ok&&FIESTA[m.id]?'🎉 '+esc(FIESTA[m.id][0])+' · '+esc(FIESTA[m.id][1]):'Motiv: ¿? – Puzzle lösen!'}</em><small>${ok?'¡Completo! – Fertig!':`${n} von ${g.tot} Teilen gelegt`}</small></span></a>`}).join('');
  $('grades').innerHTML=GRADES.map((g,gi)=>`<div class="grade" style="background:${g.c}">${GICO[gi]}<span class="num">${g.n}</span><span style="font-weight:700">curso · ${g.b}</span><ul>${(g.mods||[]).map(id=>{const m=byId(id),d=doneOf(m);return `<li><a href="#${m.id}">${esc(m.unit)} · ${esc(m.t)}<small>${m.st.length} estaciones${d?` · ${d} mit Stempel`:''}</small></a></li>`}).join('')}${(g.more||[]).map(u=>`<li><span>${esc(u[0])}<small>${esc(u[1])}</small></span></li>`).join('')}</ul></div>`).join('');
 }
 
