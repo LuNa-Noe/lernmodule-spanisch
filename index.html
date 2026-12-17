@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Módulos de español</title>
+<meta name="claude:search" content="Lernmodule für den Spanischunterricht der Sekundarstufe im bunten spanischen Look mit Papel-picado-Girlande, Calaveras zum Día de Muertos, Dorfpanorama und Azulejo-Fliesen, ein Modul je Unidad, geordnet nach Klasse. Jedes Modul ist eine Lernwerkstatt mit Stationen zu Wortschatz, Grammatik, Lesen und Schreiben, je mit Übungsteil und Control. Jeder Stempel bringt ein Puzzleteil eines illustrierten Bildes, das man zusammensetzt und in einer Sammlung freischaltet. Mit Konfetti, Selbsteinschätzung, Fortschrittscode und Lehrkraftbereich. Ähnlich einer digitalen Lerntheke oder einem Stationenlernen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16142a);--ink:light-dark(#1d1a2f,#f3f0ff);--soft:light-dark(#5b5670,#b9b3d6);
+--sun:light-dark(#f7c948,#2b2647);--sunink:light-dark(#1d1a2f,#f7c948);
+--card:light-dark(#fff8e1,#221f3a);--line:light-dark(#e6dfc7,#3a3560);
+--V:#2747c9;--G:#e84a27;--L:#7b3fb8;--E:#d81b72;
+--ok:#0b57a4;--ko:#d35f0b;--mid:#b88a00;--okbg:light-dark(#e6f0fb,#14304f);--kobg:light-dark(#fdeee3,#4a2610);--midbg:light-dark(#fff6d6,#3d3210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:.1em 0 .25em;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 .5em}
+h3{font-size:19px;margin:1.2em 0 .4em}
+p{margin:.4em 0 .8em;max-width:70ch}
+a{color:inherit}
+.de{font-style:italic;color:var(--soft)}
+button,.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--V);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+input[type=text],textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:200px;resize:vertical}
+.hero{background:var(--sun);color:var(--sunink)}
+.hero .de{color:inherit;opacity:.8}
+.crumb{font-size:14px;font-weight:500;opacity:.85}
+.crumb a{text-decoration:none;border-bottom:1.5px solid currentColor}
+/* hub */
+.steps{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 22px;font-weight:700}
+.steps span{display:flex;align-items:center;gap:8px}
+.steps b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sunink);color:var(--sun)}
+.grades{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.grade{border-radius:20px;padding:20px;color:#fff;display:flex;flex-direction:column;gap:6px;min-height:230px}
+.grade .num{font-size:56px;font-weight:800;line-height:1}
+.grade ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.grade li a,.grade li span{display:block;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.16);text-decoration:none;font-weight:600}
+.grade li a{background:#fff;color:#1d1a2f}
+.grade li a:hover{transform:translateY(-1px)}
+.grade small{display:block;font-weight:400;font-size:14px;opacity:.85}
+/* module */
+.mhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px;align-items:center}
+@media(max-width:860px){.mhead{grid-template-columns:1fr}}
+.rail{width:100%;height:auto;display:block}
+.rail .g{cursor:pointer}
+.rail .g:focus-visible{outline:none}
+.rail .g:focus-visible .shape,.rail .g:hover .shape{stroke:var(--sunink);stroke-width:3}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:14px;font-weight:700;color:#fff}
+.lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.lineb{border:2px solid var(--line);border-radius:18px;padding:16px;background:var(--card)}
+.lineb h3{margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.st{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-top:1.5px solid var(--line);border-radius:0;background:none;padding:10px 2px;font-weight:500}
+.st .code{font-weight:800;margin-right:8px}
+.stamp{flex:none;font-size:13px;font-weight:800;padding:2px 9px;border-radius:99px;white-space:nowrap;border:2px solid currentColor}
+.s0{color:var(--soft)}.s1{color:var(--mid)}.s2{color:var(--ok)}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:start}
+.box{border:2px solid var(--line);border-radius:18px;padding:18px;background:var(--card)}
+.bil{display:grid;gap:10px;margin:10px 0}
+.bil div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-top:1.5px solid var(--line);padding-top:10px}
+.faces{display:flex;gap:6px}
+.faces button{padding:6px 10px;min-width:44px;font-weight:600;font-size:14px}
+.faces button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.codeout{font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:.04em;background:var(--bg);border:2px dashed var(--ink);border-radius:12px;padding:10px 14px;display:inline-block;margin:6px 0}
+details.teach{border-top:2px solid var(--line);margin-top:10px}
+details.teach summary{cursor:pointer;font-weight:800;padding:16px 0;font-size:19px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1.5px solid var(--line);padding:6px 8px;text-align:left}
+/* station overlay */
+#ov{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:10;display:none}
+#ov.on{display:block}
+.ovtop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px max(5vw,16px);color:#fff}
+.ovtop button{border-color:#fff;background:transparent;color:#fff}
+.ovtop h2{margin:0;font-size:clamp(19px,2.6vw,26px)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.task{font-weight:700;font-size:18px;margin:4px 0 2px}
+.help{border:2px solid var(--line);border-radius:14px;padding:4px 16px;margin:10px 0 18px;background:var(--card)}
+.help summary{cursor:pointer;font-weight:700;padding:8px 0}
+.merke{margin:8px 0}
+.merke b.k{display:inline-block;margin-right:6px}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:n}
+.item{border:2px solid var(--line);border-radius:14px;padding:12px 14px;counter-increment:n;display:grid;gap:8px}
+.item .q::before{content:counter(n) "  ";font-weight:800}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:var(--ink)}
+.opts label:has(input:checked){border-color:var(--ink)}
+.item.ok{border-color:var(--ok);background:var(--okbg)}
+.item.ko{border-color:var(--ko);background:var(--kobg)}
+.item.mid{border-color:var(--mid);background:var(--midbg)}
+.fb{font-size:15px;font-weight:600;display:flex;gap:8px;align-items:flex-start}
+.fb:empty{display:none}
+.ico{flex:none;width:20px;height:20px;margin-top:1px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.result{border-radius:16px;padding:16px 18px;margin:14px 0;font-weight:600}
+.result.ok{background:var(--okbg);border:2px solid var(--ok)}
+.result.ko{background:var(--kobg);border:2px solid var(--ko)}
+.text{border-left:6px solid var(--L);background:var(--card);padding:14px 18px;border-radius:0 14px 14px 0;max-width:70ch;font-size:17px}
+.checks{display:grid;gap:6px;margin:10px 0}
+.checks label{display:flex;gap:10px;align-items:flex-start;min-height:36px}
+.checks input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--E)}
+.wc{font-weight:700}
+.redemittel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px 18px;margin:6px 0}
+.redemittel span b{display:block}
+.small{font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.grade li a{transition:transform .15s}}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px}
+.stampc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:4/5;border:6px dotted var(--sun);outline:2px solid var(--c);outline-offset:-2px;border-radius:4px;background:var(--c);color:#fff;padding:10px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.stampc .sc{font-size:30px;font-weight:800;line-height:1}
+.stampc .sk{font-size:15px;font-weight:600;text-align:center}
+.stampc .pm{position:absolute;right:-6px;bottom:-4px;transform:rotate(-14deg);border:3px solid var(--sunink);color:var(--sunink);background:var(--sun);border-radius:50%;width:66px;height:66px;display:grid;place-items:center;font-size:13px;font-weight:800}
+.stampc .pr{position:absolute;top:6px;right:8px;font-size:13px;font-weight:700;background:rgba(255,255,255,.25);padding:0 6px;border-radius:99px}
+.stampc:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:no-preference){.stampc{transition:transform .15s}}
+
+.pzband{background:var(--card)}
+.pzgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){.pzgrid{grid-template-columns:1fr}}
+.board{width:100%;height:auto;display:block}
+.board .ghost{opacity:.16;filter:grayscale(1)}
+.board.done .ghost{display:none}
+.slot{fill:var(--bg);fill-opacity:.5;stroke:var(--ink);stroke-opacity:.5;stroke-width:1.5;stroke-dasharray:5 4;cursor:pointer;transform-box:fill-box;transform-origin:center}
+.slot:hover,.slot:focus-visible{fill-opacity:.15;stroke-opacity:1;stroke-width:3;outline:none}
+.edge{fill:none;stroke:rgba(0,0,0,.4);stroke-width:1.2}
+.board.done .edge{opacity:0;transition:opacity 1.2s}
+.tray{display:flex;flex-wrap:wrap;gap:10px}
+.piece{padding:2px;width:112px;min-height:0;border-radius:12px;background:var(--bg);border-color:var(--line)}
+.piece svg{width:100%;height:auto;display:block}
+.piece.sel{border-color:var(--ink);outline:4px solid var(--V);transform:translateY(-4px) rotate(-4deg)}
+.placed.snap{animation:snap .55s cubic-bezier(.2,1.4,.4,1);transform-box:fill-box;transform-origin:center}
+@keyframes snap{from{transform:scale(1.25);opacity:.2}to{transform:none;opacity:1}}
+.slot.nope{animation:nope .4s}
+@keyframes nope{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pm.fresh{animation:stampin .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes stampin{from{transform:rotate(-14deg) scale(2.6);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:1}}
+.flame{animation:flick .8s infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{to{transform:scale(1.15,.82)}}
+.result.win{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.win-piece{width:120px;flex:none}.win-piece svg{width:100%;height:auto;display:block}
+.fly{animation:fly 1s cubic-bezier(.2,1.3,.4,1)}
+@keyframes fly{from{transform:translateY(60px) rotate(-30deg) scale(.3);opacity:0}}
+.coll{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+.ci{display:block;text-decoration:none;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:var(--card)}
+.ci .scene{display:block;width:100%;height:auto}
+.ci span{display:block;padding:8px 12px}.ci small{display:block;color:var(--soft)}
+.ci.locked .scene{filter:grayscale(1);opacity:.45}
+.ci:hover{transform:translateY(-2px)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+.scene.sm{width:100%;max-width:560px;height:auto;border-radius:14px;display:block;margin:0 0 14px}
+@media(prefers-reduced-motion:no-preference){.ci,.piece{transition:transform .15s}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.result.win>span:last-child{flex:1 1 240px}
+/* ===== modernes Design ===== */
+h1,h2{font-family:"Lilita One",Rubik,system-ui,sans-serif;font-weight:400;letter-spacing:.01em}
+h1{font-size:clamp(40px,6vw,64px);line-height:1}
+.hero{position:relative;overflow:hidden;padding-top:clamp(70px,9vw,100px);padding-bottom:clamp(120px,14vw,170px);background:var(--sun)}
+.hero>.wrap{position:relative;z-index:1}
+.picado{position:absolute;top:0;left:0;width:100%;height:clamp(56px,7vw,86px);z-index:0}
+.picado .flag{transform-box:fill-box;transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.skyline{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(110px,14vw,170px);z-index:0}
+.mill{animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+button,.btn{border-radius:999px;border-width:2px}
+.grade{border-radius:26px;box-shadow:0 14px 30px -12px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.grade .num{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;font-size:64px}
+.grade li a{border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.grade li a:hover{transform:translateY(-3px) rotate(-.5deg)}
+.grade .ico-bg{position:absolute;right:-14px;bottom:-14px;width:120px;height:120px;opacity:.18;pointer-events:none;z-index:0}
+.grade>*:not(.ico-bg){position:relative;z-index:1}
+.lineb,.box,.help,.item,.ci{border-radius:22px;border-width:0;box-shadow:0 10px 28px -14px rgba(29,26,47,.35)}
+.lineb,.box{background:var(--bg)}
+.item{border-width:2px;border-color:transparent;background:var(--bg)}
+.st{border-radius:12px;padding:10px 8px}
+.st:hover{background:var(--card)}
+.tiles{position:relative;isolation:isolate}
+.tiles::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tile);opacity:.09;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23000' stroke-width='3'%3E%3Crect x='1.5' y='1.5' width='69' height='69'/%3E%3Ccircle cx='36' cy='36' r='14'/%3E%3Cpath d='M36 8l8 14-8 6-8-6zM36 64l8-14-8-6-8 6zM8 36l14-8 6 8-6 8zM64 36l-14-8-6 8 6 8z'/%3E%3Cpath d='M1.5 14a12.5 12.5 0 0 0 12.5-12.5M70.5 14A12.5 12.5 0 0 1 58 1.5M1.5 58A12.5 12.5 0 0 1 14 70.5M70.5 58A12.5 12.5 0 0 0 58 70.5'/%3E%3C/g%3E%3C/svg%3E") 0 0/72px 72px;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23000' stroke-width='3'%3E%3Crect x='1.5' y='1.5' width='69' height='69'/%3E%3Ccircle cx='36' cy='36' r='14'/%3E%3Cpath d='M36 8l8 14-8 6-8-6zM36 64l8-14-8-6-8 6zM8 36l14-8 6 8-6 8zM64 36l-14-8-6 8 6 8z'/%3E%3Cpath d='M1.5 14a12.5 12.5 0 0 0 12.5-12.5M70.5 14A12.5 12.5 0 0 1 58 1.5M1.5 58A12.5 12.5 0 0 1 14 70.5M70.5 58A12.5 12.5 0 0 0 58 70.5'/%3E%3C/g%3E%3C/svg%3E") 0 0/72px 72px}
+:root{--tile:light-dark(#2747c9,#8fa6ff)}
+.pzband{background:transparent}
+.stampc{border-radius:10px;box-shadow:0 10px 20px -8px rgba(0,0,0,.4)}
+.stampc:hover{transform:translateY(-4px) rotate(-2deg)}
+.ovtop{box-shadow:0 6px 18px -8px rgba(0,0,0,.4)}
+.ovtop h2{font-family:"Lilita One",Rubik,sans-serif}
+.codeout{border-radius:16px}
+.steps b{box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.tabs button{border-radius:999px}
+.calas{position:absolute;inset:auto 0 0 0;height:clamp(110px,14vw,170px);z-index:0;pointer-events:none}
+.cala{position:absolute;display:block}
+.cala svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 4px rgba(0,0,0,.18))}
+.cala.c1{left:21%;bottom:22%;width:clamp(54px,7.5vw,96px);transform:rotate(-10deg)}
+.cala.c2{left:64%;bottom:28%;width:clamp(46px,6vw,80px);transform:rotate(8deg)}
+.cala.c3{right:3%;bottom:16%;width:clamp(58px,8vw,104px);transform:rotate(-4deg)}
+@media(prefers-reduced-motion:no-preference){.cala svg{animation:bob 3s ease-in-out infinite alternate}.cala.c2 svg{animation-delay:-1s}.cala.c3 svg{animation-delay:-2s}}
+@keyframes bob{to{transform:translateY(-6px) rotate(3deg)}}
+</style>
+</head>
+<body>
+<main id="hub" hidden>
+<section class="band hero"><div class="wrap">
+  <div class="crumb">Departamento de Español</div>
+  <h1>Módulos de español</h1>
+  <p>Hier übst du selbstständig zu den Unidades aus dem Unterricht – in deinem Tempo, so oft du willst. <span class="de">Practica a tu ritmo.</span></p>
+  <div class="steps"><span><b>1</b> Elige tu curso – Klasse wählen</span><span><b>2</b> Elige la unidad – Unidad wählen</span><span><b>3</b> ¡A practicar! – Los geht's</span></div>
+  <div class="grades" id="grades"></div>
+</div></section>
+<section class="band tiles"><div class="wrap">
+  <h2>Mi colección – Meine Sammlung</h2>
+  <p>Jeder Stempel bringt dir ein Puzzleteil. Wenn dein Puzzle fertig ist, kommt das Bild der Unidad farbig in deine Sammlung. <span class="de">¡Colecciona todas las imágenes!</span></p>
+  <div class="coll" id="coll"></div>
+</div></section>
+</main>
+
+<main id="mod" hidden>
+<section class="band hero"><div class="wrap">
+  <div class="crumb" id="crumb"></div>
+  <div class="mhead">
+    <div>
+      <h1 id="mt"></h1>
+      <p id="mintro"></p>
+      <p id="mtarea"></p>
+      <div class="bar" aria-hidden="true"><i id="pbar" style="width:0"></i></div>
+      <div id="ptext" style="font-weight:700"></div>
+    </div>
+    <div id="pic"></div>
+  </div>
+</div></section>
+
+<section class="band pzband tiles"><div class="wrap">
+  <h2>Tu puzle – Dein Puzzle</h2>
+  <p>Jeder Stempel bringt dir ein Puzzleteil. Tippe unten auf ein Teil und dann auf die passende Stelle im Bild. <span id="pzbonus">Das letzte Teil gibt es für die ausgefüllte Selbsteinschätzung weiter unten.</span></p>
+  <div class="pzgrid">
+    <div id="board"></div>
+    <div><h3 style="margin-top:0">Tus piezas – Deine Teile</h3><div id="tray" class="tray"></div><p id="pz" class="small"></p><p id="pzmsg" style="font-weight:700" aria-live="polite"></p></div>
+  </div>
+  <div id="pzwin" class="result ok" hidden>¡Puzle completo! – Puzzle fertig! Das Bild ist jetzt farbig in deiner Sammlung auf der Startseite.</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Las estaciones – Die Stationen</h2>
+  <p>Reihenfolge und Linien sind frei wählbar. Tipp: erst Vocabulario, dann Gramática. Die Lectura bereitet die Escritura vor, die Escritura bereitet die Tarea final vor.</p>
+  <div class="lines" id="lines"></div>
+</div></section>
+
+<section class="band tiles"><div class="wrap two">
+  <div>
+    <h2>¿Qué tal? – Wie sicher bist du?</h2>
+    <p>Schätz dich ehrlich ein. <span class="de">Sé sincero/a.</span></p>
+    <div class="bil" id="bil"></div>
+  </div>
+  <div class="box">
+    <h2>Tu código – Dein Code</h2>
+    <p>Dein Fortschritt bleibt nur in diesem Browser. Schreib den Code in dein Heft oder schick ihn deiner Lehrerin in Teams.</p>
+    <div class="codeout" id="code"></div>
+    <div class="actions">
+      <button id="copycode">Code kopieren</button>
+      <button id="reset">Alles löschen</button>
+    </div>
+    <div id="resetq" hidden>
+      <p><b>Wirklich alles in diesem Modul löschen?</b> Notier dir vorher deinen Code.</p>
+      <div class="actions"><button class="pri" id="resetyes">Ja, löschen</button><button id="resetno">Abbrechen</button></div>
+    </div>
+    <div class="small" id="copymsg" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<details class="teach" lang="de">
+  <summary>Für die Lehrkraft</summary>
+  <div class="two">
+    <div>
+      <h3>Codes auswerten</h3>
+      <p>Codes der Schüler*innen einfügen, einer pro Zeile. Codes aus allen Modulen können gemischt werden.</p>
+      <textarea id="codes" style="min-height:140px" placeholder="U6-22100210-3321-47"></textarea>
+      <div class="actions"><button class="pri" id="decode">Auswerten</button></div>
+      <div class="scroll" id="dec"></div>
+      <p class="small">✓ Control bestanden (≥ 80 %), · geübt, – offen. E1 = Text mit allen Häkchen und Mindestwortzahl abgegeben (nur Vollständigkeit; die Sprache bewerten Sie selbst). Selbsteinschätzung: 1 unsicher, 2 teilweise, 3 sicher.</p>
+    </div>
+    <div>
+      <h3 id="tmod"></h3>
+      <p id="tstations"></p>
+      <h3>Einsatz</h3>
+      <p>Freiwilliges Übungsangebot zu ¡Vamos! ¡Adelante! 1, ein Modul je Unidad nach Stoffverteilungsplan, auch als Vorbereitung auf Vokabeltests und KA. Alle Texte und Sätze sind eigene Formulierungen; die Personen in Lese- und Übungstexten sind erfunden. Wortschatz ist nach den Themen des Plans ausgewählt und noch nicht mit den Wortlisten des Buchs abgeglichen.</p>
+      <h3>Ablauf je Station</h3>
+      <p><b>Practicar:</b> Rückmeldung je Aufgabe, Akzent- und Artikelfehler werden eigens benannt, Lösung nach zwei Versuchen. <b>Control:</b> neue Aufgaben, ein Versuch, ab 80 % Stempel. Akzentfehler zählen im Control als Fehler.</p>
+      <h3>Didaktische Entscheidungen</h3>
+      <p>Gleiche Aufgabe für alle, Hilfe aufklappbar („Merke“), Schreibstation mit Redemitteln und Checkliste als Vorbereitung der Tarea final, Selbsteinschätzung mit Abgleich in der Auswertung. Kein Server, keine Namen: Fortschritt nur im Browser, Übergabe per Code. Rückmeldung farbenblindfreundlich (Blau/Orange/Gelb mit Symbol).</p>
+    </div>
+  </div>
+</details>
+</div></section>
+</main>
+
+<div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt">
+  <div class="ovtop" id="ovtop"><h2 id="ovt"></h2><button id="close">← Zurück</button></div>
+  <div class="band" style="padding-top:20px"><div class="wrap" id="ovb"></div></div>
+</div>
+
+<script>
+{
+/* ---------- Hilfen zum Schreiben der Aufgaben ---------- */
+const VF=['verdadero – richtig','falso – falsch'];
+const sp=s=>s.split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const k=x.indexOf('=');return [x.slice(0,k).trim(),x.slice(k+1).split('|').map(y=>y.trim())]});
+const T=s=>sp(s).map(([q,a])=>({q,a}));
+const MC=s=>sp(s).map(([q,o])=>({q,o,a:o[0]}));
+const V=s=>sp(s).map(([q,o])=>({q,o:o[0]==='v'?VF:[VF[1],VF[0]],a:o[0]==='v'?VF[0]:VF[1]}));
+const mk=(p,m)=>'<p class="merke"><b>'+p+'</b> '+m+'</p>';
+
+/* ---------- Module ---------- */
+const MODS=[
+/* ===== ¡Hola! ===== */
+{id:'hola',pre:'H0',key:'modulos-es-h0',gr:'7',unit:'Paso inicial',t:'¡Hola! ¿Qué tal?',band:'¡Vamos! ¡Adelante! 1',
+ tarea:'Du begrüßt neue Leute und stellst dich kurz vor.',
+ st:[
+ {id:'V1',l:'V',k:'Saludos',t:'Saludos',de:'Begrüßen und verabschieden',task:['Elige la traducción. / Traduce al español.','Wähle die Übersetzung. / Übersetze ins Spanische.'],
+  h:mk('Merke:','Spanische Fragen und Ausrufe haben vorne ein umgedrehtes Zeichen: <b>¿</b>Qué tal<b>?</b> <b>¡</b>Hola<b>!</b>'),
+  p:MC('Hallo!=¡Hola!|¡Adiós!|¡Gracias!;Wie geht’s?=¿Qué tal?|¿Quién es?|¿Y tú?;Tschüss!=¡Adiós!|¡Hola!|¡Buenos días!;Bis morgen!=¡Hasta mañana!|¡Buenas noches!|¡Hasta luego!;Guten Morgen!=¡Buenos días!|¡Buenas tardes!|¡Buenas noches!;Gut, danke.=Bien, gracias.|Mal, gracias.|Regular.;Und du?=¿Y tú?|¿Qué tal?|¿Quién eres?'),
+  c:T('Hallo!=hola;Tschüss!=adiós;Guten Morgen!=buenos días;danke=gracias;Bis morgen!=hasta mañana;Wie geht’s?=qué tal')},
+ {id:'V2',l:'V',k:'0–12',t:'Los números 0–12',de:'Zahlen bis 12',task:['Escribe el número en letras.','Schreib die Zahl als Wort.'],
+  h:mk('Tipp:','Sprich die Zahlen laut mit: <i>cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce</i>.'),
+  p:T('3=tres;7=siete;11=once;0=cero;12=doce;5=cinco;9=nueve;6=seis'),
+  c:T('1=uno;2=dos;4=cuatro;8=ocho;10=diez;6 + 5=once;12 – 3=nueve;7 + 5=doce')},
+ {id:'G1',l:'G',k:'Artículos',t:'El artículo',de:'der, die, das, ein, eine',task:['Elige el artículo correcto.','Wähle den richtigen Artikel.'],
+  h:mk('Merke:','<b>el</b> chico, <b>la</b> chica, <b>los</b> chicos, <b>las</b> chicas — <b>un</b> chico, <b>una</b> chica, <b>unos</b> chicos, <b>unas</b> chicas.')+mk('Tipp:','Wörter auf -o sind meist männlich, auf -a meist weiblich. <b>Achtung:</b> la foto, el día.'),
+  p:MC('___ chico=el|la|los|las;___ chica=la|el|los|las;___ amigos=los|las|el|la;___ casas=las|los|la|el;___ perro=el|la|los|las;___ mesa=la|el|las|los;___ libros=los|las|el|la;___ calles=las|los|la|el'),
+  c:MC('___ instituto=un|una|unos|unas;___ ciudad=una|un|unos|unas;___ amigos=unos|unas|un|una;___ fotos=unas|unos|un|una;___ profesor=un|una|unos|unas;___ mochila=una|un|unas|unos;___ bolígrafos=unos|unas|un|una')},
+ {id:'G2',l:'G',k:'Plural',t:'El plural',de:'Mehrzahl bilden',task:['Escribe el plural con artículo.','Schreib die Mehrzahl mit Artikel.'],
+  h:mk('Merke:','Vokal + <b>-s</b>: la casa → las casa<b>s</b>. Konsonant + <b>-es</b>: el profesor → los profesor<b>es</b>.')+mk('Achtung:','-z wird zu <b>-ces</b>: el lápiz → los lápi<b>ces</b>.'),
+  p:T('el chico=los chicos;la ciudad=las ciudades;el profesor=los profesores;la casa=las casas;el lápiz=los lápices;el móvil=los móviles'),
+  c:T('el amigo=los amigos;la calle=las calles;la flor=las flores;el bar=los bares;la foto=las fotos;el país=los países')},
+ {id:'L1',l:'L',k:'Lectura',t:'En el patio',de:'Ein Gespräch auf dem Schulhof',task:['Lee el diálogo. ¿Verdadero o falso? / Elige la respuesta correcta.','Lies den Dialog. Richtig oder falsch? / Wähle die richtige Antwort.'],
+  h:mk('Tipp:','Du musst nicht jedes Wort verstehen. Lies erst alles, dann die Fragen.'),
+  text:'—¡Hola! Me llamo Lucía. ¿Y tú?\n—¡Hola, Lucía! Me llamo Marco. ¿Qué tal?\n—Muy bien, gracias. ¿Y tú?\n—Bien. Mira, esta es mi amiga Sofía.\n—¡Hola, Sofía! ¿Qué tal?\n—Regular… Tengo doce libros en la mochila.\n—¡Uf! ¡Doce! Bueno, ¡adiós, chicos! ¡Hasta mañana!',
+  p:V('La chica se llama Lucía.=v;El chico se llama Mario.=f;Lucía está muy bien.=v;Sofía es la hermana de Marco.=f;Sofía tiene diez libros.=f'),
+  c:MC('¿Cómo está Sofía?=regular|muy bien|mal;¿Cuántos libros tiene Sofía en la mochila?=doce|diez|dos;¿Quién es Sofía?=una amiga de Marco|la madre de Lucía|una profesora;¿Qué dice Lucía al final?=¡Hasta mañana!|¡Buenos días!|¿Qué tal?;¿Cómo se llama el chico?=Marco|Mario|Lucas')},
+ {id:'E1',l:'E',k:'Escritura',t:'¡Hola! Soy…',de:'Einen Dialog schreiben',write:{es:'Escribe un diálogo corto: saludas a una persona nueva en el patio.',de:'Schreib einen kurzen Dialog: Du begrüßt eine neue Person auf dem Schulhof.',min:20,
+  red:[['¡Hola! ¿Qué tal?','Hallo! Wie geht’s?'],['Me llamo… ¿Y tú?','Ich heiße … Und du?'],['Bien, gracias. / Regular.','Gut, danke. / Es geht.'],['¡Adiós! ¡Hasta mañana!','Tschüss! Bis morgen!']],
+  ck:['Begrüßung','Name (Me llamo … / Soy …)','¿Qué tal? und eine Antwort','Verabschiedung','¿ ? und ¡ ! richtig gesetzt']}}
+ ],
+ bil:[['Puedo saludar y despedirme.','Ich kann begrüßen und mich verabschieden.',['V1']],['Puedo contar hasta doce.','Ich kann bis zwölf zählen.',['V2']],['Puedo usar el artículo y el plural.','Ich kann Artikel und Mehrzahl benutzen.',['G1','G2']]]},
+
+/* ===== Unidad 1 ===== */
+{id:'mi-mundo',pre:'U1',key:'modulos-es-u1',gr:'7',unit:'Unidad 1',t:'Mi mundo y yo',band:'¡Vamos! ¡Adelante! 1',
+ tarea:'Ihr stellt euch vor, zum Beispiel mit einer Collage oder einem Rap.',
+ st:[
+ {id:'V1',l:'V',k:'Familia',t:'La familia',de:'Familie und Haustiere',task:['Traduce al español. Escribe el artículo.','Übersetze ins Spanische. Schreib den Artikel dazu.'],
+  h:mk('Merke:','<b>los padres</b> = die Eltern, <b>los hermanos</b> = die Geschwister (oder: die Brüder).'),
+  p:T('die Mutter=la madre;der Vater=el padre;der Bruder=el hermano;die Schwester=la hermana;die Großmutter=la abuela;der Großvater=el abuelo;die Eltern=los padres;die Geschwister=los hermanos'),
+  c:T('die Tante=la tía;der Onkel=el tío;der Cousin=el primo;die Cousine=la prima;die Familie=la familia;der Hund=el perro;die Katze=el gato;der Freund=el amigo')},
+ {id:'V2',l:'V',k:'13–20',t:'Los números hasta 20',de:'Zahlen bis 20',task:['Escribe el número en letras.','Schreib die Zahl als Wort.'],
+  h:mk('Achtung:','Ab 16 wird zusammengeschrieben: dieci<b>séis</b> (mit Akzent!), diecisiete, dieciocho, diecinueve.'),
+  p:T('13=trece;15=quince;17=diecisiete;20=veinte;11=once;16=dieciséis'),
+  c:T('14=catorce;18=dieciocho;19=diecinueve;12=doce;16 + 4=veinte;10 + 3=trece')},
+ {id:'G1',l:'G',k:'-ar',t:'Los verbos en -ar',de:'Verben auf -ar',task:['Completa con la forma correcta del verbo.','Ergänze die richtige Verbform.'],
+  h:mk('Merke:','habl<b>o</b>, habl<b>as</b>, habl<b>a</b>, habl<b>amos</b>, habl<b>áis</b>, habl<b>an</b>')+mk('Achtung:','Das Subjektpronomen fällt meist weg: <i>Hablo español.</i> = Ich spreche Spanisch.'),
+  p:T('Yo ___ español. <i>(hablar)</i>=hablo;Tú ___ música. <i>(escuchar)</i>=escuchas;Ella ___ muy bien. <i>(bailar)</i>=baila;Nosotros ___ en el coro. <i>(cantar)</i>=cantamos;Vosotras ___ inglés. <i>(estudiar)</i>=estudiáis;Ellos ___ la guitarra. <i>(tocar)</i>=tocan;¿Tú ___ alemán? <i>(hablar)</i>=hablas;Mi madre ___ en Madrid. <i>(trabajar)</i>=trabaja'),
+  c:T('¿Tú ___ la radio? <i>(escuchar)</i>=escuchas;Mi hermano ___ el piano. <i>(tocar)</i>=toca;Nosotras ___ en la fiesta. <i>(cantar)</i>=cantamos;¿Vosotros ___ inglés? <i>(hablar)</i>=habláis;Mis padres ___ mucho. <i>(trabajar)</i>=trabajan;Yo no ___ bien. <i>(bailar)</i>=bailo;Ella ___ a su abuela. <i>(llamar)</i>=llama;Yo ___ español. <i>(estudiar)</i>=estudio')},
+ {id:'G2',l:'G',k:'ser/tener',t:'Ser y tener',de:'sein und haben',task:['Completa con ser o tener.','Ergänze mit ser oder tener.'],
+  h:mk('Merke:','ser: soy, eres, es, somos, sois, son')+mk('Merke:','tener: tengo, tienes, tiene …'),
+  p:T('Yo ___ de Berlín. <i>(ser)</i>=soy;¿Tú ___ alemán? <i>(ser)</i>=eres;Mi madre ___ profesora. <i>(ser)</i>=es;Nosotros ___ hermanos. <i>(ser)</i>=somos;Yo ___ un perro. <i>(tener)</i>=tengo;¿Tú ___ hermanos? <i>(tener)</i>=tienes;Pablo ___ un gato. <i>(tener)</i>=tiene;¿Vosotros ___ de Madrid? <i>(ser)</i>=sois'),
+  c:T('Ellos ___ de México. <i>(ser)</i>=son;Ella ___ dos hermanas. <i>(tener)</i>=tiene;Yo ___ alemana. <i>(ser)</i>=soy;¿___ una mascota? <i>(tener, tú)</i>=tienes;Vosotras ___ muy simpáticas. <i>(ser)</i>=sois;Yo no ___ hermanos. <i>(tener)</i>=tengo;Nosotras ___ amigas. <i>(ser)</i>=somos;¿Tú ___ de Berlín? <i>(ser)</i>=eres')},
+ {id:'G3',l:'G',k:'¿Qué?',t:'Preguntas, no y mi/tu/su',de:'Fragen, Verneinung, Possessiv',task:['Elige la respuesta correcta.','Wähle die richtige Lösung.'],
+  h:mk('Merke:','Fragewörter haben einen Akzent: ¿Qu<b>é</b>? ¿Qui<b>é</b>n? ¿C<b>ó</b>mo? ¿De d<b>ó</b>nde?')+mk('Merke:','<b>no</b> steht vor dem Verb: <i>No hablo inglés.</i>')+mk('Merke:','mi/mis = mein(e), tu/tus = dein(e), su/sus = sein(e), ihr(e)'),
+  p:MC('¿___ te llamas? – Me llamo Pablo.=Cómo|Qué|Quién|De dónde;¿___ eres? – Soy de Sevilla.=De dónde|Cómo|Qué|Quién;¿___ es? – Es mi hermana.=Quién|Qué|Cómo|De dónde;¿___ es esto? – Es un loro.=Qué|Quién|Cómo|De dónde;Das sind meine Geschwister.=Son mis hermanos.|Son mi hermanos.|Son tus hermanos.;Ich spreche kein Englisch.=No hablo inglés.|Hablo no inglés.|Hablo inglés no.'),
+  c:MC('¿___ es tu madre? – Es de Hamburgo.=De dónde|Quién|Qué|Cómo;¿___ se llama tu perro? – Toto.=Cómo|Qué|Quién|De dónde;Ist das dein Hund?=¿Es tu perro?|¿Es mi perro?|¿Es tus perro?;Ihre Eltern (von Ana) sind aus Chile.=Sus padres son de Chile.|Su padres son de Chile.|Tus padres son de Chile.;Er ist nicht mein Bruder.=No es mi hermano.|Es no mi hermano.|Es mi hermano no.')},
+ {id:'L1',l:'L',k:'Lectura',t:'Pablo se presenta',de:'Ein Steckbrief aus Sevilla',task:['Lee el texto. ¿Verdadero o falso? / Elige la respuesta correcta.','Lies den Text. Richtig oder falsch? / Wähle die richtige Antwort.'],
+  h:mk('Tipp:','Unterstreiche beim Lesen im Kopf: Wer? Woher? Wie viele?'),
+  text:'¡Hola! Me llamo Pablo y soy de Sevilla. Tengo un hermano, Diego, y una hermana, Carmen. Mi madre es de Alemania, de Hamburgo. Por eso hablo español y alemán. Mi padre trabaja en un hotel.\nTenemos un perro, se llama Toto, y dos gatos. Mi mejor amiga se llama Nuria. Ella no tiene hermanos, pero tiene un loro que habla.\n¿Y tú? ¿Tienes hermanos? ¿Tienes mascotas?',
+  p:V('Pablo es de Sevilla.=v;Pablo tiene un hermano y una hermana.=v;La madre de Pablo es de Hamburgo.=v;Pablo no habla alemán.=f;El padre de Pablo trabaja en un colegio.=f;Nuria tiene hermanos.=f'),
+  c:MC('¿Cómo se llama el perro?=Toto|Diego|Nuria;¿Cuántos gatos tienen?=dos|uno|tres;¿Qué idiomas habla Pablo?=español y alemán|español e inglés|solo español;¿Qué mascota tiene Nuria?=un loro|un perro|un gato;¿Dónde trabaja el padre?=en un hotel|en un colegio|en Hamburgo')},
+ {id:'E1',l:'E',k:'Escritura',t:'Así soy yo',de:'Tarea final vorbereiten',write:{es:'Preséntate: tu nombre, de dónde eres, tu familia, tus mascotas y tus amigos. Puede ser el texto para tu collage o tu rap.',de:'Stell dich vor: Name, Herkunft, Familie, Haustiere, Freund*innen. Das kann der Text für deine Collage oder deinen Rap sein. Mindestens 40 Wörter.',min:40,
+  red:[['Me llamo… y soy de…','Ich heiße … und komme aus …'],['Tengo un hermano / una hermana.','Ich habe einen Bruder / eine Schwester.'],['No tengo mascotas.','Ich habe keine Haustiere.'],['Mi mejor amigo se llama…','Mein bester Freund heißt …'],['Hablo alemán y un poco de español.','Ich spreche Deutsch und ein bisschen Spanisch.']],
+  ck:['Name und Herkunft (ser)','Familie mit tener','mi, tu oder su','mindestens ein Verb auf -ar','eine Verneinung mit no','eine Frage an die Leser*innen']}}
+ ],
+ bil:[['Puedo presentarme y presentar a mi familia.','Ich kann mich und meine Familie vorstellen.',['V1','G2']],['Puedo contar hasta veinte.','Ich kann bis zwanzig zählen.',['V2']],['Puedo usar los verbos en -ar.','Ich kann Verben auf -ar benutzen.',['G1']],['Puedo hacer preguntas.','Ich kann Fragen stellen.',['G3']]]},
+
+/* ===== Unidad 2 ===== */
+{id:'el-barrio',pre:'U2',key:'modulos-es-u2',gr:'7',unit:'Unidad 2',t:'El barrio',band:'¡Vamos! ¡Adelante! 1',
+ tarea:'Ihr stellt euer Stadtviertel oder euren Lieblingsplatz vor.',
+ st:[
+ {id:'V1',l:'V',k:'Barrio',t:'En el barrio',de:'Orte im Viertel',task:['Traduce al español. Escribe el artículo.','Übersetze ins Spanische. Schreib den Artikel dazu.'],
+  h:mk('Tipp:','Lerne Orte mit Artikel und einem Bild im Kopf: <i>la plaza</i> – der Platz mit Brunnen.'),
+  p:T('die Straße=la calle;der Platz=la plaza;der Park=el parque;das Geschäft=la tienda;das Kino=el cine;die Bibliothek=la biblioteca;das Schwimmbad=la piscina;der Supermarkt=el supermercado'),
+  c:T('der Bahnhof=la estación;das Krankenhaus=el hospital;die Kirche=la iglesia;das Museum=el museo;das Restaurant=el restaurante;der Markt=el mercado;das Stadtviertel=el barrio;die Stadt=la ciudad')},
+ {id:'V2',l:'V',k:'¿Dónde?',t:'¿Dónde está?',de:'Ortsangaben',task:['¿Qué significa? / Traduce al español.','Was bedeutet das? / Übersetze ins Spanische.'],
+  h:mk('Merke:','de + el = <b>del</b>: al lado <b>del</b> parque, aber: al lado <b>de la</b> plaza.'),
+  p:MC('al lado de=neben|vor|hinter|zwischen;delante de=vor|hinter|neben|gegenüber;detrás de=hinter|vor|neben|weit weg von;enfrente de=gegenüber|neben|zwischen|hinter;entre=zwischen|neben|in der Nähe von|vor;cerca de=in der Nähe von|weit weg von|neben|hinter;lejos de=weit weg von|in der Nähe von|vor|zwischen;a la derecha de=rechts von|links von|vor|hinter'),
+  c:T('neben=al lado de;hinter=detrás de;vor=delante de;zwischen=entre;weit weg von=lejos de;in der Nähe von=cerca de;links von=a la izquierda de;gegenüber=enfrente de')},
+ {id:'G1',l:'G',k:'hay/estar',t:'Hay o está',de:'es gibt / sich befinden',task:['Elige la forma correcta.','Wähle die richtige Form.'],
+  h:mk('Merke:','<b>hay</b> = es gibt (unbestimmt: <i>hay un parque, hay muchas tiendas</i>).')+mk('Merke:','<b>estar</b> = sich befinden (bestimmt: <i>el parque está…</i>): estoy, estás, está, estamos, estáis, están.'),
+  p:MC('En mi barrio ___ un parque.=hay|está|están;El parque ___ al lado del colegio.=está|hay|están;¿Dónde ___ la estación?=está|hay|están;___ muchas tiendas en la plaza.=Hay|Está|Están;Las tiendas ___ en la calle Mayor.=están|hay|está;¿___ un cine cerca?=Hay|Está|Están'),
+  c:MC('¿Dónde ___ el museo?=está|hay|están;En la plaza ___ una fuente.=hay|está|están;Mis amigos ___ en el parque.=están|hay|está;___ pocas calles tranquilas.=Hay|Están|Está;La biblioteca ___ delante de la iglesia.=está|hay|están;¿Qué ___ en tu barrio?=hay|está|están;Yo ___ en casa.=estoy|hay|está;¿Dónde ___ vosotros?=estáis|hay|están')},
+ {id:'G2',l:'G',k:'Adjetivos',t:'Los adjetivos',de:'Adjektive angleichen',task:['Completa con la forma correcta.','Ergänze die richtige Form.'],
+  h:mk('Merke:','Das Adjektiv passt sich an: el parque bonit<b>o</b>, la plaza bonit<b>a</b>, los parques bonit<b>os</b>, las plazas bonit<b>as</b>.')+mk('Achtung:','Adjektive auf -e: nur Plural ändert sich: grande → grande<b>s</b>. Auch mucho/poco: <i>muchas tiendas, pocos parques</i>.'),
+  p:T('La plaza es ___. <i>(bonito)</i>=bonita;Los parques son ___. <i>(grande)</i>=grandes;Las calles son ___. <i>(ruidoso)</i>=ruidosas;El cine es ___. <i>(moderno)</i>=moderno;Las tiendas son ___. <i>(pequeño)</i>=pequeñas;El parque está al lado ___ colegio. <i>(de + el)</i>=del'),
+  c:T('Mi barrio es ___. <i>(tranquilo)</i>=tranquilo;Las plazas son ___. <i>(bonito)</i>=bonitas;La estación es muy ___. <i>(grande)</i>=grande;Los bares son ___. <i>(ruidoso)</i>=ruidosos;La biblioteca está cerca ___ parque. <i>(de + el)</i>=del;En mi calle hay ___ tiendas. <i>(mucho)</i>=muchas;Hay ___ parques. <i>(poco)</i>=pocos;Las casas son ___. <i>(antiguo)</i>=antiguas')},
+ {id:'G3',l:'G',k:'-er/-ir',t:'Los verbos en -er y -ir',de:'Verben auf -er und -ir',task:['Completa con la forma correcta del verbo.','Ergänze die richtige Verbform.'],
+  h:mk('Merke:','com<b>o</b>, com<b>es</b>, com<b>e</b>, com<b>emos</b>, com<b>éis</b>, com<b>en</b>')+mk('Merke:','viv<b>o</b>, viv<b>es</b>, viv<b>e</b>, viv<b>imos</b>, viv<b>ís</b>, viv<b>en</b> – nur nosotros und vosotros sind anders.'),
+  p:T('Yo ___ en Berlín. <i>(vivir)</i>=vivo;¿Tú ___ un bocadillo? <i>(comer)</i>=comes;Sara ___ en el parque. <i>(leer)</i>=lee;Nosotros ___ un correo. <i>(escribir)</i>=escribimos;¿Vosotros ___ en el centro? <i>(vivir)</i>=vivís;Mis amigos ___ agua. <i>(beber)</i>=beben;Yo ___ la ventana. <i>(abrir)</i>=abro;Ella ___ español. <i>(aprender)</i>=aprende'),
+  c:T('Nosotras ___ en la cafetería. <i>(comer)</i>=comemos;¿Tú ___ cómics? <i>(leer)</i>=lees;Mis abuelos ___ en Valencia. <i>(vivir)</i>=viven;Yo ___ un mensaje a Sara. <i>(escribir)</i>=escribo;¿Vosotras ___ zumo? <i>(beber)</i>=bebéis;Él ___ la puerta. <i>(abrir)</i>=abre;Yo ___ mucho en el colegio. <i>(aprender)</i>=aprendo;¿Qué ___ vosotros? <i>(comer)</i>=coméis')},
+ {id:'L1',l:'L',k:'Lectura',t:'Mi lugar favorito',de:'Sara zeigt ihr Viertel',task:['Lee el texto. ¿Verdadero o falso? / Elige la respuesta correcta.','Lies den Text. Richtig oder falsch? / Wähle die richtige Antwort.'],
+  h:mk('Tipp:','Achte auf die Ortsangaben: delante de, detrás de, al lado de.'),
+  text:'¡Hola! Me llamo Sara y vivo en un barrio de Zaragoza. Mi barrio es pequeño, pero muy bonito. Hay muchas tiendas, una biblioteca y un mercado. Delante de mi casa hay una plaza con una fuente.\nMi lugar favorito es el parque. Está detrás del colegio, al lado de la piscina. Allí leo, como un bocadillo y hablo con mis amigos.\nEn el barrio no hay cine, pero el cine está cerca, en el centro. ¿Y tú? ¿Cuál es tu lugar favorito?',
+  p:V('Sara vive en Zaragoza.=v;El barrio de Sara es muy grande.=f;En el barrio hay un mercado.=v;El parque está delante del colegio.=f;En el barrio hay un cine.=f;En el parque, Sara lee.=v'),
+  c:MC('¿Qué hay delante de la casa de Sara?=una plaza|un parque|un cine;¿Dónde está el parque?=detrás del colegio|al lado del mercado|en el centro;¿Qué hace Sara en el parque?=Lee y habla con sus amigos.|Juega al fútbol.|Escribe correos.;¿Cómo es el barrio?=pequeño y bonito|grande y moderno|ruidoso y feo;¿Dónde está el cine?=en el centro|en el barrio|al lado de la piscina')},
+ {id:'E1',l:'E',k:'Escritura',t:'Mi barrio',de:'Tarea final vorbereiten',write:{es:'Presenta tu barrio o tu lugar favorito.',de:'Stell dein Viertel oder deinen Lieblingsplatz vor. Mindestens 50 Wörter.',min:50,
+  red:[['Vivo en… En mi barrio hay…','Ich wohne in … In meinem Viertel gibt es …'],['Mi lugar favorito es…','Mein Lieblingsplatz ist …'],['Está al lado de / cerca de…','Er liegt neben / in der Nähe von …'],['Allí leo, como y hablo con…','Dort lese ich, esse ich und rede mit …'],['Me gusta porque es tranquilo.','Er gefällt mir, weil er ruhig ist.']],
+  ck:['hay','estar (wo ist etwas?)','drei angeglichene Adjektive','eine Ortsangabe (al lado de, delante de …)','ein Verb auf -er oder -ir','warum es dein Lieblingsort ist']}}
+ ],
+ bil:[['Puedo describir mi barrio.','Ich kann mein Viertel beschreiben.',['V1','G2']],['Puedo decir dónde está algo.','Ich kann sagen, wo etwas ist.',['V2','G1']],['Puedo usar los verbos en -er y -ir.','Ich kann Verben auf -er und -ir benutzen.',['G3']]]},
+
+/* ===== Unidad 3 ===== */
+{id:'mi-colegio',pre:'U3',key:'modulos-es-u3',gr:'7',unit:'Unidad 3',t:'Mi colegio',band:'¡Vamos! ¡Adelante! 1',
+ tarea:'Ihr stellt eure Schule in einem Flyer vor.',
+ st:[
+ {id:'V1',l:'V',k:'Asignaturas',t:'Las asignaturas',de:'Schulfächer und Schule',task:['Traduce al español. Escribe el artículo.','Übersetze ins Spanische. Schreib den Artikel dazu.'],
+  h:mk('Achtung:','Sprachen sind männlich: <b>el</b> inglés, <b>el</b> alemán, <b>el</b> español. Und: <b>los deberes</b> = die Hausaufgaben.'),
+  p:T('Mathe=las matemáticas;Englisch=el inglés;Sport=la educación física;Musik=la música;Biologie=la biología;Geschichte=la historia;Deutsch=el alemán;Kunst=la plástica|la educación plástica'),
+  c:T('Erdkunde=la geografía;Spanisch=el español;die Pause=el recreo;der Stundenplan=el horario;der Lehrer=el profesor;die Hausaufgaben=los deberes;das Schulfach=la asignatura;die Schülerin=la alumna')},
+ {id:'V2',l:'V',k:'Días',t:'Días y números',de:'Wochentage und Zahlen bis 100',task:['Traduce al español. / Escribe el número en letras.','Übersetze ins Spanische. / Schreib die Zahl als Wort.'],
+  h:mk('Merke:','Wochentage werden kleingeschrieben: lunes, martes, miércoles, jueves, viernes, sábado, domingo.')+mk('Merke:','21–29 in einem Wort: veintiuno, veintidós … ab 31 mit <b>y</b>: treinta <b>y</b> uno.'),
+  p:T('Montag=el lunes|lunes;Mittwoch=el miércoles|miércoles;Samstag=el sábado|sábado;Sonntag=el domingo|domingo;30=treinta;45=cuarenta y cinco;21=veintiuno;100=cien'),
+  c:T('Dienstag=el martes|martes;Donnerstag=el jueves|jueves;Freitag=el viernes|viernes;50=cincuenta;67=sesenta y siete;99=noventa y nueve;22=veintidós;80=ochenta')},
+ {id:'G1',l:'G',k:'La hora',t:'La hora',de:'Die Uhrzeit',task:['¿Qué hora es? Elige la frase correcta.','Wie spät ist es? Wähle den richtigen Satz.'],
+  h:mk('Merke:','<b>Es la una.</b> Ab zwei: <b>Son las</b> dos, tres …')+mk('Merke:','y cuarto (Viertel nach), y media (halb), menos cuarto (Viertel vor): <i>9:45 = Son las diez menos cuarto.</i>'),
+  p:MC('8:30=Son las ocho y media.|Es la ocho y media.|Son las nueve y media.;1:00=Es la una.|Son las una.|Es el uno.;10:15=Son las diez y cuarto.|Son las diez menos cuarto.|Son las once y cuarto.;9:45=Son las diez menos cuarto.|Son las nueve menos cuarto.|Son las nueve y cuarto.;7:20=Son las siete y veinte.|Son las ocho menos veinte.|Son las siete menos veinte.;12:50=Es la una menos diez.|Son las doce menos diez.|Es la una y diez.'),
+  c:MC('2:30=Son las dos y media.|Es la dos y media.|Son las tres y media.;6:15=Son las seis y cuarto.|Son las seis menos cuarto.|Son las cinco y cuarto.;11:45=Son las doce menos cuarto.|Son las once menos cuarto.|Son las doce y cuarto.;1:30=Es la una y media.|Son las una y media.|Son las dos y media.;4:10=Son las cuatro y diez.|Son las cuatro menos diez.|Son las diez y cuatro.;8:40=Son las nueve menos veinte.|Son las ocho menos veinte.|Son las nueve y veinte.')},
+ {id:'G2',l:'G',k:'gustar',t:'Me gusta, te gusta',de:'sagen, was einem gefällt',task:['Completa la frase.','Ergänze den Satz.'],
+  h:mk('Merke:','me / te / le + <b>gusta</b> + Singular: <i>Me gusta la música.</i>')+mk('Merke:','me / te / le + <b>gustan</b> + Plural: <i>Te gustan los deportes.</i>'),
+  p:T('A mí me ___ la música. <i>(gustar)</i>=gusta;A ti te ___ los deportes. <i>(gustar)</i>=gustan;¿___ gustan las matemáticas? <i>(dir)</i>=te;A Pablo ___ gusta el inglés. <i>(ihm)</i>=le;A mí no ___ gusta la historia. <i>(mir)</i>=me;A Marta le ___ los animales. <i>(gustar)</i>=gustan'),
+  c:T('A mí me ___ los lunes. <i>(gustar)</i>=gustan;¿A ti ___ gusta el recreo? <i>(dir)</i>=te;A mi profesora ___ gusta la música. <i>(ihr)</i>=le;No me ___ el horario. <i>(gustar)</i>=gusta;A ella ___ gustan las ciencias. <i>(ihr)</i>=le;¿Te ___ la biología? <i>(gustar)</i>=gusta')},
+ {id:'G3',l:'G',k:'nuestro',t:'Tener y nuestro, vuestro',de:'haben, unser, euer',task:['Completa la frase.','Ergänze den Satz.'],
+  h:mk('Merke:','tener: tengo, tienes, tiene, <b>tenemos, tenéis, tienen</b>')+mk('Merke:','nuestro colegio, nuestr<b>a</b> clase, nuestr<b>os</b> libros, nuestr<b>as</b> profesoras – genauso vuestro.'),
+  p:T('Nosotros ___ seis horas de clase. <i>(tener)</i>=tenemos;¿Vosotros ___ educación física hoy? <i>(tener)</i>=tenéis;Mis amigos ___ un examen. <i>(tener)</i>=tienen;___ colegio es grande. <i>(unser)</i>=nuestro;___ profesora es simpática. <i>(unser)</i>=nuestra;¿Dónde están ___ libros? <i>(euer)</i>=vuestros'),
+  c:T('Yo ___ muchos deberes. <i>(tener)</i>=tengo;¿Cuántos alumnos ___ tu clase? <i>(tener)</i>=tiene;Nosotras ___ recreo a las once. <i>(tener)</i>=tenemos;___ clases son interesantes. <i>(unser)</i>=nuestras;¿Cómo se llama ___ profesor? <i>(euer)</i>=vuestro;¿Vosotras ___ clase de inglés? <i>(tener)</i>=tenéis;___ amigos son de Málaga. <i>(unser)</i>=nuestros;___ horario es difícil. <i>(euer)</i>=vuestro')},
+ {id:'L1',l:'L',k:'Lectura',t:'Un correo de Málaga',de:'Marta erzählt von ihrer Schule',task:['Lee el correo. ¿Verdadero o falso? / Elige la respuesta correcta.','Lies die E-Mail. Richtig oder falsch? / Wähle die richtige Antwort.'],
+  h:mk('Tipp:','Zahlen und Uhrzeiten sind wichtige Informationen. Lies diese Stellen zweimal.'),
+  text:'¡Hola, Jana! Te escribo desde mi colegio en Málaga. Mi colegio es grande: tiene 600 alumnos y 50 profesores. Las clases empiezan a las ocho y media y terminan a las tres menos cuarto. ¡Es mucho!\nMi asignatura favorita es la biología, porque me gustan los animales. No me gustan las matemáticas: son difíciles. El lunes y el jueves tenemos educación física. Nuestro profesor de inglés es de Irlanda y es muy simpático.\n¿Y en tu colegio? ¿Cuántas horas de clase tenéis? Un abrazo, Marta',
+  p:V('El colegio de Marta tiene 600 alumnos.=v;Las clases empiezan a las ocho.=f;A Marta le gusta la biología.=v;Para Marta, las matemáticas son fáciles.=f;El profesor de inglés es de Irlanda.=v;Tienen educación física el martes.=f'),
+  c:MC('¿A qué hora terminan las clases?=a las tres menos cuarto|a las tres y cuarto|a las dos y media;¿Por qué le gusta la biología a Marta?=Le gustan los animales.|Es fácil.|El profesor es simpático.;¿Cuántos profesores hay?=cincuenta|quince|seiscientos;¿Qué días tienen educación física?=el lunes y el jueves|el martes y el viernes|el miércoles;¿Qué pregunta Marta al final?=¿Cuántas horas de clase tenéis?|¿Te gusta el inglés?|¿Dónde está tu colegio?')},
+ {id:'E1',l:'E',k:'Escritura',t:'Nuestro colegio',de:'Tarea final vorbereiten',write:{es:'Escribe el texto para un flyer: presenta tu colegio a alumnos de España.',de:'Schreib den Text für einen Flyer: Stell deine Schule Schüler*innen aus Spanien vor. Mindestens 50 Wörter.',min:50,
+  red:[['Nuestro colegio tiene … alumnos.','Unsere Schule hat … Schüler*innen.'],['Las clases empiezan a las…','Der Unterricht beginnt um …'],['Tenemos inglés, español y…','Wir haben Englisch, Spanisch und …'],['Me gusta mucho… / No me gustan…','Mir gefällt sehr … / Mir gefallen … nicht.'],['¿Cuántas horas de clase tenéis?','Wie viele Stunden habt ihr?']],
+  ck:['Zahlen (alumnos, profesores …)','eine Uhrzeit','mindestens drei Fächer','me gusta / no me gusta','nuestro oder nuestra','eine Frage an die Leser*innen']}}
+ ],
+ bil:[['Puedo hablar de las asignaturas.','Ich kann über Schulfächer sprechen.',['V1','G2']],['Puedo decir la hora y los días.','Ich kann Uhrzeit und Wochentage angeben.',['V2','G1']],['Puedo hablar de nuestro colegio.','Ich kann über unsere Schule sprechen.',['G3']]]},
+
+/* ===== Unidad 4 ===== */
+{id:'mi-habitacion',pre:'U4',key:'modulos-es-u4',gr:'7',unit:'Unidad 4',t:'Mi habitación',band:'¡Vamos! ¡Adelante! 1',
+ tarea:'Ihr trefft eine Verabredung mit Freunden für das Wochenende.',
+ st:[
+ {id:'V1',l:'V',k:'Habitación',t:'Mi habitación',de:'Im Zimmer',task:['Traduce al español. Escribe el artículo.','Übersetze ins Spanische. Schreib den Artikel dazu.'],
+  h:mk('Achtung:','<b>la</b> habitación (Zimmer), <b>el</b> sofá, <b>el</b> móvil – Endung verrät nicht immer das Geschlecht.'),
+  p:T('das Bett=la cama;der Tisch=la mesa;der Stuhl=la silla;der Schrank=el armario;das Regal=la estantería;die Lampe=la lámpara;das Fenster=la ventana;die Tür=la puerta'),
+  c:T('das Sofa=el sofá;der Teppich=la alfombra;der Computer=el ordenador;das Handy=el móvil;der Schreibtisch=el escritorio;die Wand=la pared;das Zimmer=la habitación;das Poster=el póster')},
+ {id:'V2',l:'V',k:'Tiempo libre',t:'El tiempo libre',de:'Freizeit',task:['¿Qué significa? / Traduce al español.','Was bedeutet das? / Übersetze ins Spanische.'],
+  h:mk('Merke:','<b>jugar</b> = ein Spiel spielen (jugar al fútbol), <b>tocar</b> = ein Instrument spielen (tocar la guitarra).'),
+  p:MC('jugar al fútbol=Fußball spielen|Gitarre spielen|fernsehen|ausgehen;tocar la guitarra=Gitarre spielen|Fußball spielen|ins Kino gehen|lesen;salir con amigos=mit Freunden ausgehen|Freunde einladen|Freunde anrufen|Freunde besuchen;ver la tele=fernsehen|Musik hören|Fotos machen|lesen;quedar=sich verabreden|aufräumen|spielen|einkaufen;¡Vale!=Okay!|Schade!|Niemals!|Hilfe!;ordenar=aufräumen|bestellen|spielen|einkaufen;el fin de semana=das Wochenende|der Feiertag|die Ferien|der Abend'),
+  c:T('Fußball spielen=jugar al fútbol;ins Kino gehen=ir al cine;fernsehen=ver la tele|ver la televisión;Gitarre spielen=tocar la guitarra;mit Freunden ausgehen=salir con amigos|salir con los amigos;okay, einverstanden=vale;sich verabreden=quedar;aufräumen=ordenar')},
+ {id:'G1',l:'G',k:'tener que',t:'Tener que, poder, querer',de:'müssen, können, wollen',task:['Completa con la forma correcta.','Ergänze die richtige Form.'],
+  h:mk('Merke:','tener <b>que</b> + Infinitiv = müssen: <i>Tengo que ordenar.</i>')+mk('Merke:','poder: p<b>ue</b>do, p<b>ue</b>des, p<b>ue</b>de, podemos, podéis, p<b>ue</b>den – querer: qu<b>ie</b>ro … queremos, queréis, qu<b>ie</b>ren'),
+  p:T('Yo ___ ordenar mi habitación. <i>(tener que)</i>=tengo que;¿Tú ___ venir? <i>(poder)</i>=puedes;Nosotros ___ ir al cine. <i>(querer)</i>=queremos;Mis padres no ___ salir hoy. <i>(querer)</i>=quieren;¿Vosotros ___ jugar mañana? <i>(poder)</i>=podéis;Hugo ___ hacer los deberes. <i>(tener que)</i>=tiene que;Yo no ___ ir. <i>(poder)</i>=puedo;Ella ___ un helado. <i>(querer)</i>=quiere'),
+  c:T('Nosotras ___ estudiar. <i>(tener que)</i>=tenemos que;¿___ venir al parque? <i>(querer, tú)</i>=quieres;Ellos no ___ jugar hoy. <i>(poder)</i>=pueden;Yo ___ ver la película. <i>(querer)</i>=quiero;Vosotros ___ ordenar la cocina. <i>(tener que)</i>=tenéis que;¿Mi hermano ___ venir también? <i>(poder)</i>=puede;Nosotros no ___ salir. <i>(poder)</i>=podemos;¿Vosotras ___ jugar? <i>(querer)</i>=queréis')},
+ {id:'G2',l:'G',k:'ir/hacer',t:'Ir, hacer, salir, poner, jugar',de:'unregelmäßige Verben',task:['Completa con la forma correcta del verbo.','Ergänze die richtige Verbform.'],
+  h:mk('Merke:','ir: voy, vas, va, vamos, vais, van')+mk('Merke:','yo-Form mit -go: ha<b>go</b>, sal<b>go</b>, pon<b>go</b>. jugar: j<b>ue</b>go, j<b>ue</b>gas, j<b>ue</b>ga, jugamos, jugáis, j<b>ue</b>gan'),
+  p:T('Yo ___ al cine. <i>(ir)</i>=voy;¿Tú ___ al parque? <i>(ir)</i>=vas;Nosotros ___ a la piscina. <i>(ir)</i>=vamos;Yo ___ los deberes. <i>(hacer)</i>=hago;Yo ___ con mis amigos. <i>(salir)</i>=salgo;Yo ___ la mesa. <i>(poner)</i>=pongo;Nosotros ___ al fútbol. <i>(jugar)</i>=jugamos;Ellos ___ al baloncesto. <i>(jugar)</i>=juegan'),
+  c:T('¿Vosotros ___ a la fiesta? <i>(ir)</i>=vais;¿Qué ___ Nerea? <i>(hacer)</i>=hace;¿Tú ___ el sábado? <i>(salir)</i>=sales;Ellos ___ música. <i>(poner)</i>=ponen;Yo ___ al tenis. <i>(jugar)</i>=juego;Él ___ al colegio. <i>(ir)</i>=va;¿Qué ___ vosotros? <i>(hacer)</i>=hacéis;Nosotras ___ mucho. <i>(salir)</i>=salimos')},
+ {id:'G3',l:'G',k:'al',t:'A + el = al',de:'zum, ins, in die',task:['Elige la forma correcta.','Wähle die richtige Form.'],
+  h:mk('Merke:','a + el = <b>al</b>: <i>Vamos al cine.</i> Aber: <i>Vamos a la piscina.</i>'),
+  p:MC('Vamos ___ cine.=al|a la|a el;Voy ___ piscina.=a la|al|a el;Juego ___ fútbol.=al|a la|el;¿Vamos ___ parque?=al|a la|de;Hugo va ___ casa de Nerea.=a|al|a la;Mis padres van ___ supermercado.=al|a la|del'),
+  c:MC('Jugamos ___ baloncesto.=al|a la|el;Voy ___ biblioteca.=a la|al|a el;¿Vienes ___ concierto?=al|a la|a el;Vamos ___ playa.=a la|al|a el;¿Juegas ___ tenis?=al|a la|el')},
+ {id:'L1',l:'L',k:'Lectura',t:'¿Qué hacemos el sábado?',de:'Ein Chat zwischen Nerea und Hugo',task:['Lee el chat. ¿Verdadero o falso? / Elige la respuesta correcta.','Lies den Chat. Richtig oder falsch? / Wähle die richtige Antwort.'],
+  h:mk('Tipp:','Achte darauf, wer was vorschlägt und ob die andere Person annimmt oder ablehnt.'),
+  text:'Nerea: ¡Hola, Hugo! ¿Qué haces el sábado?\nHugo: Por la mañana tengo que ordenar mi habitación. ¡Es un desastre!\nNerea: Jaja. ¿Quieres ir al cine por la tarde? Hay una película de terror.\nHugo: Mmm, no me gustan las películas de terror. ¿Por qué no jugamos al baloncesto en el parque?\nNerea: Vale, buena idea. ¿A qué hora?\nHugo: ¿A las cinco? Puedo llevar el balón.\nNerea: Perfecto. Mi hermano también quiere venir. ¿Puede?\nHugo: ¡Claro! Hasta el sábado.',
+  p:V('Hugo tiene que ordenar su habitación el sábado.=v;A Hugo le gustan las películas de terror.=f;Hugo propone jugar al baloncesto.=v;Quedan a las seis.=f;Nerea lleva el balón.=f;El hermano de Nerea quiere venir.=v'),
+  c:MC('¿Qué propone Nerea primero?=ir al cine|jugar al baloncesto|ordenar la habitación;¿Dónde juegan?=en el parque|en el colegio|en casa de Hugo;¿Qué tiene que hacer Hugo por la mañana?=ordenar su habitación|ir al cine|comprar un balón;¿A qué hora quedan?=a las cinco|a las cuatro|a las siete;¿Qué contesta Hugo a la pregunta de Nerea sobre su hermano?=¡Claro!|No, lo siento.|No sé.')},
+ {id:'E1',l:'E',k:'Escritura',t:'¿Quedamos?',de:'Tarea final vorbereiten',write:{es:'Escribe un chat: quedas con un amigo o una amiga para el fin de semana.',de:'Schreib einen Chat: Du verabredest dich mit einem Freund oder einer Freundin fürs Wochenende. Mindestens 40 Wörter.',min:40,
+  red:[['¿Qué haces el sábado?','Was machst du am Samstag?'],['¿Quieres ir al cine?','Willst du ins Kino gehen?'],['Lo siento, tengo que…','Tut mir leid, ich muss …'],['¡Vale! ¡Buena idea!','Okay! Gute Idee!'],['¿A qué hora? – A las cinco.','Um wie viel Uhr? – Um fünf.'],['¡Hasta el sábado!','Bis Samstag!']],
+  ck:['ein Vorschlag (¿Vamos a …? / ¿Quieres …?)','eine Absage mit Grund (tengo que …)','eine Zusage (¡Vale!)','Uhrzeit und Ort','al (a + el)','Begrüßung und Verabschiedung']}}
+ ],
+ bil:[['Puedo describir mi habitación.','Ich kann mein Zimmer beschreiben.',['V1']],['Puedo hablar del tiempo libre.','Ich kann über Freizeit sprechen.',['V2','G2']],['Puedo decir qué tengo que, puedo y quiero hacer.','Ich kann sagen, was ich muss, kann und will.',['G1']],['Puedo quedar con amigos.','Ich kann mich mit Freunden verabreden.',['G3','L1']]]},
+
+/* ===== Unidad 5 ===== */
+{id:'el-cumpleanos',pre:'U5',key:'modulos-es-u5',gr:'8',unit:'Unidad 5',t:'El cumpleaños',band:'¡Vamos! ¡Adelante! 1',
+ tarea:'Ihr organisiert zusammen eine Party.',
+ st:[
+ {id:'V1',l:'V',k:'Meses',t:'Meses y estaciones',de:'Monate und Jahreszeiten',task:['Traduce al español.','Übersetze ins Spanische.'],
+  h:mk('Merke:','Monate werden kleingeschrieben: enero, febrero … Datum: <i>el 14 de marzo</i>.'),
+  p:T('Januar=enero;März=marzo;Juni=junio;August=agosto;Oktober=octubre;Dezember=diciembre;der Frühling=la primavera;der Winter=el invierno'),
+  c:T('Februar=febrero;April=abril;Mai=mayo;Juli=julio;September=septiembre|setiembre;November=noviembre;der Sommer=el verano;der Herbst=el otoño')},
+ {id:'V2',l:'V',k:'Comida',t:'Comida y bebida',de:'Essen und Trinken',task:['Traduce al español. Escribe el artículo.','Übersetze ins Spanische. Schreib den Artikel dazu.'],
+  h:mk('Achtung:','<b>el</b> agua ist weiblich, hat aber im Singular el: <i>el agua fría</i>.'),
+  p:T('das Wasser=el agua;der Saft=el zumo;der Kuchen (Torte)=la tarta;das Brot=el pan;der Käse=el queso;das Obst=la fruta;die Chips=las patatas fritas;der Schinken=el jamón'),
+  c:T('die Milch=la leche;das Eis=el helado;das Ei=el huevo;der Salat=la ensalada;das Hähnchen=el pollo;die Getränke=las bebidas;das Essen=la comida;die Limonade=la limonada')},
+ {id:'G1',l:'G',k:'ir a',t:'Ir a + infinitivo',de:'Pläne ausdrücken',task:['Completa con ir a + infinitivo.','Ergänze mit ir a + Infinitiv.'],
+  h:mk('Merke:','ir a + Infinitiv = etwas vorhaben, Futur: <i>Voy a hacer una tarta.</i> = Ich werde einen Kuchen backen.')+mk('Merke:','voy, vas, va, vamos, vais, van + <b>a</b> + Infinitiv'),
+  p:T('Yo ___ una tarta. <i>(hacer)</i>=voy a hacer;¿Tú ___ a Lola? <i>(invitar)</i>=vas a invitar;Alba ___ música. <i>(poner)</i>=va a poner;Nosotros ___ en la fiesta. <i>(bailar)</i>=vamos a bailar;¿Vosotros ___ bebidas? <i>(comprar)</i>=vais a comprar;Mis primos ___ un regalo. <i>(traer)</i>=van a traer'),
+  c:T('Yo ___ a mis amigos. <i>(llamar)</i>=voy a llamar;Nosotras ___ la casa. <i>(decorar)</i>=vamos a decorar;¿Qué ___ el sábado? <i>(hacer, tú)</i>=vas a hacer;Mi madre ___ una tortilla. <i>(preparar)</i>=va a preparar;Ellos ___ fotos. <i>(hacer)</i>=van a hacer;¿Vosotras ___ a la fiesta? <i>(venir)</i>=vais a venir;Yo no ___ tarta. <i>(comer)</i>=voy a comer;Lola ___ trece años. <i>(cumplir)</i>=va a cumplir')},
+ {id:'G2',l:'G',k:'a / para',t:'Invito a… / para + infinitivo',de:'a vor Personen, para = um zu',task:['Elige: a, para o nada (–).','Wähle: a, para oder nichts (–).'],
+  h:mk('Merke:','Vor Personen als Objekt steht <b>a</b>: <i>Invito <b>a</b> Maite.</i> Vor Sachen nicht: <i>Veo una película.</i>')+mk('Merke:','<b>para</b> + Infinitiv = um … zu: <i>Compro globos para decorar.</i>'),
+  p:MC('Invito ___ Maite.=a|–|para;Vemos ___ una película.=–|a|para;Voy a visitar ___ mis abuelos.=a|–|para;Compro globos ___ decorar la casa.=para|a|–;Llamo ___ mi madre.=a|–|para;Necesito dinero ___ comprar un regalo.=para|a|–'),
+  c:MC('Busco ___ mi hermano.=a|–|para;Busco ___ mi móvil.=–|a|para;Hago una tarta ___ celebrar el cumpleaños.=para|a|–;¿Invitas ___ Hugo?=a|–|para;Escuchamos ___ música.=–|a|para')},
+ {id:'G3',l:'G',k:'¡Haz!',t:'El imperativo',de:'Aufforderungen',task:['Completa con el imperativo.','Ergänze mit dem Imperativ.'],
+  h:mk('Merke:','tú: wie 3. Person Singular: compra, come, escribe. vosotros: Infinitiv -r → <b>-d</b>: comprad, comed, escribid.')+mk('Achtung:','Unregelmäßig bei tú: hacer → <b>haz</b>, poner → <b>pon</b>, venir → <b>ven</b>, salir → <b>sal</b>.'),
+  p:T('¡___ la tarta! <i>(comprar, tú)</i>=compra;¡___ la casa! <i>(decorar, vosotros)</i>=decorad;¡___ un mensaje! <i>(escribir, tú)</i>=escribe;¡___ más! <i>(comer, vosotros)</i>=comed;¡___ los deberes! <i>(hacer, tú)</i>=haz;¡___ la mesa! <i>(poner, tú)</i>=pon;¡___ a mi fiesta! <i>(venir, tú)</i>=ven;¡___ música! <i>(traer, vosotros)</i>=traed'),
+  c:T('¡___ la puerta! <i>(abrir, tú)</i>=abre;¡___ conmigo! <i>(bailar, tú)</i>=baila;¡___ el texto! <i>(leer, vosotros)</i>=leed;¡___ a la fiesta! <i>(venir, vosotros)</i>=venid;¡___ la música! <i>(poner, tú)</i>=pon;¡___ ahora! <i>(salir, tú)</i>=sal;¡___ la tarta! <i>(probar, vosotros)</i>=probad;¡___ algo! <i>(hacer, tú)</i>=haz')},
+ {id:'L1',l:'L',k:'Lectura',t:'¡Estás invitado!',de:'Eine Einladung',task:['Lee la invitación. ¿Verdadero o falso? / Elige la respuesta correcta.','Lies die Einladung. Richtig oder falsch? / Wähle die richtige Antwort.'],
+  h:mk('Tipp:','Bei Einladungen zählen die W-Fragen: Wann? Wo? Was mitbringen?'),
+  text:'¡Hola a todos! El 14 de marzo cumplo trece años y voy a hacer una fiesta. Va a ser el sábado 15 de marzo, a las cinco de la tarde, en el jardín de mis abuelos (calle del Sol, 8).\nMi madre va a preparar una tortilla y mi padre va a hacer una tarta de chocolate. Vosotros, por favor, traed algo para beber: zumo, limonada o agua. ¡Y traed música! Vamos a bailar y a jugar.\nSi no podéis venir, escribidme un mensaje antes del jueves. ¡Hasta pronto! Lola',
+  p:V('Lola cumple trece años.=v;La fiesta es el 14 de marzo.=f;La fiesta es en el jardín de los abuelos.=v;El padre va a preparar una tortilla.=f;Los invitados tienen que traer bebidas.=v;Lola no quiere música en la fiesta.=f'),
+  c:MC('¿A qué hora empieza la fiesta?=a las cinco|a las tres|a las ocho;¿Qué va a hacer el padre?=una tarta de chocolate|una tortilla|una ensalada;¿Qué van a hacer en la fiesta?=bailar y jugar|ver una película|nadar en la piscina;¿Qué tienes que hacer si no puedes ir?=escribir un mensaje antes del jueves|llamar a la madre de Lola|traer un regalo;¿Cuándo es el cumpleaños de Lola?=el 14 de marzo|el 15 de marzo|el 8 de marzo')},
+ {id:'E1',l:'E',k:'Escritura',t:'Mi invitación',de:'Tarea final vorbereiten',write:{es:'Escribe una invitación para tu fiesta.',de:'Schreib eine Einladung zu deiner Party. Mindestens 50 Wörter.',min:50,
+  red:[['Voy a hacer una fiesta.','Ich mache eine Party.'],['Va a ser el … de …, a las …','Sie ist am … um …'],['Vamos a bailar y a comer…','Wir werden tanzen und … essen.'],['¡Traed…! ¡Ven a mi fiesta!','Bringt … mit! Komm zu meiner Party!'],['para celebrar mi cumpleaños','um meinen Geburtstag zu feiern']],
+  ck:['Datum mit Monat','Uhrzeit und Ort','ir a + Infinitiv','mindestens zwei Imperative','Essen und Getränke','para + Infinitiv']}}
+ ],
+ bil:[['Puedo hablar de los meses y las estaciones.','Ich kann über Monate und Jahreszeiten sprechen.',['V1']],['Puedo hablar de comida y bebida.','Ich kann über Essen und Trinken sprechen.',['V2']],['Puedo hablar de planes.','Ich kann über Pläne sprechen.',['G1']],['Puedo invitar y dar instrucciones.','Ich kann einladen und Anweisungen geben.',['G2','G3']]]},
+
+/* ===== Unidad 6 (erstes Modul, Kleiderstange) ===== */
+{id:'la-ropa',pre:'U6',key:'modulos-es-u6-ropa',gr:'8',unit:'Unidad 6',t:'La ropa',band:'¡Vamos! ¡Adelante! 1',rail:true,
+ tarea:'Ihr organisiert eine Modenschau oder entwerft eine Schuluniform.',
+ st:[
+ {id:'V1',l:'V',k:'Ropa',g:'shirt',t:'La ropa',de:'Kleidung',task:['Traduce al español. Escribe el artículo.','Übersetze ins Spanische. Schreib den Artikel dazu.'],
+  h:mk('Merke:','Lerne jedes Nomen mit Artikel: <b>la</b> falda, <b>el</b> abrigo.')+mk('Achtung:','Im Spanischen oft Plural, im Deutschen Singular: <b>los pantalones</b> = die Hose, <b>los vaqueros</b> = die Jeans, <b>las gafas de sol</b> = die Sonnenbrille.'),
+  p:T('der Rock=la falda;die Hose=los pantalones;die Socken=los calcetines;der Mantel=el abrigo;die Sonnenbrille=las gafas de sol;das Kleid=el vestido;der Schal=la bufanda;die Handschuhe=los guantes'),
+  c:T('die Bluse=la blusa;der Pullover=el jersey;die Schuhe=los zapatos;die Jacke=la chaqueta;das T-Shirt=la camiseta;die Jeans=los vaqueros;die Sandalen=las sandalias;die Sportschuhe=las zapatillas de deporte')},
+ {id:'V2',l:'V',k:'Adjetivos',g:'scarf',t:'Colores y adjetivos',de:'Farben und Adjektive',task:['¿Qué significa? / Traduce al español.','Was bedeutet das? / Übersetze ins Spanische.'],
+  h:mk('Merke:','Adjektive lernst du in der männlichen Form: <b>corto</b>, <b>negro</b>.')+mk('Tipp:','<b>quedar</b> = passen, stehen: <i>La falda me queda bien.</i> = Der Rock steht mir gut.'),
+  p:MC('corto=kurz|lang|eng|weit;largo=lang|kurz|hell|teuer;ancho=weit, breit|eng|kurz|dunkel;estrecho=eng|weit, breit|lang|billig;claro=hell|dunkel|eng|grau;quedar=passen, stehen|tragen|gefallen|lieber mögen;preferir=lieber mögen, vorziehen|gefallen|tragen|kaufen;llevar=tragen (Kleidung)|passen, stehen|kaufen|suchen'),
+  c:T('schwarz=negro;grau=gris;weiß=blanco;gelb=amarillo;braun=marrón;kurz=corto;eng=estrecho;lieber mögen, vorziehen=preferir')},
+ {id:'G1',l:'G',k:'Colores',g:'skirt',t:'Los colores',de:'Farben angleichen',task:['Completa con la forma correcta del color.','Ergänze die richtige Form der Farbe.'],
+  h:mk('Merke:','Die Farbe steht hinter dem Nomen und passt sich an: la falda roj<b>a</b>, los zapatos roj<b>os</b>.')+mk('','Farben auf -e oder Konsonant: nur Plural ändert sich: verde → verde<b>s</b>, azul → azul<b>es</b>. <b>naranja, rosa, lila</b> bleiben meist gleich.')+mk('Achtung:','marrón → marrones (ohne Akzent), gris → grises.'),
+  p:T('la falda ___ <i>(rojo)</i>=roja;los zapatos ___ <i>(negro)</i>=negros;la camiseta ___ <i>(verde)</i>=verde;los calcetines ___ <i>(azul)</i>=azules;las sandalias ___ <i>(marrón)</i>=marrones;el jersey ___ <i>(naranja)</i>=naranja;las gafas de sol ___ <i>(rosa)</i>=rosa|rosas;el vestido ___ <i>(blanco)</i>=blanco'),
+  c:T('las blusas ___ <i>(amarillo)</i>=amarillas;el abrigo ___ <i>(gris)</i>=gris;los guantes ___ <i>(gris)</i>=grises;la chaqueta ___ <i>(azul)</i>=azul;los vaqueros ___ <i>(lila)</i>=lila|lilas;las bufandas ___ <i>(blanco)</i>=blancas;las zapatillas ___ <i>(verde)</i>=verdes;la falda ___ <i>(marrón)</i>=marrón')},
+ {id:'G2',l:'G',k:'Este/ese',g:'jacket',t:'Este, ese, aquel',de:'hier, da, dort',task:['Elige la forma correcta. Fíjate en aquí, ahí, allí.','Wähle die richtige Form. Achte auf aquí, ahí, allí.'],
+  h:mk('Merke:','<b>este</b> … de aquí (bei mir) · <b>ese</b> … de ahí (bei dir) · <b>aquel</b> … de allí (weit weg).')+mk('','este · esta · estos · estas — ese · esa · esos · esas — aquel · aquella · aquellos · aquellas')+mk('Achtung:','Maskulin Singular endet nicht auf -o: <b>este</b> jersey, <b>ese</b> abrigo, <b>aquel</b> vestido.'),
+  p:MC('¿Te gusta ___ camiseta de aquí?=esta|este|esa|aquella;___ zapatos de ahí son de mi hermano.=Esos|Estos|Esas|Aquellos;Mira ___ abrigo de allí. ¡Qué bonito!=aquel|aquello|ese|este;___ gafas de sol de aquí son muy baratas.=Estas|Estos|Esas|Aquellas;¿Cuánto cuesta ___ vestido de ahí?=ese|eso|esa|este;Quiero ___ sandalias de allí.=aquellas|aquellos|esas|estas'),
+  c:MC('___ jersey de aquí es muy ancho.=Este|Esto|Ese|Aquel;¿Te gustan ___ pantalones de ahí?=esos|estos|esas|aquellos;___ chaqueta de allí es de Pablo.=Aquella|Aquel|Esa|Esta;Me gusta ___ falda de ahí.=esa|ese|esta|aquella;___ calcetines de aquí son rojos.=Estos|Estas|Esos|Aquellos;Mira ___ chicos de allí.=aquellos|aquellas|esos|estos;¿Prefieres ___ bufanda de aquí?=esta|este|esa|aquella;___ guantes de ahí son muy caros.=Esos|Esas|Estos|Aquellos')},
+ {id:'G3',l:'G',k:'Que',g:'trousers',t:'El chico que lleva…',de:'Relativsatz mit que',task:['Elige la frase correcta. / Completa con la forma del verbo.','Wähle den richtigen Satz. / Ergänze die Verbform.'],
+  h:mk('Merke:','<b>que</b> = der, die, das, welche – immer gleich, für Personen und Sachen.')+mk('Achtung:','Das Verb kommt nicht ans Ende! Es steht direkt nach que: <i>la chica que <b>lleva</b> una blusa</i>. Und: que im Relativsatz ohne Akzent.'),
+  p:MC('Ana ist das Mädchen, das eine blaue Bluse trägt.=Ana es la chica que lleva una blusa azul.|Ana es la chica que una blusa azul lleva.|Ana es la chica qué lleva una blusa azul.;Die Schuhe, die du trägst, sind schön.=Los zapatos que llevas son bonitos.|Los zapatos que son bonitos llevas.|Los zapatos llevas que son bonitos.').concat(T('Pablo es el chico que ___ una gorra roja. <i>(llevar)</i>=lleva;Las zapatillas que ___ son nuevas. <i>(llevar, yo)</i>=llevo;¿Es tuyo el jersey que ___ en la silla? <i>(estar)</i>=está;Los chicos que ___ son mis amigos. <i>(bailar)</i>=bailan')),
+  c:MC('Das ist der Pullover, den ich trage.=Este es el jersey que llevo.|Este es el jersey qué llevo.|Este es el jersey llevo que.;Der Junge, der die Jeans trägt, heißt Leo.=El chico que lleva los vaqueros se llama Leo.|El chico que los vaqueros lleva se llama Leo.|El chico lleva que los vaqueros se llama Leo.').concat(T('La chica que ___ el vestido verde es mi prima. <i>(llevar)</i>=lleva;Los pantalones que ___ son muy anchos. <i>(llevar, tú)</i>=llevas;Tengo una amiga que ___ en Sevilla. <i>(vivir)</i>=vive;Las camisetas que ___ son baratas. <i>(comprar, nosotros)</i>=compramos;El chico que ___ con Inés es Leo. <i>(hablar)</i>=habla'),MC('Die Sonnenbrille, die Carla trägt, ist rosa.=Las gafas de sol que lleva Carla son rosas.|Las gafas de sol que Carla son rosas lleva.|Las gafas de sol qué lleva Carla son rosas.'))},
+ {id:'G4',l:'G',k:'Gerundio',g:'dress',t:'Estar + gerundio',de:'gerade etwas tun',task:['Completa con estar + gerundio.','Ergänze mit estar + gerundio.'],
+  h:mk('Merke:','estar + gerundio = gerade etwas tun. estoy, estás, está, estamos, estáis, están.')+mk('','-ar → <b>-ando</b> (buscando) · -er / -ir → <b>-iendo</b> (comiendo, escribiendo)')+mk('Achtung:','leer → <b>leyendo</b>. Wie im Englischen: <i>I’m dancing.</i> = Estoy bailando.'),
+  p:T('Yo ___ mi bufanda. <i>(buscar)</i>=estoy buscando;¿Tú ___ un bocadillo? <i>(comer)</i>=estás comiendo;Pablo ___ un mensaje. <i>(escribir)</i>=está escribiendo;Nosotras ___ los vestidos. <i>(mirar)</i>=estamos mirando;¿Vosotros ___ agua? <i>(beber)</i>=estáis bebiendo;Mis padres ___ la maleta. <i>(hacer)</i>=están haciendo;Inés ___ un libro. <i>(leer)</i>=está leyendo;Yo ___ la puerta. <i>(abrir)</i>=estoy abriendo'),
+  c:T('Leo ___ un sombrero de papel. <i>(hacer)</i>=está haciendo;Nosotros ___ en la fiesta. <i>(bailar)</i>=estamos bailando;¿Qué ___? <i>(hacer, tú)</i>=estás haciendo;Mis amigas ___ música. <i>(escuchar)</i>=están escuchando;Yo ___ la ventana. <i>(abrir)</i>=estoy abriendo;¿Vosotras ___ el periódico? <i>(leer)</i>=estáis leyendo;Carla ___ con su madre. <i>(hablar)</i>=está hablando;Tú ___ un correo a Tim. <i>(escribir)</i>=estás escribiendo')},
+ {id:'L1',l:'L',k:'Lectura',g:'sweater',t:'Moda reciclada',de:'Eine Nachricht aus Valencia',task:['Lee el mensaje de Inés. ¿Verdadero o falso? / Elige la respuesta correcta.','Lies Inés’ Nachricht. Richtig oder falsch? / Wähle die richtige Antwort.'],
+  h:mk('Tipp:','Lies erst den ganzen Text, ohne jedes Wort zu verstehen. Dann lies die Fragen und such die Stelle im Text.'),
+  text:'¡Hola, Tim! ¿Qué tal? Te escribo desde Valencia. Esta semana en mi instituto hay una semana de la moda. El viernes hacemos un desfile con ropa vieja de casa: ¡moda reciclada!\nAhora mismo estoy buscando ropa en el armario de mi madre. Tengo una falda larga y amarilla y un jersey gris muy ancho. Mi amigo Leo está haciendo un sombrero con papel de periódico. ¡Es muy divertido!\nMi hermana Carla no quiere participar. Prefiere mirar. Dice que el desfile es para niños… pero yo creo que está un poco nerviosa.\n¿Y tú? ¿Qué ropa llevas hoy? ¡Mándame una foto! Besos, Inés',
+  p:V('Inés vive en Valencia.=v;El desfile es el lunes.=f;Para el desfile, los alumnos compran ropa nueva.=f;Inés está buscando ropa en el armario de su madre.=v;El jersey de Inés es estrecho.=f;Carla prefiere mirar el desfile.=v'),
+  c:MC('¿Qué es la „moda reciclada“?=ropa vieja de casa|ropa muy cara|el uniforme del instituto;¿De qué color es la falda de Inés?=amarilla|gris|roja;¿Qué está haciendo Leo?=un sombrero de papel|una camiseta|fotos del desfile;¿Por qué no participa Carla, según Inés?=Está un poco nerviosa.|Está enferma.|No tiene ropa.;¿Qué quiere Inés de Tim?=una foto|un sombrero|una falda')},
+ {id:'E1',l:'E',k:'Escritura',g:'coat',t:'Mi look para el desfile',de:'Tarea final vorbereiten',write:{es:'El viernes hay un desfile de moda en tu instituto. Describe tu look y el look de una amiga o un amigo. Escribe 50 palabras como mínimo.',de:'Am Freitag gibt es eine Modenschau an deiner Schule. Beschreibe dein Outfit und das einer Freundin oder eines Freundes. Mindestens 50 Wörter. Du darfst eine Person erfinden.',min:50,
+  red:[['Para el desfile llevo…','Für die Modenschau trage ich …'],['Mi falda es larga y amarilla.','Mein Rock ist lang und gelb.'],['Me gusta este jersey porque…','Mir gefällt dieser Pullover, weil …'],['Mi amigo es el chico que lleva…','Mein Freund ist der Junge, der … trägt.'],['Ahora estoy buscando…','Gerade suche ich …'],['La chaqueta me queda un poco ancha.','Die Jacke ist mir etwas zu weit.']],
+  ck:['mindestens 5 Kleidungsstücke mit Artikel','Farben angeglichen (la falda roja, los zapatos negros)','ein Satz mit que (… el chico que lleva …)','este, ese oder aquel','ein Satz mit estar + gerundio','nochmal gelesen: Akzente, ¿ ? und ¡ !']}}
+ ],
+ bil:[['Puedo nombrar la ropa y los colores.','Ich kann Kleidung und Farben benennen.',['V1','V2','G1']],['Puedo señalar cosas con este, ese, aquel.','Ich kann mit este, ese, aquel auf etwas zeigen.',['G2']],['Puedo describir a personas con que.','Ich kann Personen mit que beschreiben.',['G3']],['Puedo decir qué está haciendo alguien.','Ich kann sagen, was jemand gerade macht.',['G4']]]}
+];
+
+/* ---------- Auswahlantworten (je 3) für Lückenaufgaben ---------- */
+const DIST={"H0.G2.p0": ["los chicoes", "las chicos"], "H0.G2.p1": ["las ciudads", "los ciudades"], "H0.G2.p2": ["los profesors", "las profesores"], "H0.G2.p3": ["las casaes", "los casas"], "H0.G2.p4": ["los lápizes", "los lápiz"], "H0.G2.p5": ["los móvils", "las móviles"], "H0.G2.c0": ["los amigoes", "las amigos"], "H0.G2.c1": ["las calleses", "los calles"], "H0.G2.c2": ["las flors", "los flores"], "H0.G2.c3": ["los bars", "las bares"], "H0.G2.c4": ["las fotoes", "los fotos"], "H0.G2.c5": ["los paíss", "las países"], "U1.G1.p0": ["habla", "hablar"], "U1.G1.p1": ["escucha", "escucháis"], "U1.G1.p2": ["bailo", "bailar"], "U1.G1.p3": ["cantan", "cantar"], "U1.G1.p4": ["estudias", "estudian"], "U1.G1.p5": ["tocamos", "tocar"], "U1.G1.p6": ["habla", "habláis"], "U1.G1.p7": ["trabajo", "trabajar"], "U1.G1.c0": ["escucha", "escucháis"], "U1.G1.c1": ["toco", "tocar"], "U1.G1.c2": ["cantan", "cantar"], "U1.G1.c3": ["hablas", "hablan"], "U1.G1.c4": ["trabajamos", "trabajar"], "U1.G1.c5": ["baila", "bailar"], "U1.G1.c6": ["llamo", "llamar"], "U1.G1.c7": ["estudia", "estudiar"], "U1.G2.p0": ["es", "eres"], "U1.G2.p1": ["es", "sois"], "U1.G2.p2": ["soy", "eres"], "U1.G2.p3": ["son", "sois"], "U1.G2.p4": ["tiene", "tenemos"], "U1.G2.p5": ["tiene", "tenéis"], "U1.G2.p6": ["tengo", "tienes"], "U1.G2.p7": ["son", "eres"], "U1.G2.c0": ["somos", "es"], "U1.G2.c1": ["tengo", "tienen"], "U1.G2.c2": ["es", "eres"], "U1.G2.c3": ["tiene", "tengo"], "U1.G2.c4": ["son", "eres"], "U1.G2.c5": ["tiene", "tienes"], "U1.G2.c6": ["son", "sois"], "U1.G2.c7": ["es", "sois"], "U2.G2.p0": ["bonito", "bonitas"], "U2.G2.p1": ["grande", "grandos"], "U2.G2.p2": ["ruidosos", "ruidosa"], "U2.G2.p3": ["moderna", "modernos"], "U2.G2.p4": ["pequeña", "pequeños"], "U2.G2.p5": ["de el", "de la"], "U2.G2.c0": ["tranquila", "tranquilos"], "U2.G2.c1": ["bonitos", "bonita"], "U2.G2.c2": ["granda", "grandes"], "U2.G2.c3": ["ruidosas", "ruidoso"], "U2.G2.c4": ["de el", "de la"], "U2.G2.c5": ["muchos", "mucha"], "U2.G2.c6": ["pocas", "poco"], "U2.G2.c7": ["antiguos", "antigua"], "U2.G3.p0": ["vive", "vivir"], "U2.G3.p1": ["come", "coméis"], "U2.G3.p2": ["leo", "leer"], "U2.G3.p3": ["escriben", "escribemos"], "U2.G3.p4": ["vivéis", "vives"], "U2.G3.p5": ["bebemos", "beber"], "U2.G3.p6": ["abre", "abrir"], "U2.G3.p7": ["aprendo", "aprender"], "U2.G3.c0": ["comen", "coméis"], "U2.G3.c1": ["lee", "leéis"], "U2.G3.c2": ["vive", "vivimos"], "U2.G3.c3": ["escribe", "escribir"], "U2.G3.c4": ["bebes", "bebís"], "U2.G3.c5": ["abro", "abrir"], "U2.G3.c6": ["aprende", "aprender"], "U2.G3.c7": ["comes", "comís"], "U3.G2.p0": ["gustan", "gustas"], "U3.G2.p1": ["gusta", "gustas"], "U3.G2.p2": ["me", "le"], "U3.G2.p3": ["me", "te"], "U3.G2.p4": ["te", "le"], "U3.G2.p5": ["gusta", "gusto"], "U3.G2.c0": ["gusta", "gusto"], "U3.G2.c1": ["me", "le"], "U3.G2.c2": ["me", "te"], "U3.G2.c3": ["gustan", "gusto"], "U3.G2.c4": ["me", "te"], "U3.G2.c5": ["gustan", "gustas"], "U3.G3.p0": ["tienen", "tenemos que"], "U3.G3.p1": ["tienes", "tienen"], "U3.G3.p2": ["tenemos", "tiene"], "U3.G3.p3": ["nuestra", "nuestros"], "U3.G3.p4": ["nuestro", "nuestras"], "U3.G3.p5": ["vuestro", "vuestras"], "U3.G3.c0": ["tiene", "tienes"], "U3.G3.c1": ["tienes", "tengo"], "U3.G3.c2": ["tienen", "tenéis"], "U3.G3.c3": ["nuestros", "nuestra"], "U3.G3.c4": ["vuestra", "vuestros"], "U3.G3.c5": ["tenemos", "tienes"], "U3.G3.c6": ["nuestras", "nuestro"], "U3.G3.c7": ["vuestra", "vuestros"], "U4.G1.p0": ["tengo", "tiene que"], "U4.G1.p1": ["podes", "puede"], "U4.G1.p2": ["quieremos", "quieren"], "U4.G1.p3": ["queren", "quieremos"], "U4.G1.p4": ["puedéis", "pueden"], "U4.G1.p5": ["tiene", "tengo que"], "U4.G1.p6": ["podo", "puede"], "U4.G1.p7": ["quere", "quiero"], "U4.G1.c0": ["tenemos", "tienen que"], "U4.G1.c1": ["queres", "quiere"], "U4.G1.c2": ["poden", "podemos"], "U4.G1.c3": ["quero", "quiere"], "U4.G1.c4": ["tenéis", "tienen que"], "U4.G1.c5": ["pode", "puedo"], "U4.G1.c6": ["puedemos", "pueden"], "U4.G1.c7": ["quieréis", "quieren"], "U4.G2.p0": ["va", "vo"], "U4.G2.p1": ["va", "vais"], "U4.G2.p2": ["van", "imos"], "U4.G2.p3": ["hace", "haco"], "U4.G2.p4": ["sale", "salo"], "U4.G2.p5": ["pone", "pono"], "U4.G2.p6": ["juegamos", "juegan"], "U4.G2.p7": ["jugan", "jugamos"], "U4.G2.c0": ["vas", "van"], "U4.G2.c1": ["hago", "hacen"], "U4.G2.c2": ["sale", "salgas"], "U4.G2.c3": ["pongen", "pone"], "U4.G2.c4": ["jugo", "juega"], "U4.G2.c5": ["vo", "vas"], "U4.G2.c6": ["hacen", "haces"], "U4.G2.c7": ["salgamos", "salen"], "U5.G1.p0": ["voy hacer", "va a hacer"], "U5.G1.p1": ["vas invitar", "va a invitar"], "U5.G1.p2": ["va poner", "voy a poner"], "U5.G1.p3": ["vamos bailar", "van a bailar"], "U5.G1.p4": ["vais comprar", "vas a comprar"], "U5.G1.p5": ["van traer", "vamos a traer"], "U5.G1.c0": ["voy llamar", "va a llamar"], "U5.G1.c1": ["vamos decorar", "van a decorar"], "U5.G1.c2": ["vas hacer", "va a hacer"], "U5.G1.c3": ["va preparar", "voy a preparar"], "U5.G1.c4": ["van hacer", "vamos a hacer"], "U5.G1.c5": ["vais venir", "vas a venir"], "U5.G1.c6": ["voy comer", "va a comer"], "U5.G1.c7": ["va cumplir", "vas a cumplir"], "U5.G3.p0": ["compras", "comprad"], "U5.G3.p1": ["decora", "decorar"], "U5.G3.p2": ["escribes", "escribid"], "U5.G3.p3": ["come", "comer"], "U5.G3.p4": ["hace", "haces"], "U5.G3.p5": ["pone", "pones"], "U5.G3.p6": ["viene", "vienes"], "U5.G3.p7": ["trae", "traer"], "U5.G3.c0": ["abres", "abrid"], "U5.G3.c1": ["bailas", "bailad"], "U5.G3.c2": ["lee", "leer"], "U5.G3.c3": ["ven", "venir"], "U5.G3.c4": ["pone", "poned"], "U5.G3.c5": ["sale", "sales"], "U5.G3.c6": ["prueba", "probar"], "U5.G3.c7": ["hace", "haced"], "U6.G1.p0": ["rojo", "rojas"], "U6.G1.p1": ["negro", "negras"], "U6.G1.p2": ["verda", "verdes"], "U6.G1.p3": ["azul", "azula"], "U6.G1.p4": ["marrón", "marrónes"], "U6.G1.p5": ["naranjo", "naranjos"], "U6.G1.p6": ["roso", "rosos"], "U6.G1.p7": ["blanca", "blancos"], "U6.G1.c0": ["amarillos", "amarilla"], "U6.G1.c1": ["grisos", "grises"], "U6.G1.c2": ["gris", "grisos"], "U6.G1.c3": ["azula", "azules"], "U6.G1.c4": ["lilo", "lilos"], "U6.G1.c5": ["blancos", "blanca"], "U6.G1.c6": ["verde", "verdas"], "U6.G1.c7": ["marróna", "marrones"], "U6.G3.p2": ["llevo", "llevar"], "U6.G3.p3": ["lleva", "llevas"], "U6.G3.p4": ["es", "estoy"], "U6.G3.p5": ["bailar", "baila"], "U6.G3.c2": ["llevar", "llevo"], "U6.G3.c3": ["lleva", "llevo"], "U6.G3.c4": ["vivo", "vivir"], "U6.G3.c5": ["compran", "comprar"], "U6.G3.c6": ["hablo", "hablar"], "U6.G4.p0": ["está buscando", "estoy buscar"], "U6.G4.p1": ["está comiendo", "estás comer"], "U6.G4.p2": ["estoy escribiendo", "está escribir"], "U6.G4.p3": ["están mirando", "estamos mirar"], "U6.G4.p4": ["estás bebiendo", "estáis beber"], "U6.G4.p5": ["están haciendando", "está haciendo"], "U6.G4.p6": ["está leiendo", "está leer"], "U6.G4.p7": ["estoy abrindo", "está abriendo"], "U6.G4.c0": ["está haciando", "estoy haciendo"], "U6.G4.c1": ["estamos bailiendo", "están bailando"], "U6.G4.c2": ["estás hacer", "está haciendo"], "U6.G4.c3": ["están escuchiendo", "está escuchando"], "U6.G4.c4": ["está abriendo", "estoy abrir"], "U6.G4.c5": ["estáis leiendo", "estás leyendo"], "U6.G4.c6": ["está hablar", "estoy hablando"], "U6.G4.c7": ["estás escribando", "está escribiendo"]};
+MODS.forEach(m=>m.st.forEach(s=>{if(s.write)return;['p','c'].forEach(k=>s[k].forEach((it,i)=>{
+ const dd=DIST[m.pre+'.'+s.id+'.'+k+i];
+ if(dd&&!it.o){const a=it.a[0];it.o=[a].concat(dd);it.a=a;if(m.pre==='H0'&&s.id==='G2')it.q=it.q+' → ___'}
+ else if(it.o&&it.o.length>3)it.o=it.o.slice(0,3);
+}))}));
+MODS[0].st.find(s=>s.id==='G2').task=['Elige el plural correcto.','Wähle die richtige Mehrzahl.'];
+
+/* ---------- Allgemein ---------- */
+const LINES={V:['Vocabulario','Wortschatz'],G:['Gramática','Grammatik'],L:['Lectura','Lesen'],E:['Escritura','Schreiben']};
+const LCOL={V:'#2747c9',G:'#e84a27',L:'#7b3fb8',E:'#d81b72'};
+const GRADES=[
+ {n:'7.º',c:'#2747c9',b:'¡Vamos! ¡Adelante! 1',mods:['hola','mi-mundo','el-barrio','mi-colegio','mi-habitacion']},
+ {n:'8.º',c:'#e84a27',b:'¡Vamos! ¡Adelante! 1 und 2',mods:['el-cumpleanos','la-ropa'],more:[['Band 2, Unidad 1–3','en preparación – in Vorbereitung']]},
+ {n:'10.º',c:'#7b3fb8',b:'¡Vamos! ¡Adelante! 3',more:[['Gael y la red de mentiras','Comic · en preparación'],['Unidad 3, 4 und 6','en preparación – in Vorbereitung']]},
+ {n:'11',c:'#d81b72',b:'Grundkurs',more:[['El subjuntivo de presente','en preparación – in Vorbereitung']]}
+];
+const GICO=['<svg class="ico-bg" viewBox="0 0 100 100"><g fill="#fff"><circle cx="40" cy="66" r="22"/><circle cx="52" cy="46" r="16"/><rect x="58" y="6" width="9" height="46" rx="3" transform="rotate(30 62 30)"/></g><circle cx="44" cy="60" r="6" fill="#000" opacity=".3"/></svg>',
+'<svg class="ico-bg" viewBox="0 0 100 100"><path d="M50 90 8 40a60 60 0 0 1 84 0Z" fill="#fff"/><g stroke="#000" stroke-opacity=".25" stroke-width="2"><path d="M50 90 20 30M50 90 35 22M50 90V20M50 90 65 22M50 90 80 30"/></g></svg>',
+'<svg class="ico-bg" viewBox="0 0 100 100"><g fill="#fff"><rect x="40" y="14" width="20" height="80" rx="10"/><path d="M42 60H26a8 8 0 0 1-8-8V34a6 6 0 0 1 12 0v14h12Z"/><path d="M58 50h12V30a6 6 0 0 1 12 0v22a8 8 0 0 1-8 8H58Z"/></g></svg>',
+'<svg class="ico-bg" viewBox="0 0 100 100"><g fill="#fff"><circle cx="50" cy="50" r="20"/>'+[...Array(12)].map((_,i)=>`<rect x="47" y="6" width="6" height="16" rx="3" transform="rotate(${i*30} 50 50)"/>`).join('')+'</g></svg>'];
+const byId=id=>MODS.find(m=>m.id===id);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Zustand je Modul ---------- */
+const ST={};
+const blank=m=>({st:{},bil:m.bil.map(()=>0),txt:'',ck:[],placed:[]});
+function load(m){if(ST[m.id])return ST[m.id];let s=blank(m);try{const d=JSON.parse(localStorage.getItem(m.key));if(d&&d.st)s=Object.assign(s,d)}catch(e){}if(s.bil.length!==m.bil.length)s.bil=m.bil.map((_,i)=>s.bil[i]|0);return ST[m.id]=s}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>ST);
+const save=m=>{try{localStorage.setItem(m.key,JSON.stringify(ST[m.id]))}catch(e){}};
+let M=null,S=null;
+const lvl=id=>S.st[id]|0;
+const up=(id,v)=>{if(v>lvl(id)){S.st[id]=v;save(M)}};
+const doneOf=m=>{const s=load(m);return m.st.filter(x=>(s.st[x.id]|0)===2).length};
+
+/* ---------- Prüfen ---------- */
+const norm=s=>s.toLowerCase().replace(/[¿?¡!.,;:]/g,' ').replace(/\s+/g,' ').trim();
+const deacc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const ART=/^(el|la|los|las) /;
+function judge(it,val){
+ if(it.o) return val===it.a?'ok':'ko';
+ const v=norm(val||'');if(!v)return 'ko';
+ const A=it.a.map(norm);
+ if(A.includes(v))return 'ok';
+ if(A.some(a=>deacc(a)===deacc(v)))return 'acc';
+ if(A.some(a=>ART.test(a)&&deacc(a.replace(ART,''))===deacc(v.replace(ART,''))))return 'art';
+ return 'ko';
+}
+const sol=it=>Array.isArray(it.a)?it.a[0]:it.a;
+const ICO={ok:'<svg class="ico" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#0b57a4"/><path d="M5.5 10.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
+ ko:'<svg class="ico" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#d35f0b"/><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+ mid:'<svg class="ico" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.2" fill="#fff" stroke="#b88a00" stroke-width="1.8"/><path d="M10 1.8a8.2 8.2 0 0 1 0 16.4z" fill="#b88a00"/></svg>'};
+const MSG={ok:'¡Correcto! – Richtig!',ko:'Todavía no. – Noch nicht richtig.',acc:'¡Casi! Achte auf den Akzent.',art:'¡Casi! Achte auf den Artikel.'};
+function shuffle(a,seed){a=a.slice();let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fbef0"/><stop offset="1" stop-color="#d8f0ff"/></linearGradient>
+<linearGradient id="g-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9f5a"/><stop offset="1" stop-color="#ffe6bf"/></linearGradient>
+<linearGradient id="g-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a6b"/><stop offset="1" stop-color="#3d4fa8"/></linearGradient>
+<linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f6ff"/><stop offset="1" stop-color="#b9dcf2"/></linearGradient>
+<linearGradient id="g-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset="1" stop-color="#3b9bd6"/></linearGradient>
+
+<!-- ¡Hola! Schulhof am Morgen -->
+<symbol id="sc-hola" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="url(#g-sky)"/>
+ <circle cx="352" cy="36" r="20" fill="#ffd34d"/><circle cx="352" cy="36" r="28" fill="#ffd34d" opacity=".25"/>
+ <g fill="#fff"><ellipse cx="92" cy="34" rx="30" ry="9"/><ellipse cx="112" cy="28" rx="18" ry="11"/><ellipse cx="230" cy="22" rx="22" ry="7"/></g>
+ <path d="M26 76 128 44 230 76Z" fill="#c8553d"/><path d="M128 44 230 76H128Z" fill="#000" opacity=".12"/>
+ <rect x="38" y="74" width="180" height="70" fill="#f4a261"/><rect x="128" y="74" width="90" height="70" fill="#000" opacity=".08"/>
+ <g fill="#fff8e1">${[54,84,152,182].map(x=>`<rect x="${x}" y="86" width="20" height="16" rx="2"/><rect x="${x}" y="112" width="20" height="16" rx="2"/>`).join('')}</g>
+ <path d="M114 144v-30a14 14 0 0 1 28 0v30Z" fill="#7a3b2e"/>
+ <rect y="142" width="400" height="58" fill="#e9c46a"/><path d="M0 160h400M0 182h400" stroke="#d4a944" stroke-width="2"/>
+ <rect x="372" y="96" width="8" height="50" fill="#7a4a2e"/><circle cx="376" cy="86" r="22" fill="#5aa04a"/><circle cx="364" cy="98" r="14" fill="#4a8c3c"/>
+ <g transform="translate(248 104)"><rect x="-8" y="34" width="6" height="26" rx="3" fill="#264653"/><rect x="3" y="34" width="6" height="26" rx="3" fill="#264653"/><rect x="-12" y="6" width="24" height="32" rx="9" fill="#e84a27"/><path d="M10 12 26 -6" stroke="#e84a27" stroke-width="7" stroke-linecap="round"/><circle cx="27" cy="-8" r="5" fill="#f1c27d"/><circle cy="-6" r="13" fill="#f1c27d"/><path d="M-13 -8a13 13 0 0 1 26 0c-6-5-14-6-26 0Z" fill="#3b2314"/></g>
+ <g transform="translate(316 106)"><rect x="-8" y="32" width="6" height="26" rx="3" fill="#3b2314"/><rect x="3" y="32" width="6" height="26" rx="3" fill="#3b2314"/><rect x="-12" y="4" width="24" height="32" rx="9" fill="#2747c9"/><path d="M-10 10-22 26" stroke="#2747c9" stroke-width="7" stroke-linecap="round"/><circle cy="-8" r="13" fill="#8d5524"/><path d="M-14-8c0-12 28-12 28 0l-3 6c0-8-22-8-22 0Z" fill="#1a1a1a"/></g>
+ <g font-family="Rubik,sans-serif" font-weight="800" font-size="15"><path d="M196 46h66a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-24l-10 12-2-12h-30a8 8 0 0 1-8-8V54a8 8 0 0 1 8-8Z" fill="#fff"/><text x="229" y="68" text-anchor="middle" fill="#1d1a2f">¡Hola!</text>
+ <path d="M300 34h84a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-60l-8 14-4-14h-12a8 8 0 0 1-8-8V42a8 8 0 0 1 8-8Z" fill="#fff"/><text x="342" y="56" text-anchor="middle" fill="#1d1a2f">¿Qué tal?</text></g>
+</symbol>
+
+<!-- Mi mundo y yo: Haus in Andalusien mit Orangenbaum und Hund -->
+<symbol id="sc-mi-mundo" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="url(#g-dusk)"/>
+ <circle cx="70" cy="44" r="24" fill="#fff1c9"/>
+ <path d="M0 120 60 100 130 112 200 96 260 108 330 94 400 104V200H0Z" fill="#f2c79a"/>
+ <rect x="40" y="70" width="210" height="110" fill="#fbf7ef"/><rect x="145" y="70" width="105" height="110" fill="#000" opacity=".06"/>
+ <path d="M30 72h230l-12-16H42Z" fill="#c8553d"/>
+ <g fill="#2747c9">${[60,110,160,210].map(x=>`<path d="M${x} 120v-22a10 10 0 0 1 20 0v22Z"/>`).join('')}</g>
+ <rect x="52" y="122" width="190" height="5" fill="#3b2314"/><g stroke="#3b2314" stroke-width="2">${[60,76,92,108,124,140,156,172,188,204,220,236].map(x=>`<path d="M${x} 127v14"/>`).join('')}</g><rect x="52" y="140" width="190" height="3" fill="#3b2314"/>
+ <g>${[70,120,170,220].map(x=>`<rect x="${x-6}" y="112" width="14" height="9" fill="#b5532b"/><circle cx="${x-2}" cy="108" r="4" fill="#e84a27"/><circle cx="${x+5}" cy="107" r="4" fill="#d81b72"/>`).join('')}</g>
+ <path d="M130 180v-28a14 14 0 0 1 28 0v28Z" fill="#7a3b2e"/>
+ <rect y="176" width="400" height="24" fill="#d9a066"/><path d="M0 188h400" stroke="#c28a52" stroke-width="2"/>
+ <rect x="312" y="112" width="12" height="66" fill="#6b4226"/><circle cx="318" cy="96" r="40" fill="#3f8a3a"/><circle cx="296" cy="108" r="22" fill="#357a31"/><circle cx="342" cy="104" r="24" fill="#4a9a44"/>
+ <g fill="#f39c12">${[[300,84],[326,76],[340,100],[306,108],[324,118],[286,98],[350,86]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g>
+ <g transform="translate(262 166)"><ellipse cx="0" cy="0" rx="22" ry="11" fill="#b07a45"/><rect x="-16" y="4" width="5" height="12" rx="2" fill="#b07a45"/><rect x="12" y="4" width="5" height="12" rx="2" fill="#b07a45"/><path d="M-20-4-32-14" stroke="#b07a45" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="-10" r="11" fill="#c48a52"/><path d="M16-18 10-4l8-2Z" fill="#7a4a2e"/><circle cx="26" cy="-12" r="2" fill="#1d1a2f"/><circle cx="32" cy="-7" r="2.5" fill="#1d1a2f"/></g>
+</symbol>
+
+<!-- El barrio: Platz mit Brunnen -->
+<symbol id="sc-el-barrio" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="url(#g-sky)"/>
+ <g>${[[0,60,76,'#e76f51'],[74,40,68,'#f4a261'],[140,70,80,'#e9c46a'],[218,46,70,'#e07a5f'],[286,64,60,'#f2cc8f'],[344,50,56,'#c8553d']].map(([x,y,w,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${150-y}" fill="${c}"/><rect x="${x}" y="${y}" width="${w}" height="5" fill="#000" opacity=".15"/>`+[0,1,2,3].map(r=>y+14+r*22<132?[0,1,2].map(k=>`<rect x="${x+8+k*(w-16)/3}" y="${y+14+r*22}" width="${(w-16)/3-6}" height="13" rx="2" fill="#fff8e1"/>`).join(''):'').join('')).join('')}</g>
+ <rect y="146" width="400" height="54" fill="#efd9b4"/><path d="M0 158h400M0 174h400M0 190h400" stroke="#ddc192" stroke-width="1.5"/>
+ <ellipse cx="200" cy="172" rx="62" ry="13" fill="#9aa7b0"/><ellipse cx="200" cy="168" rx="56" ry="10" fill="url(#g-water)"/>
+ <rect x="194" y="120" width="12" height="46" fill="#b8c2c9"/><ellipse cx="200" cy="122" rx="22" ry="6" fill="#9aa7b0"/>
+ <path d="M200 118c-10-18-28-14-34 14M200 118c10-18 28-14 34 14M200 118v-14" stroke="#7cc8f2" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <rect x="60" y="118" width="8" height="50" fill="#6b4226"/><circle cx="64" cy="108" r="22" fill="#4a9a44"/><circle cx="52" cy="116" r="14" fill="#3f8a3a"/>
+ <rect x="96" y="160" width="46" height="6" rx="2" fill="#7a4a2e"/><rect x="100" y="166" width="4" height="10" fill="#3b2314"/><rect x="134" y="166" width="4" height="10" fill="#3b2314"/><rect x="96" y="150" width="46" height="5" rx="2" fill="#7a4a2e"/>
+ <rect x="330" y="96" width="5" height="82" fill="#264653"/><path d="M322 96h21l-4-12h-13Z" fill="#264653"/><circle cx="332.5" cy="100" r="5" fill="#ffd34d"/>
+</symbol>
+
+<!-- Mi colegio: Schule mit Uhr -->
+<symbol id="sc-mi-colegio" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="url(#g-sky)"/>
+ <g fill="#fff"><ellipse cx="320" cy="30" rx="30" ry="9"/><ellipse cx="60" cy="40" rx="24" ry="8"/></g>
+ <rect x="70" y="70" width="260" height="96" fill="#e9c46a"/><rect x="200" y="70" width="130" height="96" fill="#000" opacity=".07"/>
+ <path d="M164 70V44l36-22 36 22v26Z" fill="#f4a261"/><path d="M200 22l36 22v26h-36Z" fill="#000" opacity=".08"/>
+ <circle cx="200" cy="50" r="17" fill="#fff" stroke="#1d1a2f" stroke-width="3"/><path d="M200 50v13" stroke="#1d1a2f" stroke-width="2.5" stroke-linecap="round"/><path d="M200 50l-8 3.5" stroke="#1d1a2f" stroke-width="3.5" stroke-linecap="round"/>
+ <g fill="#fff8e1">${[84,116,148,232,264,296].map(x=>`<rect x="${x}" y="84" width="22" height="20" rx="2"/><rect x="${x}" y="116" width="22" height="20" rx="2"/>`).join('')}</g>
+ <rect x="180" y="118" width="40" height="48" fill="#2747c9"/><path d="M200 118v48" stroke="#1a3399" stroke-width="2"/>
+ <rect x="150" y="76" width="100" height="0" /><text x="200" y="112" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="13" fill="#7a3b2e">COLEGIO</text>
+ <rect y="164" width="400" height="36" fill="#9ccc65"/><rect x="164" y="164" width="72" height="8" fill="#d9c7a3"/><rect x="156" y="172" width="88" height="8" fill="#cbb38a"/><rect x="0" y="180" width="400" height="20" fill="#c6b08a"/>
+ <rect x="26" y="98" width="5" height="70" fill="#264653"/><rect x="16" y="88" width="26" height="18" fill="#fff" stroke="#264653" stroke-width="2"/><path d="M31 110c-6 0-8 8-6 12h12c2-4 0-12-6-12" fill="none" stroke="#e84a27" stroke-width="2"/>
+ <circle cx="356" cy="172" r="9" fill="#e76f51"/><path d="M347 172h18M356 163v18" stroke="#9c3a22" stroke-width="1.5"/>
+</symbol>
+
+<!-- Mi habitación: Zimmer am Abend -->
+<symbol id="sc-mi-habitacion" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="#f6d7b0"/><rect y="0" width="400" height="10" fill="#e9bf8d"/>
+ <rect x="150" y="26" width="92" height="70" fill="url(#g-night)" stroke="#fff" stroke-width="6"/><path d="M196 26v70M150 61h92" stroke="#fff" stroke-width="4"/><circle cx="222" cy="44" r="8" fill="#fff4c2"/><g fill="#fff">${[[166,40],[178,52],[208,80],[230,74],[170,82]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6"/>`).join('')}</g>
+ <rect x="40" y="30" width="54" height="72" fill="#2747c9" transform="rotate(-3 67 66)"/><path d="M67 48l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1Z" fill="#ffd34d" transform="rotate(-3 67 66)"/>
+ <rect y="150" width="400" height="50" fill="#b9814f"/><path d="M0 162h400M0 178h400" stroke="#a36f42" stroke-width="2"/>
+ <ellipse cx="200" cy="182" rx="90" ry="12" fill="#e84a27" opacity=".85"/>
+ <rect x="20" y="118" width="130" height="40" rx="6" fill="#6b4226"/><rect x="24" y="108" width="122" height="34" rx="8" fill="#2747c9"/><path d="M60 108v34M100 108v34" stroke="#3f62e0" stroke-width="6"/><rect x="26" y="100" width="34" height="16" rx="7" fill="#fff"/><rect x="14" y="90" width="10" height="70" rx="3" fill="#6b4226"/>
+ <rect x="262" y="104" width="112" height="8" fill="#7a4a2e"/><rect x="268" y="112" width="6" height="44" fill="#7a4a2e"/><rect x="362" y="112" width="6" height="44" fill="#7a4a2e"/>
+ <path d="M290 102l8-26h44l6 26Z" fill="#1d1a2f"/><rect x="298" y="80" width="40" height="18" fill="#5ec2ff"/>
+ <rect x="356" y="74" width="3" height="30" fill="#264653"/><path d="M346 74h24l-5-14h-14Z" fill="#ffd34d"/>
+ <g transform="rotate(14 242 140)"><rect x="239" y="74" width="6" height="52" fill="#6b4226"/><circle cx="242" cy="132" r="14" fill="#d9822b"/><circle cx="242" cy="148" r="17" fill="#d9822b"/><circle cx="242" cy="140" r="5" fill="#3b2314"/></g>
+</symbol>
+
+<!-- El cumpleaños: Fest mit Torte -->
+<symbol id="sc-el-cumpleanos" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="#ffd9e4"/>
+ <path d="M0 18q100 34 200 6t200 8" stroke="#7a3b2e" stroke-width="2" fill="none"/>
+ <g>${[[20,24,'#2747c9'],[52,32,'#e84a27'],[84,38,'#ffd34d'],[116,40,'#7b3fb8'],[148,36,'#d81b72'],[180,28,'#2747c9'],[212,24,'#e84a27'],[244,26,'#ffd34d'],[276,28,'#7b3fb8'],[308,30,'#d81b72'],[340,30,'#2747c9'],[372,30,'#e84a27']].map(([x,y,c])=>`<path d="M${x-10} ${y-2}h20l-10 20Z" fill="${c}"/>`).join('')}</g>
+ <g>${[[44,90,'#e84a27'],[72,76,'#2747c9'],[346,84,'#7b3fb8'],[372,98,'#ffd34d']].map(([x,y,c])=>`<path d="M${x} ${y+26}q-4 30 4 60" stroke="#7a3b2e" stroke-width="1.5" fill="none"/><ellipse cx="${x}" cy="${y}" rx="17" ry="22" fill="${c}"/><ellipse cx="${x-6}" cy="${y-8}" rx="4" ry="7" fill="#fff" opacity=".5"/><path d="M${x-3} ${y+22}h6l-3 5Z" fill="${c}"/>`).join('')}</g>
+ <rect x="90" y="150" width="220" height="12" fill="#7a4a2e"/><rect x="104" y="162" width="10" height="38" fill="#6b4226"/><rect x="286" y="162" width="10" height="38" fill="#6b4226"/>
+ <rect x="150" y="104" width="100" height="46" rx="6" fill="#7a3b2e"/><rect x="150" y="104" width="100" height="14" rx="6" fill="#fff4f8"/><path d="M152 116q6 10 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="#fff4f8"/><rect x="150" y="130" width="100" height="5" fill="#d81b72"/>
+ <g>${[166,184,200,216,234].map(x=>`<rect x="${x-2}" y="84" width="4" height="20" fill="#5ec2ff"/><path class="flame" d="M${x} 72c5 6 4 12 0 12s-5-6 0-12Z" fill="#ffb020"/>`).join('')}</g>
+ <rect x="268" y="124" width="30" height="26" fill="#2747c9"/><path d="M283 124v26M268 137h30" stroke="#ffd34d" stroke-width="4"/>
+ <rect x="104" y="130" width="34" height="20" fill="#e84a27"/><path d="M121 130v20" stroke="#fff" stroke-width="4"/>
+</symbol>
+
+<!-- La ropa: Boutique -->
+<symbol id="sc-la-ropa" viewBox="0 0 400 200">
+ <rect width="400" height="200" fill="#2747c9"/>
+ <rect x="20" y="40" width="360" height="130" fill="#f6efe2"/>
+ <path d="M10 26h380v24H10Z" fill="#fff"/><g fill="#e84a27">${[0,2,4,6,8,10,12,14,16,18].map(i=>`<rect x="${10+i*19}" y="26" width="19" height="24"/>`).join('')}</g>
+ <path d="M10 50${[...Array(20)].map((_,i)=>`q4.75 10 9.5 0`).join('')}" fill="#e84a27"/>
+ <rect x="40" y="62" width="320" height="100" fill="url(#g-glass)"/>
+ <path d="M70 62l40 100M150 62l40 100" stroke="#fff" stroke-width="8" opacity=".35"/>
+ <text x="200" y="20" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="15" fill="#fff">MODA</text>
+ <g transform="translate(110 70)"><circle cx="0" cy="8" r="9" fill="#d9d2c3"/><rect x="-2" y="16" width="4" height="6" fill="#d9d2c3"/><path d="M-14 22h28l16 62h-60Z" fill="#d81b72"/><path d="M-14 22h28l-2 14h-24Z" fill="#b0145d"/><rect x="-2" y="84" width="4" height="8" fill="#7a4a2e"/><rect x="-14" y="90" width="28" height="3" fill="#7a4a2e"/></g>
+ <path d="M190 76h150" stroke="#555" stroke-width="4" stroke-linecap="round"/>
+ <g>${[[204,'#ffd34d','M-12 10-20 18l5 8 5-3v30h24V23l5 3 5-8-8-8q-12 8-24 0Z'],[244,'#e84a27','M-10 10h20l10 46h-40Z'],[284,'#7b3fb8','M-12 10-22 20l-2 30h7l3-24 2-2v32h24V24l2 2 3 24h7l-2-30-10-10q-12 6-24 0Z'],[322,'#2a9d8f','M-10 10h20l3 52h-10l-3-34-3 34h-10Z']].map(([x,c,d])=>`<g transform="translate(${x} 76)"><path d="M0-2v6M-8 10 0 4l8 6" stroke="#555" stroke-width="2" fill="none"/><path d="${d}" fill="${c}"/></g>`).join('')}</g>
+ <rect x="20" y="170" width="360" height="30" fill="#1a3399"/>
+ <rect x="350" y="138" width="20" height="24" fill="#c8553d"/><circle cx="360" cy="128" r="12" fill="#4a9a44"/>
+</symbol>
+</defs>
+</svg>
+`);
+const scene=(id,cls)=>`<svg class="${cls||'scene'}" viewBox="0 0 400 200" role="img" aria-label="Bild zur Unidad"><use href="#sc-${id}" width="400" height="200"/></svg>`;
+
+/* ---------- Bilder: Kleiderstange (La ropa) und Stempelkarte ---------- */
+const HANG='<path d="M50 6c6 0 9 4 9 8 0 5-5 7-9 9L14 38h72L50 23" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>';
+const SHAPES={shirt:'M30 38 14 48l8 14 8-4v48h40V58l8 4 8-14-16-10q-20 12-40 0Z',scarf:'M38 38h24v62l6 14H54l-4-9-4 9H32l6-14Z',skirt:'M34 40h32l16 68H18Z',jacket:'M30 38 12 52l-2 40h12l4-30 4-3v47h40V59l4 3 4 30h12l-2-40-18-14q-20 10-40 0Z',trousers:'M30 40h40l5 74H57l-7-52-7 52H25Z',dress:'M38 38l-4 22-18 54h68L66 60l-4-22q-12 9-24 0Z',sweater:'M30 38 10 54l-2 44h12l4-36 6-4v50h40V58l6 4 4 36h12l-2-44-20-16q-20 10-40 0Z',coat:'M30 38 12 52l-3 52h12l4-40 5-4v58h40V60l5 4 4 40h12l-3-52-18-14q-20 10-40 0Z'};
+function railSVG(){
+ let h='<svg class="rail" viewBox="0 0 880 250" role="group" aria-label="Kleiderstange mit den Stationen"><line x1="12" y1="12" x2="868" y2="12" stroke="currentColor" stroke-width="7" stroke-linecap="round" style="color:var(--sunink)"/>';
+ M.st.forEach((s,i)=>{
+  const x=10+i*110,v=lvl(s.id),y=8+(i%2)*6,tag=v===2?'Stempel':v===1?'geübt':'offen';
+  h+=`<g class="g" tabindex="0" role="button" aria-label="Station ${s.id}: ${esc(s.t)}, ${tag}" data-id="${s.id}" transform="translate(${x} ${y})" style="color:var(--sunink)">${HANG}
+  <path class="shape" d="${SHAPES[s.g]}" fill="${LCOL[s.l]}" stroke="rgba(0,0,0,.25)" stroke-width="1.5" stroke-linejoin="round"/>
+  <line x1="62" y1="72" x2="74" y2="150" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="56" y="150" width="40" height="${v===2?62:44}" rx="6" fill="#fff" stroke="currentColor" stroke-width="2"/>
+  <circle cx="76" cy="158" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="76" y="180" text-anchor="middle" font-weight="800" font-size="16" fill="#1d1a2f">${s.id}</text>
+  ${v===2?'<g transform="rotate(-12 76 200)"><circle cx="76" cy="200" r="12" fill="none" stroke="#0b57a4" stroke-width="2.5"/><path d="M70 200l4 4 8-8" stroke="#0b57a4" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>':v===1?'<circle cx="76" cy="186" r="4" fill="#b88a00"/>':''}
+  <text x="50" y="${v===2?232:214}" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${esc(s.k)}</text></g>`;
+ });
+ return h+'</svg>';
+}
+function stampsHTML(){
+ return '<div class="stamps" role="group" aria-label="Stempelkarte mit den Stationen">'+M.st.map(s=>{const v=lvl(s.id);
+  return `<button class="stampc" data-id="${s.id}" style="--c:${LCOL[s.l]}" aria-label="Station ${s.id}: ${esc(s.t)}, ${v===2?'Stempel':v===1?'geübt':'offen'}"><span class="sc">${s.id}</span><span class="sk">${esc(s.k)}</span>${v===2?`<span class="pm${s.id===FRESH?' fresh':''}">¡Sello!</span>`:v===1?'<span class="pr">geübt</span>':''}</button>`}).join('')+'</div>';
+}
+
+/* ---------- Puzzle (Belohnung) ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const grid=m=>{const n=m.st.length,tot=n%2?n+1:n,cols=tot/2;return{n,tot,cols,w:400/cols,h:100,bonus:tot>n}};
+function seedRand(str){let s=[...str].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);return()=>((s=(s*1103515245+12345)>>>0)/4294967296)}
+function edges(m,g){const r=seedRand(m.id);return{vs:[0,1].map(()=>[...Array(g.cols-1)].map(()=>r()<.5?1:-1)),hs:[...Array(g.cols)].map(()=>r()<.5?1:-1)}}
+function seg(x0,y0,x1,y1,s){if(!s)return `L${x1} ${y1}`;const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy),nx=dy/L,ny=-dx/L,k=Math.min(L,100),p=(t,h)=>`${(x0+dx*t+nx*h*k).toFixed(1)} ${(y0+dy*t+ny*h*k).toFixed(1)}`;return `L${p(.36,0)}C${p(.40,0)} ${p(.30,s*.24)} ${p(.5,s*.24)}C${p(.70,s*.24)} ${p(.60,0)} ${p(.64,0)}L${x1} ${y1}`}
+function piecePath(i,g,E){const c=i%g.cols,r=Math.floor(i/g.cols),x=c*g.w,y=r*g.h,X=x+g.w,Y=y+g.h;
+ const top=r>0?-E.hs[c]:0,bot=r<1?E.hs[c]:0,right=c<g.cols-1?E.vs[r][c]:0,left=c>0?-E.vs[r][c-1]:0;
+ return `M${x} ${y}${seg(x,y,X,y,top)}${seg(X,y,X,Y,right)}${seg(X,Y,x,Y,bot)}${seg(x,Y,x,y,left)}Z`}
+function earned(m,s){const g=grid(m),e=m.st.map((x,i)=>(s.st[x.id]|0)===2?i:-1).filter(i=>i>=0);if(g.bonus&&s.bil.every(v=>v>0))e.push(g.n);return e}
+const placedOf=(m,s)=>(s.placed||[]).filter(i=>earned(m,s).includes(i));
+function pieceSVG(i,cls){const g=grid(M),E=edges(M,g),c=i%g.cols,r=Math.floor(i/g.cols);return `<svg class="${cls||''}" viewBox="${c*g.w-26} ${r*g.h-26} ${g.w+52} ${g.h+52}" aria-hidden="true"><g clip-path="url(#pc-${M.id}-${i})"><use href="#sc-${M.id}" width="400" height="200"/></g><path class="edge" d="${piecePath(i,g,E)}"/></svg>`}
+let SEL=null,FRESH=null,NEWP=null;
+function renderPuzzle(){
+ const g=grid(M),E=edges(M,g),ear=earned(M,S),pl=placedOf(M,S);S.placed=pl;
+ const done=pl.length===g.tot,all=[...Array(g.tot).keys()];
+ let b=`<svg class="board${done?' done':''}" viewBox="-30 -30 460 260" role="group" aria-label="Puzzle: ${pl.length} von ${g.tot} Teilen gelegt"><defs>${all.map(i=>`<clipPath id="pc-${M.id}-${i}"><path d="${piecePath(i,g,E)}"/></clipPath>`).join('')}</defs>`;
+ b+=`<g class="ghost"><use href="#sc-${M.id}" width="400" height="200"/></g>`;
+ b+=all.map(i=>pl.includes(i)?`<g class="placed${i===NEWP?' snap':''}"><g clip-path="url(#pc-${M.id}-${i})"><use href="#sc-${M.id}" width="400" height="200"/></g><path class="edge" d="${piecePath(i,g,E)}"/></g>`:`<path class="slot" tabindex="0" role="button" aria-label="Platz ${i+1}" data-slot="${i}" d="${piecePath(i,g,E)}"/>`).join('')+'</svg>';
+ const tray=shuffle(ear.filter(i=>!pl.includes(i)),M.id.length*13+ear.length);
+ $('board').innerHTML=b;
+ $('tray').innerHTML=tray.length?tray.map(i=>`<button class="piece${SEL===i?' sel':''}" data-piece="${i}" aria-pressed="${SEL===i}" aria-label="Puzzleteil">${pieceSVG(i)}</button>`).join(''):`<p class="small">${done?'Alle Teile liegen.':'Noch keine freien Teile. Hol dir Stempel an den Stationen!'}</p>`;
+ $('pz').textContent=`${ear.length} von ${g.tot} Teilen gewonnen · ${pl.length} gelegt`;
+ $('pzbonus').hidden=!g.bonus;$('pzwin').hidden=!done;NEWP=null;
+}
+function confetti(){
+ if(RM)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);
+ const W=c.width=innerWidth,H=c.height=innerHeight,x=c.getContext('2d'),cols=['#2747c9','#e84a27','#7b3fb8','#d81b72','#f7c948'];
+ const P=[...Array(150)].map(()=>({x:W/2,y:H*.4,vx:(Math.random()-.5)*16,vy:-Math.random()*13-4,r:Math.random()*7+5,c:cols[Math.random()*5|0],a:Math.random()*6}));
+ const t0=performance.now();
+ const f=t=>{x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.15;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});t-t0<2400?requestAnimationFrame(f):c.remove()};
+ requestAnimationFrame(f);
+}
+function placeAt(slot){
+ const msg=$('pzmsg');
+ if(SEL==null){msg.textContent='Tippe zuerst unten auf ein Puzzleteil.';return}
+ if(SEL===slot){S.placed=(S.placed||[]).concat(slot);NEWP=slot;SEL=null;save(M);renderPuzzle();renderHeroProgress();
+  if(S.placed.length===grid(M).tot){msg.textContent='';confetti()}else msg.textContent='¡Perfecto! Das Teil passt.'}
+ else{msg.textContent='Das passt hier nicht. Probier eine andere Stelle.';const el=document.querySelector(`.slot[data-slot="${slot}"]`);if(el){el.classList.remove('nope');void el.getBoundingClientRect();el.classList.add('nope')}}
+}
+
+/* ---------- Startseite ---------- */
+function renderHub(){
+ $('coll').innerHTML=MODS.map(m=>{const s=load(m),g=grid(m),n=placedOf(m,s).length,ok=n===g.tot;return `<a class="ci${ok?'':' locked'}" href="#${m.id}">${scene(m.id)}<span><b>${esc(m.unit)} · ${esc(m.t)}</b><small>${ok?'¡Completo! – Fertig!':`${n} von ${g.tot} Teilen gelegt`}</small></span></a>`}).join('');
+ $('grades').innerHTML=GRADES.map((g,gi)=>`<div class="grade" style="background:${g.c}">${GICO[gi]}<span class="num">${g.n}</span><span style="font-weight:700">curso · ${g.b}</span><ul>${(g.mods||[]).map(id=>{const m=byId(id),d=doneOf(m);return `<li><a href="#${m.id}">${esc(m.unit)} · ${esc(m.t)}<small>${m.st.length} estaciones${d?` · ${d} mit Stempel`:''}</small></a></li>`}).join('')}${(g.more||[]).map(u=>`<li><span>${esc(u[0])}<small>${esc(u[1])}</small></span></li>`).join('')}</ul></div>`).join('');
+}
+
+/* ---------- Modulseite ---------- */
+function renderHeroProgress(){const d=doneOf(M);$('pbar').style.width=(d/M.st.length*100)+'%';$('ptext').textContent=`${d} von ${M.st.length} Stationen mit Stempel`}
+function renderMod(){
+ const d=doneOf(M);
+ $('crumb').innerHTML=`<a href="#inicio">Módulos de español</a> › ${M.gr}.º curso › ${esc(M.unit)}`;
+ $('mt').textContent=M.t;
+ $('mintro').innerHTML=`<b>Lernwerkstatt – Taller</b> zu ${esc(M.band)}, ${esc(M.unit)}. ${M.rail?'Jedes Kleidungsstück':'Jede Briefmarke'} ist eine Station. Klick drauf, übe und mach den Control: ab 80&nbsp;% gibt es einen Stempel und ein Puzzleteil.`;
+ $('mtarea').innerHTML=`<b>Tarea final:</b> ${esc(M.tarea)}`;
+ $('pic').innerHTML=M.rail?railSVG():stampsHTML();
+ renderHeroProgress();
+ $('lines').innerHTML=Object.keys(LINES).filter(k=>M.st.some(s=>s.l===k)).map(k=>`<div class="lineb"><h3><span class="pill" style="background:${LCOL[k]}">${k}</span>${LINES[k][0]} <span class="de" style="font-weight:400">${LINES[k][1]}</span></h3>${M.st.filter(s=>s.l===k).map(s=>{const v=lvl(s.id);return `<button class="st" data-id="${s.id}"><span><span class="code">${s.id}</span>${esc(s.t)} <span class="de">– ${esc(s.de)}</span></span><span class="stamp s${v}">${v===2?(s.write?'entregado':'¡Sello!'):v===1?'geübt':'offen'}</span></button>`}).join('')}</div>`).join('');
+ $('bil').innerHTML=M.bil.map((b,i)=>`<div><span><b>${esc(b[0])}</b><br><span class="de">${esc(b[1])}</span></span><span class="faces" role="group" aria-label="${esc(b[1])}">${['unsicher','teilweise','sicher'].map((f,j)=>`<button data-b="${i}" data-v="${j+1}" aria-pressed="${S.bil[i]===j+1}">${f}</button>`).join('')}</span></div>`).join('');
+ $('code').textContent=makeCode();
+ $('tmod').textContent=`${M.unit} · ${M.t}`;
+ $('tstations').innerHTML=M.st.map(s=>`<b>${s.id}</b> ${esc(s.t)}`).join(' · ');
+ renderPuzzle();FRESH=null;
+}
+const sum=d=>[...d].reduce((t,c,i)=>t+(+c)*(i+3),7)%97;
+function makeCode(){const a=M.st.map(s=>lvl(s.id)).join(''),b=S.bil.join('');return `${M.pre}-${a}-${b}-${String(sum(a+b)).padStart(2,'0')}`}
+
+/* ---------- Station ---------- */
+let cur=null,mode='p',tries=0,showSol=false;
+function openSt(id){
+ cur=M.st.find(s=>s.id===id);if(!cur)return;
+ mode='p';tries=0;showSol=false;
+ $('ovtop').style.background=LCOL[cur.l];
+ $('ovt').textContent=`${cur.id} · ${cur.t} – ${cur.de}`;
+ $('ov').classList.add('on');document.body.style.overflow='hidden';
+ renderSt();$('close').focus();
+}
+function closeSt(){$('ov').classList.remove('on');document.body.style.overflow='';const id=cur&&cur.id;cur=null;renderMod();const g=document.querySelector(`.st[data-id="${id}"]`);if(g)g.focus()}
+function renderSt(){
+ const s=cur;if(s.write){renderWrite();return}
+ let h=`<div class="tabs" role="tablist"><button role="tab" data-m="p" aria-selected="${mode==='p'}">1 · Practicar – Üben</button><button role="tab" data-m="c" aria-selected="${mode==='c'}">2 · Control – Test</button></div>`;
+ h+=`<p class="task">${esc(s.task[0])}</p><p class="de" style="margin-top:0">${esc(s.task[1])}</p>`;
+ if(s.h)h+=`<details class="help"${mode==='p'?' open':''}><summary>Hilfe – Merke</summary>${s.h}</details>`;
+ if(s.text)h+=scene(M.id,'scene sm')+`<div class="text">${esc(s.text).replace(/\n/g,'<br><br>')}</div><div class="actions"><button id="speak">Escuchar – Vorlesen</button></div>`;
+ h+=mode==='p'?'<p class="small">Üben: so oft du willst. Nach zwei Versuchen kannst du dir die Lösung ansehen.</p>':'<p class="small">Control: ein Versuch. Ab 80 % bekommt die Station einen Stempel. Akzente zählen!</p>';
+ const set=mode==='p'?s.p:s.c;
+ h+='<ol class="items">'+set.map((it,i)=>{
+  const nm=`${s.id}${mode}${i}`,q=`<div class="q">${it.q.replace('___','<b>______</b>')}</div>`;
+  const inp=it.o?`<div class="opts">${shuffle(it.o,i*7+3+s.id.charCodeAt(1)).map(o=>`<label><input type="radio" name="${nm}" value="${esc(o)}"> ${esc(o)}</label>`).join('')}</div>`
+   :`<input type="text" id="${nm}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwort ${i+1}">`;
+  return `<li class="item">${q}${inp}<div class="fb" aria-live="polite"></div></li>`}).join('')+'</ol>';
+ h+=`<div class="actions"><button class="pri" id="chk">Comprobar – Prüfen</button>${mode==='p'?`<button id="sol" ${tries>=2?'':'hidden'}>Ver solución – Lösung zeigen</button>`:''}</div><div id="res" aria-live="polite"></div>`;
+ $('ovb').innerHTML=h;
+}
+function check(){
+ const s=cur,set=mode==='p'?s.p:s.c;let ok=0;
+ [...document.querySelectorAll('#ovb .item')].forEach((li,i)=>{
+  const it=set[i],nm=`${s.id}${mode}${i}`;
+  const v=it.o?((li.querySelector('input:checked')||{}).value||''):$(nm).value,r=judge(it,v);
+  const cls=r==='ok'?'ok':r==='ko'?'ko':'mid';
+  li.classList.remove('ok','ko','mid');li.classList.add(cls);if(r==='ok')ok++;
+  let m=mode==='c'&&r==='ko'?'Falsch.':MSG[r];
+  if(mode==='p'&&r!=='ok'&&showSol)m+=` Lösung: <b>${esc(sol(it))}</b>`;
+  li.querySelector('.fb').innerHTML=ICO[cls]+'<span>'+m+'</span>';
+  if(mode==='c')li.querySelectorAll('input').forEach(x=>x.disabled=true);
+ });
+ const n=set.length,pc=Math.round(ok/n*100);
+ if(mode==='p'){
+  tries++;if(tries>=2){const b=$('sol');if(b)b.hidden=false}
+  $('res').innerHTML=ok===n?(up(s.id,1),'<div class="result ok">¡Muy bien! Alles richtig. Jetzt kannst du den Control machen.</div><div class="actions"><button class="pri" data-m="c">Zum Control →</button></div>'):`<div class="result ko">${ok} von ${n} richtig. Verbessere die markierten Aufgaben und prüfe nochmal.</div>`;
+ }else{
+  $('chk').disabled=true;
+  const isNew=pc>=80&&lvl(s.id)<2;if(isNew){FRESH=s.id;setTimeout(confetti,150)}
+  $('res').innerHTML=pc>=80?(up(s.id,2),`<div class="result ok win">${isNew?`<span class="win-piece fly">${pieceSVG(M.st.indexOf(s))}</span>`:''}<span>¡Enhorabuena! ${ok} von ${n} (${pc} %). Die Station hat jetzt ihren Stempel${isNew?' – und du hast ein Puzzleteil gewonnen!':'.'}</span></div><div class="actions"><button class="pri" id="back">Zurück zur Übersicht</button></div>`):`<div class="result ko">${ok} von ${n} (${pc} %). Für den Stempel brauchst du 80 %. Übe noch einmal und versuch es dann wieder.</div><div class="actions"><button class="pri" data-m="p">Nochmal üben</button><button data-m="c">Control wiederholen</button></div>`;
+ }
+}
+const wc=t=>(t.trim().match(/\S+/g)||[]).length;
+function renderWrite(){
+ const w=cur.write;
+ $('ovb').innerHTML=`<p class="task">${esc(w.es)}</p><p class="de" style="margin-top:0">${esc(w.de)}</p>
+ <details class="help"><summary>Redemittel – Hilfe zum Schreiben</summary><div class="redemittel">${w.red.map(r=>`<span><b>${esc(r[0])}</b><span class="de">${esc(r[1])}</span></span>`).join('')}</div></details>
+ <label for="txt" class="task" style="display:block">Tu texto – Dein Text</label>
+ <textarea id="txt">${esc(S.txt)}</textarea>
+ <p><span class="wc" id="wc">${wc(S.txt)}</span> / ${w.min} palabras – Wörter</p>
+ <h3>Checkliste – Lista de control</h3><p class="small">Hak nur ab, was wirklich in deinem Text steht.</p>
+ <div class="checks">${w.ck.map((c,i)=>`<label><input type="checkbox" id="ck${i}" data-c="${i}" ${S.ck[i]?'checked':''}> ${esc(c)}</label>`).join('')}</div>
+ <div class="actions"><button class="pri" id="hand">Abgeben – Entregar</button><button id="copytxt">Text kopieren (für Teams)</button></div>
+ <div id="res" aria-live="polite"></div>`;
+}
+
+/* ---------- Lehrkraft ---------- */
+function decode(){
+ const rows=$('codes').value.split(/\n/).map(x=>x.trim()).filter(Boolean).map(c=>{
+  const x=c.toUpperCase().match(/([HU]\d)-([0-2]+)-([0-3]+)-(\d{2})/),m=x&&MODS.find(q=>q.pre===x[1]);
+  if(!m||x[2].length!==m.st.length||x[3].length!==m.bil.length||sum(x[2]+x[3])!==+x[4])return `<tr><td>${esc(c)}</td><td colspan="3">Code ungültig (Tippfehler?)</td></tr>`;
+  const st=[...x[2]],bl=[...x[3]];
+  const stations=m.st.map((s,i)=>`${s.id} ${st[i]==='2'?'✓':st[i]==='1'?'·':'–'}`).join('  ');
+  const cmp=m.bil.map((b,i)=>{const r=b[2].every(id=>st[m.st.findIndex(s=>s.id===id)]==='2'),v=+bl[i];return v?`${v}${v===3&&!r?' (Ergebnis offen)':v===1&&r?' (besser als gedacht)':''}`:'–'}).join(' · ');
+  return `<tr><td>${esc(x[0])}</td><td>${esc(m.unit)}</td><td>${stations}</td><td>${cmp}</td></tr>`;
+ });
+ $('dec').innerHTML=rows.length?`<table><thead><tr><th>Code</th><th>Modul</th><th>Stationen</th><th>Selbsteinschätzung</th></tr></thead><tbody>${rows.join('')}</tbody></table>`:'';
+}
+
+/* ---------- Routing und Ereignisse ---------- */
+function route(){
+ const m=byId(location.hash.slice(1));
+ if(cur){$('ov').classList.remove('on');document.body.style.overflow='';cur=null}
+ $('hub').hidden=!!m;$('mod').hidden=!m;
+ if(m){M=m;S=load(m);SEL=null;renderMod()}else{M=S=null;renderHub()}
+ window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,.g,.slot');if(!t)return;
+ if(t.dataset.id){openSt(t.dataset.id);return}
+ if(t.dataset.m){mode=t.dataset.m;tries=0;showSol=false;renderSt();$('ov').scrollTo(0,0);return}
+ if(t.dataset.b){const before=earned(M,S).length;S.bil[+t.dataset.b]=+t.dataset.v;save(M);renderMod();if(earned(M,S).length>before){$('pzmsg').textContent='Bonus: Für deine Selbsteinschätzung bekommst du ein Puzzleteil!';confetti()}return}
+ if(t.dataset.piece){const i=+t.dataset.piece;SEL=SEL===i?null:i;renderPuzzle();return}
+ if(t.dataset.slot!=null){placeAt(+t.dataset.slot);return}
+ switch(t.id){
+  case 'close':case 'back':closeSt();break;
+  case 'chk':check();break;
+  case 'sol':showSol=true;check();break;
+  case 'speak':try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(cur.text);u.lang='es-ES';u.rate=.85;speechSynthesis.speak(u)}catch(x){}break;
+  case 'hand':{const w=wc(S.txt),min=cur.write.min,all=cur.write.ck.every((c,i)=>S.ck[i]);
+   if(w>=min&&all){const isNew=lvl(cur.id)<2;up(cur.id,2);if(isNew){FRESH=cur.id;confetti()}$('res').innerHTML=`<div class="result ok win">${isNew?`<span class="win-piece fly">${pieceSVG(M.st.indexOf(cur))}</span>`:''}<span>¡Entregado! Dein Text ist abgegeben${isNew?' und du hast ein Puzzleteil gewonnen':''}. Kopier ihn und schick ihn in Teams – du bekommst Rückmeldung zur Sprache.</span></div>`}
+   else $('res').innerHTML=`<div class="result ko">Noch nicht fertig: ${w<min?`es fehlen ${min-w} Wörter`:''}${w<min&&!all?' und ':''}${!all?'nicht alle Punkte der Checkliste sind abgehakt':''}.</div>`;break}
+  case 'copytxt':navigator.clipboard.writeText(S.txt).then(()=>{$('res').innerHTML='<div class="result ok">Text kopiert.</div>'},()=>{$('res').innerHTML='<div class="result ko">Kopieren hat nicht geklappt. Markiere den Text und kopiere ihn selbst.</div>'});break;
+  case 'copycode':navigator.clipboard.writeText(makeCode()).then(()=>$('copymsg').textContent='Code kopiert.',()=>$('copymsg').textContent='Kopieren nicht möglich – schreib den Code ab.');break;
+  case 'reset':$('resetq').hidden=false;break;
+  case 'resetno':$('resetq').hidden=true;break;
+  case 'resetyes':SEL=null;ST[M.id]=S=blank(M);save(M);$('resetq').hidden=true;renderMod();break;
+  case 'decode':decode();break;
+ }
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&cur)closeSt();
+ const g=e.target.closest&&e.target.closest('.g,.slot');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dataset.slot!=null?placeAt(+g.dataset.slot):openSt(g.dataset.id)}
+ if(e.key==='Enter'&&e.target.matches('#ovb input[type=text]')){e.preventDefault();check()}
+});
+document.addEventListener('input',e=>{
+ if(!S)return;
+ if(e.target.id==='txt'){S.txt=e.target.value;$('wc').textContent=wc(S.txt);save(M)}
+ if(e.target.dataset.c!=null){S.ck[+e.target.dataset.c]=e.target.checked;save(M)}
+});
+/* ---------- Deko: Papel picado, Dorfpanorama ---------- */
+const PCOL=['#d81b72','#ff7a1a','#14b8a6','#ffd34d','#7b3fb8','#2747c9','#e84a27','#22a06b'];
+function picado(){
+ const n=16,w=1200/n;let h=`<svg class="picado" viewBox="0 0 1200 86" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q600 26 1200 6" stroke="var(--sunink)" stroke-width="2" fill="none" opacity=".5"/>`;
+ for(let i=0;i<n;i++){const x=i*w+6,y=6+Math.sin(Math.PI*(i+.5)/n)*18,fw=w-12,c=PCOL[i%PCOL.length];
+  let z='';for(let k=0;k<=6;k++)z+=` L${(x+fw-k*fw/6).toFixed(1)} ${(y+58+(k%2?-7:0)).toFixed(1)}`;
+  h+=`<g class="flag" style="animation-delay:${(i%5)*-.6}s"><path d="M${x} ${y}H${x+fw}${z}Z" fill="${c}"/>`+
+   `<g fill="var(--sun)"><circle cx="${x+fw/2}" cy="${y+22}" r="7"/><path d="M${x+fw/2} ${y+34}l6 8-6 8-6-8Z"/><circle cx="${x+12}" cy="${y+14}" r="3"/><circle cx="${x+fw-12}" cy="${y+14}" r="3"/><circle cx="${x+12}" cy="${y+40}" r="3"/><circle cx="${x+fw-12}" cy="${y+40}" r="3"/></g></g>`}
+ return h+'</svg>';
+}
+function house(x,y,w,h,roof){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fffdf8"/><rect x="${x+w*.55}" y="${y}" width="${w*.45}" height="${h}" fill="#000" opacity=".06"/><path d="M${x-4} ${y+2}L${x+w/2} ${y-h*.35}L${x+w+4} ${y+2}Z" fill="${roof}"/><rect x="${x+w*.2}" y="${y+h*.3}" width="${w*.18}" height="${h*.22}" rx="2" fill="#2747c9"/><rect x="${x+w*.6}" y="${y+h*.3}" width="${w*.18}" height="${h*.22}" rx="2" fill="#2747c9"/>`}
+function skyline(){
+ let h='<svg class="skyline" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">';
+ h+='<g class="sunr"><circle cx="1080" cy="58" r="34" fill="#ffb020"/><circle cx="1080" cy="58" r="50" fill="#ffb020" opacity=".25"/></g>';
+ h+='<path d="M0 120Q150 70 300 104T620 92T900 100T1200 84V170H0Z" fill="var(--sunink)" opacity=".10"/>';
+ h+='<path d="M0 132Q200 100 420 124T820 118T1200 110V170H0Z" fill="var(--sunink)" opacity=".14"/>';
+ /* Dorf am Hang */
+ [[60,112,34,26,'#c8553d'],[100,118,28,22,'#d9653f'],[134,108,38,30,'#b5482f'],[178,120,26,20,'#c8553d'],[700,104,36,30,'#c8553d'],[742,112,30,24,'#d9653f'],[778,100,40,34,'#b5482f'],[824,114,28,22,'#c8553d'],[858,108,34,28,'#d9653f']].forEach(a=>h+=house(...a));
+ /* Kirche mit Turm */
+ h+='<rect x="230" y="96" width="44" height="46" fill="#fffdf8"/><rect x="236" y="56" width="18" height="86" fill="#fffdf8"/><path d="M233 58l12-20 12 20Z" fill="#c8553d"/><path d="M241 74a4 4 0 0 1 8 0v8h-8Z" fill="#1d1a2f"/><path d="M262 96a14 14 0 0 1 0-0M258 96q12-18 24 0Z" fill="#c8553d"/><path d="M246 142v-14a6 6 0 0 1 12 0v14Z" fill="#7a3b2e"/>';
+ /* Windmühle */
+ h+='<path d="M470 142l6-52h22l6 52Z" fill="#fffdf8"/><path d="M472 92l15-14 15 14Z" fill="#1d1a2f"/><g class="mill" style="transform-origin:487px 92px"><path d="M487 92l-2-40h4Z M487 92l40-2v4Z M487 92l2 40h-4Z M487 92l-40 2v-4Z" fill="#7a4a2e"/><path d="M485 54h10v30h-10Z M447 90h30v10h-30Z" fill="#fff" opacity=".7" transform="rotate(0 487 92)"/></g><circle cx="487" cy="92" r="4" fill="#1d1a2f"/>';
+ /* Palmen, Kaktus, Olivenbaum */
+ const palm=(x,y)=>`<path d="M${x} ${y}q4-34 2-58" stroke="#7a4a2e" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#22a06b"><path d="M${x+2} ${y-58}q-26-6-40 10q20-12 40-6Z"/><path d="M${x+2} ${y-58}q26-6 40 10q-20-12-40-6Z"/><path d="M${x+2} ${y-58}q-14-20-34-18q22 4 34 18Z"/><path d="M${x+2} ${y-58}q14-20 34-18q-22 4-34 18Z"/></g>`;
+ h+=palm(340,148)+palm(620,150)+palm(960,146);
+ h+='<g fill="#22a06b"><rect x="1010" y="104" width="14" height="46" rx="7"/><path d="M1012 128h-10a6 6 0 0 1-6-6v-12a4 4 0 0 1 8 0v10h8Z"/><path d="M1022 120h10v-14a4 4 0 0 1 8 0v16a6 6 0 0 1-6 6h-12Z"/></g>';
+ h+='<g><rect x="560" y="124" width="6" height="22" fill="#7a4a2e"/><ellipse cx="563" cy="118" rx="22" ry="13" fill="#7c9a3c"/></g>';
+ h+='<g><rect x="1130" y="126" width="6" height="22" fill="#7a4a2e"/><ellipse cx="1133" cy="120" rx="20" ry="12" fill="#7c9a3c"/></g>';
+ h+='<path d="M0 150Q300 138 600 150T1200 146V170H0Z" fill="var(--bg)"/>';
+ return h+'</svg>';
+}
+document.querySelectorAll('.hero').forEach(el=>{el.insertAdjacentHTML('afterbegin',picado());el.insertAdjacentHTML('beforeend',skyline())});
+
+/* ---------- Calaveras (Día de Muertos) ---------- */
+function calavera(c1,c2,c3){
+ const petals=(cx,cy,r,col)=>[...Array(8)].map((_,i)=>`<ellipse cx="${cx}" cy="${cy-r}" rx="${r*.55}" ry="${r*.9}" fill="${col}" transform="rotate(${i*45} ${cx} ${cy})"/>`).join('')+`<circle cx="${cx}" cy="${cy}" r="${r*.55}" fill="#c2410c"/>`;
+ return `<svg viewBox="0 0 120 130" aria-hidden="true">
+ <path d="M60 6C30 6 12 26 12 52c0 16 8 26 16 32v14c0 6 4 10 10 10h44c6 0 10-4 10-10V84c8-6 16-16 16-32C108 26 90 6 60 6Z" fill="#fffaf0" stroke="#1d1a2f" stroke-width="3"/>
+ <path d="M60 6C90 6 108 26 108 52c0 16-8 26-16 32v14c0 6-4 10-10 10H60Z" fill="#000" opacity=".05"/>
+ <circle cx="40" cy="56" r="15" fill="#1d1a2f"/><circle cx="80" cy="56" r="15" fill="#1d1a2f"/>
+ ${[...Array(8)].map((_,i)=>`<circle cx="${40+17*Math.cos(i*Math.PI/4)}" cy="${56+17*Math.sin(i*Math.PI/4)}" r="3" fill="${i%2?c1:c2}"/>`).join('')}
+ ${[...Array(8)].map((_,i)=>`<circle cx="${80+17*Math.cos(i*Math.PI/4)}" cy="${56+17*Math.sin(i*Math.PI/4)}" r="3" fill="${i%2?c2:c1}"/>`).join('')}
+ <circle cx="40" cy="56" r="5" fill="${c3}"/><circle cx="80" cy="56" r="5" fill="${c3}"/>
+ <path d="M60 70l-7 12h14Z" fill="#1d1a2f"/>
+ <path d="M38 94h44" stroke="#1d1a2f" stroke-width="3" stroke-linecap="round"/>${[44,52,60,68,76].map(x=>`<path d="M${x} 88v12" stroke="#1d1a2f" stroke-width="2.5" stroke-linecap="round"/>`).join('')}
+ <path d="M50 22q10-8 20 0q-10 10-20 0Z" fill="${c1}"/><circle cx="60" cy="30" r="3" fill="${c2}"/>
+ <path d="M22 70q6-6 10 2M98 70q-6-6-10 2" stroke="${c2}" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <g>${petals(26,22,8,'#f59e0b')}${petals(96,20,7,'#fb923c')}</g>
+ </svg>`;
+}
+const CALS=[['#d81b72','#14b8a6','#ffd34d'],['#2747c9','#ff7a1a','#22a06b'],['#7b3fb8','#ffd34d','#e84a27']];
+document.querySelectorAll('.hero').forEach((el,k)=>{
+ el.insertAdjacentHTML('beforeend',`<div class="calas" aria-hidden="true"><span class="cala c1">${calavera(...CALS[0])}</span><span class="cala c2">${calavera(...CALS[1])}</span><span class="cala c3">${calavera(...CALS[2])}</span></div>`);
+});
+
+addEventListener('hashchange',route);
+route();
+
+}
+</script>
+</body>
+</html>
