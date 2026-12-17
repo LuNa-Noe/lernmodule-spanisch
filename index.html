@@ -210,6 +210,7 @@ button,.btn{border-radius:999px;border-width:2px}
 @keyframes bob{to{transform:translateY(-6px) rotate(3deg)}}
 #mt{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;min-width:0}
 .fz{display:block;font-style:normal;font-weight:600;font-size:.85em;color:#b5179e;margin-top:2px}
+.chars{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.chars .ch{min-width:34px;height:34px;padding:0 6px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}.chars .ch:hover{border-color:var(--V)}
 </style>
 </head>
 <body>
@@ -1268,6 +1269,11 @@ document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="
 </defs>
 </svg>
 `);
+const CHARS=['¿','¡','á','é','í','ó','ú','ñ','ü','Á','É','Ñ'];
+const CB=id=>`<div class="chars" role="group" aria-label="Sonderzeichen – caracteres especiales">${CHARS.map(c=>`<button type="button" class="ch" data-for="${id}" data-ch="${c}" aria-label="${c} einfügen">${c}</button>`).join('')}</div>`;
+document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.ch'))e.preventDefault()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ch');if(!b)return;const el=document.getElementById(b.dataset.for);if(!el||el.disabled||el.readOnly)return;
+ const a=el.selectionStart??el.value.length,z=el.selectionEnd??a;el.value=el.value.slice(0,a)+b.dataset.ch+el.value.slice(z);el.focus();el.setSelectionRange(a+1,a+1);el.dispatchEvent(new Event('input',{bubbles:true}))});
 const pzimg=(id,cls)=>`<svg class="${cls||'scene'}" viewBox="0 0 400 200" role="img" aria-label="${FIESTA[id]?FIESTA[id][0]:'Puzzlebild'}"><use href="#pz-${id}" width="400" height="200"/></svg>`;
 const FIESTA={"hola": ["La Alhambra", "Granada, España"], "mi-mundo": ["La Sagrada Família", "Barcelona, España"], "el-barrio": ["La Puerta de Alcalá", "Madrid, España"], "mi-colegio": ["La Ciudad de las Artes y las Ciencias", "Valencia, España"], "mi-habitacion": ["Las Casas Colgadas", "Cuenca, España"], "el-cumpleanos": ["La Plaza de España", "Sevilla, España"], "la-ropa": ["La Catrina (Día de Muertos)", "México"], "b2-vacaciones": ["El Teide", "Tenerife, España"], "b2-dia-a-dia": ["El Acueducto", "Segovia, España"], "b2-alimentos": ["La Playa de la Concha", "San Sebastián, España"], "b2-chile": ["Torres del Paine", "Patagonia, Chile"], "b2-santiago": ["Santiago y los Andes", "Chile"], "b2-internet": ["El Salar de Uyuni", "Bolivia"], "b3-mexico": ["Chichén Itzá", "Yucatán, México"], "b3-anecdotas": ["Cartagena de Indias", "Colombia"], "b3-galicia": ["La Catedral de Santiago", "Santiago de Compostela, España"], "b3-amistades": ["El Obelisco", "Buenos Aires, Argentina"], "b3-conflictos": ["El Malecón", "La Habana, Cuba"], "b3-otros-jovenes": ["Machu Picchu", "Perú"]};
 const scene=(id,cls)=>`<svg class="${cls||'scene'}" viewBox="0 0 400 200" role="img" aria-label="Bild zur Unidad"><use href="#sc-${id}" width="400" height="200"/></svg>`;
@@ -1385,7 +1391,7 @@ function renderSt(){
  h+='<ol class="items">'+set.map((it,i)=>{
   const nm=`${s.id}${mode}${i}`,q=`<div class="q">${it.q.replace('___','<b>______</b>')}</div>`;
   const inp=it.o?`<div class="opts">${shuffle(it.o,i*7+3+s.id.charCodeAt(1)).map(o=>`<label><input type="radio" name="${nm}" value="${esc(o)}"> ${esc(o)}</label>`).join('')}</div>`
-   :`<input type="text" id="${nm}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwort ${i+1}">`;
+   :`<input type="text" id="${nm}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Antwort ${i+1}">${CB(nm)}`;
   return `<li class="item">${q}${inp}<div class="fb" aria-live="polite"></div></li>`}).join('')+'</ol>';
  h+=`<div class="actions"><button class="pri" id="chk">Comprobar – Prüfen</button>${mode==='p'?`<button id="sol" ${tries>=2?'':'hidden'}>Ver solución – Lösung zeigen</button>`:''}</div><div id="res" aria-live="polite"></div>`;
  $('ovb').innerHTML=h;
@@ -1418,7 +1424,7 @@ function renderWrite(){
  $('ovb').innerHTML=`<p class="task">${esc(w.es)}</p><p class="de" style="margin-top:0">${esc(w.de)}</p>
  <details class="help"><summary>Redemittel – Hilfe zum Schreiben</summary><div class="redemittel">${w.red.map(r=>`<span><b>${esc(r[0])}</b><span class="de">${esc(r[1])}</span></span>`).join('')}</div></details>
  <label for="txt" class="task" style="display:block">Tu texto – Dein Text</label>
- <textarea id="txt">${esc(S.txt)}</textarea>
+ <textarea id="txt">${esc(S.txt)}</textarea>${CB('txt')}
  <p><span class="wc" id="wc">${wc(S.txt)}</span> / ${w.min} palabras – Wörter</p>
  <h3>Checkliste – Lista de control</h3><p class="small">Hak nur ab, was wirklich in deinem Text steht.</p>
  <div class="checks">${w.ck.map((c,i)=>`<label><input type="checkbox" id="ck${i}" data-c="${i}" ${S.ck[i]?'checked':''}> ${esc(c)}</label>`).join('')}</div>
