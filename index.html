@@ -909,6 +909,64 @@ MODS.push(
 );
 
 
+
+/* ---------- Zusatzstationen: gustar und Modalverben ---------- */
+const ADD=(id,sts,bil)=>{const m=MODS.find(x=>x.id===id);const li=m.st.findIndex(s=>s.l==='L');m.st.splice(li,0,...sts);if(bil)m.bil.push(bil)};
+const CPL=['Completa la frase. Elige la forma correcta.','Ergänze den Satz. Wähle die richtige Form.'];
+ADD('mi-habitacion',[
+ stn('G4','G','Me gusta…','Me gusta bailar – a mí también','gustar mit Infinitiv, también / tampoco',CPL,
+  mk('Merke:','gustar + Infinitiv steht immer im Singular: <i>Me <b>gusta</b> bailar y cantar.</i> Mit Nomen im Plural: <i>Me <b>gustan</b> los videojuegos.</i>')+mk('Merke:','Zustimmen: <i>Me gusta. – A mí <b>también</b>.</i> / <i>No me gusta. – A mí <b>tampoco</b>.</i> Widersprechen: <i>A mí sí. / A mí no.</i>'),
+  MC('A mí me ___ escuchar música.=gusta|gustan|gusto;A Hugo le ___ los videojuegos.=gustan|gusta|gustas;¿A ti ___ gusta leer cómics?=te|tu|ti;Me gusta mucho bailar. – A mí ___.=también|tampoco|sí;No me gusta ordenar. – A mí ___.=tampoco|también|no también;A nosotros nos ___ jugar al fútbol.=gusta|gustamos|gustan'),
+  MC('A Nerea le ___ las películas de terror.=gustan|gusta|gustamos;A mí me encanta ___ con amigos.=salir|salgo|salimos;No me gustan los deportes. – A mí ___. Me encantan.=sí|también|tampoco;¿A vosotros os ___ tocar la guitarra?=gusta|gustáis|gustan;A mis amigos ___ gusta chatear.=les|le|los'))
+],['Puedo decir qué me gusta hacer.','Ich kann sagen, was ich gern mache.',['G4']]);
+
+ADD('el-cumpleanos',[
+ stn('G4','G','¿Puedes?','¿Puedes venir? – No puedo, tengo que…','Einladungen annehmen und absagen',CPL,
+  mk('Merke:','p<b>ue</b>do, p<b>ue</b>des, p<b>ue</b>de, podemos, podéis, p<b>ue</b>den · qu<b>ie</b>ro, qu<b>ie</b>res, qu<b>ie</b>re, queremos, queréis, qu<b>ie</b>ren')+mk('Tipp:','Höflich absagen: <i>Lo siento, no puedo. Tengo que…</i> Nach Modalverben steht der Infinitiv: <i>¿Quieres <b>venir</b>?</i>'),
+  MC('¿___ venir a mi fiesta? <i>(querer, tú)</i>=Quieres|Queres|Quiere;Lo siento, no ___. <i>(poder, yo)</i>=puedo|podo|puede;El sábado ___ que ayudar a mi abuela. <i>(tener, yo)</i>=tengo|tiene|tenga;¿Mis primos ___ venir también? <i>(poder)</i>=pueden|poden|puedan;Nosotros ___ preparar la tarta. <i>(querer)</i>=queremos|quieremos|queremos de;¿Vosotros ___ traer música? <i>(poder)</i>=podéis|puedéis|pueden'),
+  T('Willst du zu meiner Party kommen?=¿quieres venir a mi fiesta?;Ich kann nicht.=no puedo;Ich muss lernen.=tengo que estudiar;Kannst du einen Kuchen machen?=¿puedes hacer una tarta?;Wir wollen tanzen.=queremos bailar')),
+ stn('G5','G','Me encanta','Me gusta la tarta, me encantan las fresas','gustar und encantar beim Essen',CPL,
+  mk('Merke:','me / te / le / nos / os / les + gusta (Singular) oder gustan (Plural). <b>encantar</b> (sehr mögen) funktioniert genauso: <i>Me encanta<b>n</b> las fresas.</i>')+mk('Achtung:','Nicht: <s>yo gusto</s>. Richtig: <i>(A mí) me gusta.</i>'),
+  MC('Me ___ la tortilla.=gusta|gustan|gusto;A mi hermano le ___ las patatas fritas.=encantan|encanta|encantas;¿Te ___ los refrescos?=gustan|gusta|gustas;A nosotros ___ encanta la pizza.=nos|os|les;A mis abuelos ___ gusta el café.=les|le|los;¿A vosotros ___ gustan las uvas?=os|nos|les'),
+  MC('A Ana no le ___ el queso.=gusta|gustan|gustas;Me ___ los pasteles de chocolate.=encantan|encanta|encanto;A ti ___ gusta el zumo de naranja.=te|ti|tu;A mis amigas les ___ las fresas.=gustan|gusta|gustamos;Nos ___ preparar la cena juntos.=gusta|gustan|gustamos'))
+],['Puedo invitar, aceptar y decir que no puedo.','Ich kann einladen, zusagen und absagen.',['G4']]);
+MODS.find(m=>m.id==='el-cumpleanos').bil.push(['Puedo decir qué comida me gusta.','Ich kann sagen, welches Essen ich mag.',['G5']]);
+
+ADD('la-ropa',[
+ Object.assign(stn('G5','G','¿Te gusta?','¿Te gusta? – Me queda bien','gustar und quedar bei Kleidung',CPL,
+  mk('Merke:','<b>quedar</b> funktioniert wie gustar: <i>La camiseta me <b>queda</b> bien. Los pantalones me <b>quedan</b> grandes.</i>')+mk('Merke:','Im Geschäft: <i>¿<b>Puedo</b> probarme esta falda? ¿Me la <b>puedo</b> probar? <b>Quiero</b> una talla más grande.</i>'),
+  MC('¿Te ___ esta chaqueta?=gusta|gustan|gustas;Me ___ mucho estos zapatos.=gustan|gusta|gusto;La falda me ___ pequeña.=queda|quedan|quedo;Los pantalones te ___ muy bien.=quedan|queda|quedas;¿___ probarme el vestido? <i>(poder, yo)</i>=Puedo|Podo|Puede;___ una talla más pequeña. <i>(querer, yo)</i>=Quiero|Quero|Quiere'),
+  MC('A Inés le ___ la ropa de segunda mano.=encanta|encantan|encantas;¿Cómo me ___ el abrigo?=queda|quedan|quedo;A mis amigos no les ___ las corbatas.=gustan|gusta|gustamos;¿Ustedes ___ pagar con tarjeta? <i>(querer)</i>=quieren|quiere|queréis;Esta camisa no me ___. Es muy grande.=queda bien|quedo bien|quedan bien')),{g:'cap'})
+],['Puedo decir si la ropa me gusta y me queda bien.','Ich kann sagen, ob mir Kleidung gefällt und passt.',['G5']]);
+
+ADD('b2-vacaciones',[
+ stn('G3','G','Planes','Poder, querer, tener que, deber','Modalverben in den Ferien',CPL,
+  mk('Merke:','Modalverb + Infinitiv: <i>Quiero <b>ir</b> a la playa. No puedo <b>nadar</b>. Tengo que <b>llevar</b> crema. Debes <b>beber</b> agua.</i>')+mk('Merke:','deber (sollen): debo, debes, debe, debemos, debéis, deben – Im Perfekt: <i>He tenido que…, no he podido…, me ha gustado…</i>'),
+  MC('En la playa ___ llevar crema solar. <i>(deber, tú)</i>=debes|deber|debas;Este verano ___ visitar Asturias. <i>(querer, yo)</i>=quiero|quero|quiere;Ayer no ___ nadar porque llovió mucho. <i>(poder, nosotros)</i>=pudimos|podimos|podemos;Hoy ___ que hacer la maleta. <i>(tener, yo)</i>=he tenido|he tenido de|tengo tenido;¿Te ___ el viaje? – Sí, mucho.=ha gustado|has gustado|ha gustada;Mis padres ___ descansar. <i>(querer)</i>=quieren|queren|quiere'),
+  MC('En el camping ___ hacer ruido por la noche. <i>(no poder, se)</i>=no se puede|no se pueden|se no puede;Esta semana no ___ dormir bien. <i>(poder, yo)</i>=he podido|he puedido|he pudo;Vosotros ___ llamar a casa. <i>(deber)</i>=debéis|debes|deben;Me ___ mucho las playas del norte.=han gustado|ha gustado|he gustado;¿___ ir en bici? <i>(querer, vosotros)</i>=Queréis|Quieréis|Quieren'))
+],['Puedo hablar de planes y obligaciones en las vacaciones.','Ich kann über Ferienpläne und Pflichten sprechen.',['G3']]);
+
+ADD('b2-alimentos',[
+ stn('G3','G','Me encanta','Me encanta, prefiero, no me gusta nada','Vorlieben beim Essen',CPL,
+  mk('Merke:','Steigerung: me encanta(n) > me gusta(n) mucho > me gusta(n) > no me gusta(n) mucho > no me gusta(n) nada')+mk('Merke:','preferir: pref<b>ie</b>ro, pref<b>ie</b>res, pref<b>ie</b>re, preferimos, preferís, pref<b>ie</b>ren – Reagieren: <i>A mí también / tampoco / sí / no.</i>'),
+  MC('No me gusta ___ el pescado.=nada|nunca|nadie;¿Qué ___, carne o pescado? <i>(preferir, tú)</i>=prefieres|preferes|prefiere;Me ___ los platos picantes.=encantan|encanta|encanto;No me gustan las aceitunas. – A mí ___.=tampoco|también|sí también;Me encanta el gazpacho. – A mí ___. No me gusta nada.=no|tampoco|también;Mis padres ___ la comida casera. <i>(preferir)</i>=prefieren|preferen|prefiere'),
+  MC('A mi hermana le ___ las verduras.=gustan|gusta|gustas;Nosotros ___ comer en casa. <i>(preferir)</i>=preferimos|prefierimos|prefieremos;¿Os ___ el chorizo?=gusta|gustan|gustáis;Yo ___ el agua con gas. <i>(preferir)</i>=prefiero|prefero|prefiere;A ellos les ___ cocinar.=encanta|encantan|encantamos'))
+],['Puedo hablar de lo que me gusta comer.','Ich kann sagen, was ich gern esse.',['G3']]);
+
+ADD('b2-internet',[
+ stn('G3','G','Normas','No debes…, puedes…, tienes que…','Regeln fürs Internet',CPL,
+  mk('Merke:','<b>deber</b> = sollen (Rat), <b>tener que</b> = müssen, <b>poder</b> = dürfen / können, <b>no se puede</b> = man darf nicht')+mk('Merke:','Wie gustar: <i>Me <b>interesa</b> la tecnología. Me <b>molestan</b> los anuncios.</i>'),
+  MC('No ___ compartir tu contraseña. <i>(deber, tú)</i>=debes|deber|tienes;Para descargar la app, ___ tener 13 años. <i>(man muss)</i>=hay que|hay|tiene;En clase no ___ usar el móvil.=se puede|se pueden|puede se;Me ___ los vídeos de ciencia.=interesan|interesa|intereso;Me ___ mucho los anuncios.=molestan|molesta|molesto;¿___ mandarme la foto? <i>(poder, tú)</i>=Puedes|Podes|Puede'),
+  MC('Los jóvenes ___ pensar antes de publicar. <i>(deber)</i>=deben|debe|deber;No ___ subir fotos de otras personas sin permiso. <i>(poder, nosotros)</i>=podemos|puedemos|pueden;A mi abuelo le ___ las redes sociales.=interesan|interesa|interesas;¿Te ___ el ruido del móvil?=molesta|molestan|molestas;Mañana ___ que apagar el móvil a las diez. <i>(tener, yo)</i>=tengo|tiene|tenga'))
+],['Puedo explicar reglas para internet.','Ich kann Regeln fürs Internet erklären.',['G3']]);
+
+ADD('b3-anecdotas',[
+ stn('G3','G','Podía','De pequeño me gustaba, podía, tenía que…','gustar und Modalverben im Imperfekt',CPL,
+  mk('Merke:','Gewohnheiten früher: <i>Me <b>gustaba</b> jugar. Me <b>gustaban</b> los cuentos. No <b>podía</b> salir solo. <b>Tenía que</b> ayudar. <b>Quería</b> ser astronauta.</i>')+mk('Tipp:','gustar richtet sich nach dem, was gefällt: <i>A mis abuelos les gustaba la radio.</i> – nicht nach der Person.'),
+  MC('De pequeña me ___ los dibujos animados.=gustaban|gustaba|gustabas;Mi abuelo no ___ ir a la escuela. <i>(poder)</i>=podía|pudía|puedía;Todos los días ___ que ayudar en el campo. <i>(tener, él)</i>=tenía|tuvía|tenió;De niño yo ___ ser futbolista. <i>(querer)</i>=quería|quieraba|quería de;A mis abuelos les ___ bailar.=gustaba|gustaban|gustábamos;Antes los niños no ___ ver la tele. <i>(poder)</i>=podían|podieron|pudían'),
+  MC('A mi madre le ___ mucho los caramelos.=gustaban|gustaba|gustó;Cuando éramos pequeños, ___ que acostarnos a las ocho. <i>(tener)</i>=teníamos|tuvíamos|tenímos;¿Qué ___ ser de mayor? <i>(querer, tú)</i>=querías|quierías|quieras;Mi abuela no ___ hablar alemán. <i>(saber)</i>=sabía|supía|sabió;Me ___ jugar en la calle.=gustaba|gustaban|gustabas'))
+],['Puedo contar qué me gustaba y qué tenía que hacer antes.','Ich kann erzählen, was ich früher mochte und tun musste.',['G3']]);
+
 /* ---------- Allgemein ---------- */
 const LINES={V:['Vocabulario','Wortschatz'],G:['Gramática','Grammatik'],L:['Lectura','Lesen'],E:['Escritura','Schreiben']};
 const LCOL={V:'#2747c9',G:'#e84a27',L:'#7b3fb8',E:'#d81b72'};
@@ -1280,9 +1338,10 @@ const scene=(id,cls)=>`<svg class="${cls||'scene'}" viewBox="0 0 400 200" role="
 
 /* ---------- Bilder: Kleiderstange (La ropa) und Stempelkarte ---------- */
 const HANG='<path d="M50 6c6 0 9 4 9 8 0 5-5 7-9 9L14 38h72L50 23" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>';
-const SHAPES={shirt:'M30 38 14 48l8 14 8-4v48h40V58l8 4 8-14-16-10q-20 12-40 0Z',scarf:'M38 38h24v62l6 14H54l-4-9-4 9H32l6-14Z',skirt:'M34 40h32l16 68H18Z',jacket:'M30 38 12 52l-2 40h12l4-30 4-3v47h40V59l4 3 4 30h12l-2-40-18-14q-20 10-40 0Z',trousers:'M30 40h40l5 74H57l-7-52-7 52H25Z',dress:'M38 38l-4 22-18 54h68L66 60l-4-22q-12 9-24 0Z',sweater:'M30 38 10 54l-2 44h12l4-36 6-4v50h40V58l6 4 4 36h12l-2-44-20-16q-20 10-40 0Z',coat:'M30 38 12 52l-3 52h12l4-40 5-4v58h40V60l5 4 4 40h12l-3-52-18-14q-20 10-40 0Z'};
+const SHAPES={cap:'M18 84q0-40 34-40t34 40h20v10H18Z',shirt:'M30 38 14 48l8 14 8-4v48h40V58l8 4 8-14-16-10q-20 12-40 0Z',scarf:'M38 38h24v62l6 14H54l-4-9-4 9H32l6-14Z',skirt:'M34 40h32l16 68H18Z',jacket:'M30 38 12 52l-2 40h12l4-30 4-3v47h40V59l4 3 4 30h12l-2-40-18-14q-20 10-40 0Z',trousers:'M30 40h40l5 74H57l-7-52-7 52H25Z',dress:'M38 38l-4 22-18 54h68L66 60l-4-22q-12 9-24 0Z',sweater:'M30 38 10 54l-2 44h12l4-36 6-4v50h40V58l6 4 4 36h12l-2-44-20-16q-20 10-40 0Z',coat:'M30 38 12 52l-3 52h12l4-40 5-4v58h40V60l5 4 4 40h12l-3-52-18-14q-20 10-40 0Z'};
 function railSVG(){
- let h='<svg class="rail" viewBox="0 0 880 250" role="group" aria-label="Kleiderstange mit den Stationen"><line x1="12" y1="12" x2="868" y2="12" stroke="currentColor" stroke-width="7" stroke-linecap="round" style="color:var(--sunink)"/>';
+ const RW=Math.max(880,M.st.length*110);
+ let h='<svg class="rail" viewBox="0 0 '+RW+' 250" role="group" aria-label="Kleiderstange mit den Stationen"><line x1="12" y1="12" x2="'+(RW-12)+'" y2="12" stroke="currentColor" stroke-width="7" stroke-linecap="round" style="color:var(--sunink)"/>';
  M.st.forEach((s,i)=>{
   const x=10+i*110,v=lvl(s.id),y=8+(i%2)*6,tag=v===2?'Stempel':v===1?'geübt':'offen';
   h+=`<g class="g" tabindex="0" role="button" aria-label="Station ${s.id}: ${esc(s.t)}, ${tag}" data-id="${s.id}" transform="translate(${x} ${y})" style="color:var(--sunink)">${HANG}
