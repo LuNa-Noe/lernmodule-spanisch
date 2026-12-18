@@ -211,6 +211,8 @@ button,.btn{border-radius:999px;border-width:2px}
 #mt{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;min-width:0}
 .fz{display:block;font-style:normal;font-weight:600;font-size:.85em;color:#b5179e;margin-top:2px}
 .chars{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.chars .ch{min-width:34px;height:34px;padding:0 6px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}.chars .ch:hover{border-color:var(--V)}
+.say{border:2px solid #0f8b6e;background:#e8f7f2;color:#0b5c49;border-radius:999px;padding:4px 12px;font:inherit;font-weight:700;cursor:pointer}.say.slow{border-style:dashed}
+.readp{margin:18px 0;padding:14px 16px;border-radius:16px;background:#e8f7f2;border:2px solid #0f8b6e}.readp h3{margin:0 0 6px}.rlines{padding-left:20px}.rlines li{margin:8px 0;font-size:18px}.rlines .say{padding:2px 8px;margin-right:2px}#myrec{width:100%;margin-top:8px}
 </style>
 </head>
 <body>
@@ -967,9 +969,211 @@ ADD('b3-anecdotas',[
   MC('A mi madre le ___ mucho los caramelos.=gustaban|gustaba|gustó;Cuando éramos pequeños, ___ que acostarnos a las ocho. <i>(tener)</i>=teníamos|tuvíamos|tenímos;¿Qué ___ ser de mayor? <i>(querer, tú)</i>=querías|quierías|quieras;Mi abuela no ___ hablar alemán. <i>(saber)</i>=sabía|supía|sabió;Me ___ jugar en la calle.=gustaba|gustaban|gustabas'))
 ],['Puedo contar qué me gustaba y qué tenía que hacer antes.','Ich kann erzählen, was ich früher mochte und tun musste.',['G3']]);
 
+
+/* ---------- Aussprache: Hören, Vorlesen, Aufnehmen ---------- */
+const escA=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LSQ=w=>`<button type="button" class="say" data-say="${escA(w)}" aria-label="Anhören">🔊 Escuchar</button> <span class="de">¿Qué oyes? – Was hörst du?</span>`;
+const LS=s=>s.split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const o=x.split('|').map(y=>y.trim());return {q:LSQ(o[0]),o,a:o[0]}});
+const ADDP=(id,st,bil)=>{const m=MODS.find(x=>x.id===id);const ei=m.st.findIndex(s=>s.l==='E');m.st.splice(ei<0?m.st.length:ei,0,st);if(bil)m.bil.push(bil)};
+const PT=['Escucha y elige. Después lee en voz alta.','Hör zu und wähle. Danach lies laut vor.'];
+const pron=(t,de,h,p,c,read,tips)=>Object.assign(stn('P1','P','Pronunciación',t,de,PT,h,LS(p),LS(c)),{read:{lines:read,tips}});
+function sayES(txt,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='es-ES';u.rate=rate||.85;const v=speechSynthesis.getVoices().find(v=>/^es(-|_)ES/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(x){}}
+function readPanel(s){const r=s.read;return `<section class="readp"><h3>🎙 Leer en voz alta – Laut vorlesen</h3>
+<p class="small">1. Hör dir jeden Satz an. 2. Lies ihn laut nach. 3. Nimm dich auf und vergleiche. Deine Aufnahme bleibt nur auf diesem Gerät.</p>
+<ol class="rlines">${r.lines.map(l=>`<li><button type="button" class="say" data-say="${escA(l)}" aria-label="Satz anhören">🔊</button> <button type="button" class="say slow" data-say="${escA(l)}" data-rate=".6" aria-label="Langsam anhören">🐢</button> <span>${escA(l)}</span></li>`).join('')}</ol>
+<div class="actions"><button type="button" class="say" data-say="${escA(r.lines.join(' '))}">🔊 Alles anhören</button><button type="button" id="recgo">⏺ Aufnehmen</button><button type="button" id="recstop" disabled>⏹ Stopp</button></div>
+<audio id="myrec" controls hidden></audio><p class="small" id="recmsg" aria-live="polite"></p>
+<details class="help"><summary>Darauf achte ich – Lista de control</summary><ul>${r.tips.map(t=>`<li>${t}</li>`).join('')}</ul></details></section>`}
+let REC=null,RCH=[];
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;
+ if(b.classList.contains('say')){sayES(b.dataset.say,+b.dataset.rate||.85);return}
+ if(b.id==='recgo'){if(!navigator.mediaDevices||!window.MediaRecorder){document.getElementById('recmsg').textContent='Aufnehmen geht in diesem Browser nicht. Lies einfach laut und hör dir das Original noch einmal an.';return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{RCH=[];REC=new MediaRecorder(st);REC.ondataavailable=ev=>RCH.push(ev.data);REC.onstop=()=>{st.getTracks().forEach(t=>t.stop());const a=document.getElementById('myrec');if(a){a.src=URL.createObjectURL(new Blob(RCH,{type:REC.mimeType||'audio/mp4'}));a.hidden=false}const m=document.getElementById('recmsg');if(m)m.textContent='Hör dir deine Aufnahme an und vergleiche mit dem Original.'};REC.start();b.disabled=true;document.getElementById('recstop').disabled=false;document.getElementById('recmsg').textContent='Aufnahme läuft … Lies jetzt laut vor.'}).catch(()=>{document.getElementById('recmsg').textContent='Kein Zugriff aufs Mikrofon. Du kannst trotzdem laut lesen und vergleichen.'});return}
+ if(b.id==='recstop'){if(REC&&REC.state==='recording')REC.stop();b.disabled=true;const g=document.getElementById('recgo');if(g)g.disabled=false;return}
+});
+
+/* Grammatik-Wiederholung je Unidad */
+const ADDG=(id,k,t,de,h,p,c,bil,x)=>{const m=MODS.find(q=>q.id===id);const n=Math.max(0,...m.st.filter(s=>s.l==='G').map(s=>+s.id.slice(1)))+1;const s=Object.assign(stn('G'+n,'G',k,t,de,['Repaso: Elige la forma correcta. / Traduce.','Wiederholung: Wähle die richtige Form. / Übersetze.'],h,p,c),x||{});ADD(id,[s],[bil[0],bil[1],[s.id]])};
+ADDG('hola','Repaso','Artículo y plural','Wiederholung: Artikel und Plural',mk('Merke:','el chico → <b>los</b> chicos · la chica → <b>las</b> chicas · un libro → <b>unos</b> libros · una mesa → <b>unas</b> mesas')+mk('Merke:','Vokal + <b>s</b> (libros), Konsonant + <b>es</b> (profesores), z → <b>ces</b> (lápices)'),
+ MC('___ mochila=la|el|los;___ profesores=los|las|el;___ lápices=unos|unas|un;el chico → ___ chicos=los|las|les;una ciudad → unas ___=ciudades|ciudads|ciudaes;el lápiz → los ___=lápices|lápizes|lápizs'),
+ MC('___ amigas=las|los|la;___ cuaderno=un|una|unos;la profesora → ___ profesoras=las|los|la;un bolígrafo → unos ___=bolígrafos|bolígrafoes|bolígrafo;el móvil → los ___=móviles|móvils|móvil'),
+ ['Puedo usar artículos y el plural.','Ich kann Artikel und Plural benutzen.']);
+ADDG('mi-mundo','Repaso','Ser, tener y -ar','Wiederholung: ser, tener, Verben auf -ar',mk('Merke:','ser: soy, eres, es, somos, sois, son · tener: tengo, tienes, tiene, tenemos, tenéis, tienen')+mk('Merke:','-ar: habl<b>o</b>, habl<b>as</b>, habl<b>a</b>, habl<b>amos</b>, habl<b>áis</b>, habl<b>an</b>'),
+ MC('Yo ___ de Berlín.=soy|es|tengo;¿Tú ___ hermanos?=tienes|eres|tiene;Nosotros ___ español.=hablamos|hablan|hablamos de;Mis padres ___ en un hotel.=trabajan|trabajamos|trabaja;¿Vosotros ___ de Madrid?=sois|son|tenéis;Mi hermana ___ doce años.=tiene|es|tengo'),
+ T('Ich bin aus Hamburg.=soy de hamburgo;Wir haben einen Hund.=tenemos un perro;Sprichst du Deutsch?=¿hablas alemán?;Mein Bruder heißt Leo.=mi hermano se llama leo;Sie sind Freunde.=son amigos|ellos son amigos'),
+ ['Puedo usar ser, tener y verbos en -ar.','Ich kann ser, tener und Verben auf -ar benutzen.']);
+ADDG('el-barrio','Repaso','Hay, estar, -er/-ir','Wiederholung: hay/estar, Verben auf -er/-ir',mk('Merke:','<b>hay</b> + un/una/Zahl/ohne Artikel: <i>Hay un parque.</i> · <b>está/están</b> + el/la/los/las: <i>El parque está detrás.</i>')+mk('Merke:','com<b>o</b>, com<b>es</b>, com<b>e</b>, com<b>emos</b>, com<b>éis</b>, com<b>en</b> · viv<b>imos</b>, viv<b>ís</b>'),
+ MC('En mi barrio ___ un cine.=hay|está|es;La biblioteca ___ al lado del parque.=está|hay|es;___ muchas tiendas en la calle.=Hay|Están|Son;¿Dónde ___ los servicios?=están|hay|son;Nosotros ___ en el centro. <i>(vivir)</i>=vivimos|vivemos|viven;¿Tú ___ en el bar? <i>(comer)</i>=comes|comas|come'),
+ MC('Delante de la casa ___ una plaza.=hay|está|están;El museo ___ cerca.=está|hay|es;Vosotros ___ mucho. <i>(leer)</i>=leéis|leís|leen;Mis amigos ___ agua. <i>(beber)</i>=beben|bebemos|bebe;¿___ un supermercado por aquí?=Hay|Está|Es'),
+ ['Puedo usar hay y estar.','Ich kann hay und estar unterscheiden.']);
+ADDG('mi-colegio','Repaso','La hora, gustar','Wiederholung: Uhrzeit und gustar',mk('Merke:','Es <b>la</b> una. Son <b>las</b> dos. y cuarto / y media / menos cuarto. ¿<b>A</b> qué hora…? – <b>A</b> las ocho.')+mk('Merke:','me gusta + Singular / Infinitiv · me gustan + Plural'),
+ MC('13:30 → Es la una ___.=y media|y treinta minutos|menos media;¿___ qué hora empieza la clase?=A|En|Por;Las clases empiezan ___ las ocho.=a|en|de;A mí me ___ las matemáticas.=gustan|gusta|gusto;9:45 → Son las diez ___ cuarto.=menos|y|por;¿A ti ___ gusta el recreo?=te|ti|tu'),
+ MC('8:15 → Son las ocho y ___.=cuarto|quince minutos y|media;___ la una y diez.=Es|Son|Está;A Pablo ___ gusta la música.=le|les|lo;¿Os ___ los profes?=gustan|gusta|gustáis;El examen es ___ las once.=a|en|por'),
+ ['Puedo decir la hora y lo que me gusta.','Ich kann Uhrzeiten und Vorlieben ausdrücken.']);
+ADDG('mi-habitacion','Repaso','Verbos irregulares','Wiederholung: unregelmäßige Verben',mk('Merke:','ha<b>go</b>, sal<b>go</b>, pon<b>go</b>, ten<b>go</b> · <b>voy</b>, vas, va · j<b>ue</b>go, p<b>ue</b>do · qu<b>ie</b>ro')+mk('Tipp:','Die wir- und ihr-Formen sind fast immer regelmäßig: jugamos, podéis, queremos.'),
+ MC('Yo ___ los deberes por la tarde. <i>(hacer)</i>=hago|haco|hace;¿___ al cine el sábado? <i>(ir, tú)</i>=Vas|Vais|Va;Nosotros ___ al fútbol. <i>(jugar)</i>=jugamos|juegamos|juegan;Yo ___ con mis amigos. <i>(salir)</i>=salgo|salo|sale;¿Dónde ___ la mochila? <i>(poner, yo)</i>=pongo|pono|pone;Mi hermano ___ ir al parque. <i>(querer)</i>=quiere|quere|quieren'),
+ T('Ich gehe ins Kino.=voy al cine;Wir spielen Basketball.=jugamos al baloncesto;Was machst du?=¿qué haces?;Ich kann nicht.=no puedo;Ich muss aufräumen.=tengo que ordenar'),
+ ['Puedo conjugar verbos irregulares.','Ich kann unregelmäßige Verben konjugieren.']);
+ADDG('el-cumpleanos','Repaso','Ir a, imperativo','Wiederholung: ir a + Infinitiv, Imperativ',mk('Merke:','voy / vas / va / vamos / vais / van <b>a</b> + Infinitiv = Zukunft: <i>Vamos a bailar.</i>')+mk('Merke:','Imperativ (tú) = 3. Person: <i>¡Habla! ¡Come!</i> Unregelmäßig: <b>ven, haz, pon, sal, ten, di, ve</b>'),
+ MC('Mañana ___ a preparar la tarta. <i>(ir, yo)</i>=voy|vamos|va;¿Qué ___ a regalar a Ana? <i>(ir, vosotros)</i>=vais|van|vas;¡___ a mi fiesta! <i>(venir, tú)</i>=Ven|Viene|Vienes;¡___ los deberes! <i>(hacer, tú)</i>=Haz|Hace|Haces;¡___ la mesa, por favor! <i>(poner, tú)</i>=Pon|Pone|Pones;Mis amigos ___ a traer música.=van|vais|va'),
+ MC('El sábado ___ a bailar mucho. <i>(ir, nosotros)</i>=vamos|van|voy;¡___ la verdad! <i>(decir, tú)</i>=Di|Dice|Dices;¡___ temprano! <i>(salir, tú)</i>=Sal|Sale|Sales;¿___ a venir tu hermano? <i>(ir)</i>=Va|Vas|Van;¡___ paciencia! <i>(tener, tú)</i>=Ten|Tiene|Tienes'),
+ ['Puedo hablar de planes y dar instrucciones.','Ich kann über Pläne sprechen und Anweisungen geben.']);
+ADDG('la-ropa','Repaso','Este, gerundio','Wiederholung: Demonstrativa und estar + Gerundio',mk('Merke:','este/esta (hier), ese/esa (da), aquel/aquella (dort) – Plural: estos, esas, aquellos …')+mk('Merke:','estar + Gerundio: habl<b>ando</b>, com<b>iendo</b>, escrib<b>iendo</b> · leer → le<b>yendo</b>, dormir → d<b>u</b>rmiendo'),
+ MC('___ camiseta de aquí es bonita.=Esta|Este|Esa;¿Te gustan ___ zapatos de ahí?=esos|esas|estos;___ chaqueta de allí es cara.=Aquella|Aquel|Esa;Ana está ___ un vestido. <i>(probar)</i>=probando|probiendo|probado;Los chicos están ___. <i>(comer)</i>=comiendo|comando|comendo;Estoy ___ una revista. <i>(leer)</i>=leyendo|leiendo|leendo'),
+ MC('___ pantalones de aquí son grandes.=Estos|Estas|Esos;¿Qué estás ___? <i>(hacer)</i>=haciendo|haciando|hecho;Mi hermano está ___. <i>(dormir)</i>=durmiendo|dormiendo|dormido;___ gafas de ahí son de mi madre.=Esas|Esos|Estas;Estamos ___ ropa. <i>(comprar)</i>=comprando|compriendo|comprado'),
+ ['Puedo usar este/ese/aquel y estar + gerundio.','Ich kann Demonstrativa und estar + Gerundio benutzen.'],{g:'shoe'});
+ADDG('b2-vacaciones','Repaso','Perfecto','Wiederholung: Perfekt',mk('Merke:','he, has, ha, hemos, habéis, han + -ado / -ido')+mk('Achtung:','hecho, visto, puesto, escrito, roto, dicho, vuelto, abierto'),
+ MC('Este año ___ a Mallorca. <i>(ir, nosotros)</i>=hemos ido|hemos idos|habemos ido;¿___ la ventana? <i>(abrir, tú)</i>=Has abierto|Has abrido|Ha abierto;Mis primos ___ a casa. <i>(volver)</i>=han vuelto|han volvido|ha vuelto;Hoy no ___ nada. <i>(hacer, yo)</i>=he hecho|he hacido|ha hecho;¿Qué ___ tu madre? <i>(decir)</i>=ha dicho|ha decido|he dicho;Ya ___ la postal. <i>(escribir, yo)</i>=he escrito|he escribido|ha escrito'),
+ T('Ich habe den Strand gesehen.=he visto la playa;Wir haben Paella gegessen.=hemos comido paella;Hast du schon gepackt?=¿ya has hecho la maleta?;Es hat viel geregnet.=ha llovido mucho;Sie sind nach Hause zurückgekehrt.=han vuelto a casa'),
+ ['Puedo usar el perfecto con seguridad.','Ich kann das Perfekt sicher benutzen.']);
+ADDG('b2-dia-a-dia','Repaso','Reflexivos','Wiederholung: reflexive Verben',mk('Merke:','me, te, se, nos, os, se + Verb · mit Infinitiv hängt das Pronomen hinten dran: <i>Voy a levantar<b>me</b>.</i>')+mk('Achtung:','e → ie (despertarse), o → ue (acostarse), e → i (vestirse)'),
+ MC('Mañana voy a ___ tarde. <i>(levantarse)</i>=levantarme|levantarse|me levantar;¿A qué hora ___? <i>(acostarse, vosotros)</i>=os acostáis|os acuestáis|se acostáis;Mi madre ___ muy temprano. <i>(despertarse)</i>=se despierta|se desperta|me despierta;Tenemos que ___ rápido. <i>(vestirse)</i>=vestirnos|vestirse|nos vestir;Yo ___ los dientes. <i>(lavarse)</i>=me lavo|me lava|se lavo;¿Tú ___ por la noche? <i>(ducharse)</i>=te duchas|se duchas|te duchás'),
+ T('Ich stehe um 7 Uhr auf.=me levanto a las siete;Wir duschen.=nos duchamos;Er geht spät ins Bett.=se acuesta tarde;Ich will mich anziehen.=quiero vestirme|me quiero vestir;Wann wachst du auf?=¿cuándo te despiertas?|¿a qué hora te despiertas?'),
+ ['Puedo usar verbos reflexivos.','Ich kann reflexive Verben benutzen.']);
+ADDG('b2-alimentos','Repaso','Lo, la, los, las','Wiederholung: direkte Objektpronomen',mk('Merke:','lo (er/es, männl.), la (sie, weibl.), los, las – vor dem Verb: <i>La compro.</i>')+mk('Merke:','Mit Infinitiv oder bejahtem Imperativ hängt es hinten dran: <i>Voy a comprar<b>la</b>. ¡Cómpra<b>la</b>!</i>'),
+ MC('¿Compras el pan? – Sí, ___ compro.=lo|la|le;¿Dónde están las fresas? – ___ tengo yo.=Las|Los|La;¿Quieres la ensalada? – Sí, ___ quiero.=la|lo|las;Los tomates, ¿___ cortas tú?=los|las|lo;Voy a preparar la paella. → Voy a ___.=prepararla|la preparar|prepararlo;¡Prueba el queso! → ¡___!=Pruébalo|Pruebalo|Lo prueba'),
+ MC('¿Tienes las llaves? – No, no ___ tengo.=las|los|la;El agua, ¿___ bebes con gas?=la|lo|las;Necesito los huevos. ¿Puedes traer___?=los|las|lo;La tortilla, ___ hace mi abuela.=la|lo|las;¡Lava las manzanas! → ¡___!=Lávalas|Lavalas|Las lava'),
+ ['Puedo usar lo, la, los, las.','Ich kann direkte Objektpronomen benutzen.']);
+ADDG('b2-chile','Repaso','Indefinido','Wiederholung: Indefinido',mk('Merke:','-ar: -é, -aste, -ó, -amos, -asteis, -aron · -er/-ir: -í, -iste, -ió, -imos, -isteis, -ieron')+mk('Merke:','ir/ser: fui, fuiste, fue, fuimos, fuisteis, fueron · hacer: hice, hiciste, hizo …'),
+ MC('Ayer ___ a Valparaíso. <i>(viajar, yo)</i>=viajé|viajó|viaje;¿Qué ___ el fin de semana? <i>(hacer, tú)</i>=hiciste|haciste|hizo;Mis padres ___ un coche. <i>(alquilar)</i>=alquilaron|alquilamos|alquilaban;El año pasado ___ a Chile. <i>(ir, nosotros)</i>=fuimos|fueron|vamos;Ella ___ un libro. <i>(escribir)</i>=escribió|escribí|escribo;¿___ el volcán? <i>(ver, vosotros)</i>=Visteis|Vieron|Veíais'),
+ T('Ich bin nach Santiago gereist.=viajé a santiago;Wir haben viel gegessen.=comimos mucho;Es war toll.=fue genial|fue increíble;Was hast du gemacht?=¿qué hiciste?;Sie kamen spät an.=llegaron tarde'),
+ ['Puedo contar en indefinido.','Ich kann im Indefinido erzählen.']);
+ADDG('b2-santiago','Repaso','Tuve, estuve…','Wiederholung: unregelmäßiges Indefinido, Vergleich',mk('Merke:','tener → tuve, estar → estuve, poder → pude, poner → puse, venir → vine, querer → quise, decir → dije')+mk('Merke:','más … que, menos … que, tan … como · mejor, peor, mayor, menor'),
+ MC('Ayer ___ que esperar mucho. <i>(tener, yo)</i>=tuve|tení|tenió;¿Dónde ___ el sábado? <i>(estar, tú)</i>=estuviste|estaste|estuvo;No ___ venir. <i>(poder, ellos)</i>=pudieron|podieron|pudo;Santiago es ___ grande que Valparaíso.=más|tan|mejor;El metro es ___ rápido como el bus.=tan|más|tanto;Este barrio es ___ que el otro. <i>(bueno)</i>=mejor|más bueno que|bueno'),
+ MC('Mi hermano ___ la verdad. <i>(decir)</i>=dijo|decí|dició;¿___ tú a la fiesta? <i>(venir)</i>=Viniste|Veniste|Vino;Mi abuela es ___ que mi abuelo. <i>(joven)</i>=menor|más menor|menos;El tráfico es ___ por la tarde. <i>(malo)</i>=peor|más malo que|malo que;Nosotros ___ las fotos en Instagram. <i>(poner)</i>=pusimos|ponimos|pusieron'),
+ ['Puedo usar el indefinido irregular y comparar.','Ich kann unregelmäßige Indefinido-Formen und Vergleiche benutzen.']);
+ADDG('b2-internet','Repaso','Le, les, me…','Wiederholung: indirekte Pronomen und Imperativ',mk('Merke:','me, te, le, nos, os, les (wem?) · Imperativ: Pronomen hinten dran, Akzent nicht vergessen: <i>¡Escríbe<b>le</b>!</i>')+mk('Merke:','Zwei Pronomen: indirekt vor direkt: <i>¡Mánda<b>melo</b>!</i>'),
+ MC('Escribo un mensaje a mis amigos. → ___ escribo un mensaje.=Les|Le|Los;¿___ mandas la foto a mí?=Me|Te|Le;¡Explica la app a tu abuela! → ¡Explíca___!=le|la|les;¿Qué ___ regalas a tu hermano?=le|lo|les;¡Dame el móvil! → ¡Dá___!=melo|mele|lomé;Mis padres no ___ dejan el móvil a nosotros.=nos|os|les'),
+ MC('¡Llama a Sara! → ¡___!=Llámala|Llámale|Llamala;¿___ prestas el cargador a nosotros?=Nos|Os|Les;A los profes no ___ gusta TikTok.=les|le|los;¡Envía el enlace a Pablo! → ¡Envía___!=le|lo|les;¡Dime la contraseña! → ¡Dí___!=mela|mele|melo'),
+ ['Puedo usar pronombres de objeto indirecto.','Ich kann indirekte Objektpronomen benutzen.']);
+ADDG('b3-mexico','Repaso','Se, lo, -mente','Wiederholung: unpersönliches se, lo + Adjektiv, Adverbien',mk('Merke:','se + 3. Person Singular / Plural: <i>se habla, se venden</i> · lo + Adjektiv: <i>lo mejor, lo más bonito</i>')+mk('Merke:','Adjektiv (weiblich) + -mente: <i>rápidamente, fácilmente</i>'),
+ MC('En México ___ muchas lenguas indígenas.=se hablan|se habla|hablan se;___ mejor del viaje fue la comida.=Lo|El|La;En el mercado ___ artesanía.=se vende|se venden|vende se;Habla ___. <i>(lento)</i>=lentamente|lentomente|lento mente;___ que más me gustó fueron las pirámides.=Lo|El|Las;Aquí ___ tacos todos los días.=se comen|se come|comen se'),
+ T('Man spricht Spanisch.=se habla español;das Beste=lo mejor;schnell (Adverb)=rápidamente;Man darf hier nicht rauchen.=aquí no se puede fumar|no se puede fumar aquí;das Interessanteste=lo más interesante'),
+ ['Puedo usar se, lo y adverbios en -mente.','Ich kann se, lo und Adverbien auf -mente benutzen.']);
+ADDG('b3-anecdotas','Repaso','Imperfecto','Wiederholung: Imperfekt und Indefinido',mk('Merke:','Imperfekt: Beschreibung, Gewohnheit, Hintergrund (siempre, todos los días, mientras) · Indefinido: Ereignis (un día, de repente, ayer)')+mk('Tipp:','<i>Mientras <b>cenábamos</b>, <b>llamó</b> mi tía.</i>'),
+ MC('Mientras ___ la tele, sonó el teléfono. <i>(ver, yo)</i>=veía|vi|veo;De pequeña ___ en Cádiz. <i>(vivir, yo)</i>=vivía|viví|vivo;Un día mi abuelo ___ un tesoro. <i>(encontrar)</i>=encontró|encontraba|encuentra;Siempre ___ en la playa. <i>(jugar, nosotros)</i>=jugábamos|jugamos|jugaron;De repente ___ a llover. <i>(empezar)</i>=empezó|empezaba|empieza;La casa ___ muy vieja. <i>(ser)</i>=era|fue|es'),
+ MC('Hacía calor cuando ___ al pueblo. <i>(llegar, nosotros)</i>=llegamos|llegábamos|llegaron;Todos los domingos mi abuela ___ paella. <i>(hacer)</i>=hacía|hizo|hace;En 1975 mis abuelos ___. <i>(casarse)</i>=se casaron|se casaban|se casan;Mientras mi madre ___, yo leía. <i>(cocinar)</i>=cocinaba|cocinó|cocina;Ayer ___ a mi bisabuela. <i>(visitar, yo)</i>=visité|visitaba|visito'),
+ ['Puedo elegir entre imperfecto e indefinido.','Ich kann zwischen Imperfekt und Indefinido wählen.']);
+ADDG('b3-galicia','Repaso','Se lo, dice que','Wiederholung: Pronomen und indirekte Rede',mk('Merke:','le/les + lo/la/los/las → <b>se</b> lo, se la …: <i>Se lo doy.</i>')+mk('Merke:','«Tengo frío.» → Dice que <b>tiene</b> frío. «¿Vienes?» → Pregunta <b>si</b> vengo.'),
+ MC('Le doy la mochila a Lea. → ___ doy.=Se la|Le la|Se lo;Les explico el camino a los peregrinos. → ___ explico.=Se lo|Les lo|Se les;«Estoy cansado.» → Marco dice que ___ cansado.=está|estoy|estás;«¿Tienes agua?» → Pregunta ___ tengo agua.=si|que|qué;«Nuestra etapa es larga.» → Dicen que ___ etapa es larga.=su|nuestra|vuestra;¿Me prestas la crema? – Sí, ___ presto.=te la|te lo|se la'),
+ MC('Le mando las fotos a mi madre. → ___ mando.=Se las|Le las|Se los;«Vamos a Santiago.» → Dicen que ___ a Santiago.=van|vamos|vais;«¿Dónde está la catedral?» → Pregunta ___ está la catedral.=dónde|si|que;¿Nos das el mapa? – Sí, ___ doy.=os lo|os la|se lo;«Me duelen los pies.» → Dice que ___ duelen los pies.=le|me|te'),
+ ['Puedo usar dos pronombres y el estilo indirecto.','Ich kann zwei Pronomen und indirekte Rede benutzen.']);
+ADDG('b3-amistades','Repaso','Subjuntivo','Wiederholung: Subjuntivo nach Wunsch und Gefühl',mk('Merke:','querer / esperar / me alegra / me molesta + <b>que</b> + anderes Subjekt → Subjuntivo')+mk('Achtung:','Gleiches Subjekt → Infinitiv: <i>Espero <b>ganar</b>.</i> – <i>Espero que <b>ganes</b>.</i>'),
+ MC('Espero que ___ bien. <i>(estar, tú)</i>=estés|estás|estar;Me molesta que no me ___. <i>(escuchar, tú)</i>=escuches|escuchas|escuchar;Quiero ___ con Ana. <i>(hablar, yo)</i>=hablar|hable|hablo;Me alegra que ___ amigos. <i>(ser, nosotros)</i>=seamos|somos|ser;¡Ojalá ___ a la fiesta! <i>(venir, ella)</i>=venga|viene|venir;Prefiero que me ___ la verdad. <i>(decir, tú)</i>=digas|dices|decir'),
+ T('Ich hoffe, dass du kommst.=espero que vengas;Hoffentlich ruft er an!=¡ojalá llame!;Ich will, dass du mir hilfst.=quiero que me ayudes;Es freut mich, dass du hier bist.=me alegra que estés aquí;Es stört mich, dass du lügst.=me molesta que mientas'),
+ ['Puedo usar el subjuntivo con deseos y sentimientos.','Ich kann den Subjuntivo nach Wünschen und Gefühlen benutzen.']);
+ADDG('b3-conflictos','Repaso','Indicativo o subj.','Wiederholung: Indikativ oder Subjuntivo?',mk('Merke:','Indikativ: creo que, pienso que, es verdad que, está claro que · Subjuntivo: no creo que, es importante que, es normal que, no es verdad que')+mk('Tipp:','Frag dich: Ist es sicher (Indikativ) oder eine Bewertung / ein Zweifel (Subjuntivo)?'),
+ MC('Creo que ___ razón. <i>(tener, tú)</i>=tienes|tengas|tener;No creo que ___ justo. <i>(ser)</i>=sea|es|ser;Es verdad que ___ tarde. <i>(llegar, yo)</i>=llego|llegue|llegar;Es importante que ___ juntos. <i>(hablar, nosotros)</i>=hablemos|hablamos|hablar;Está claro que mis padres me ___. <i>(querer)</i>=quieren|quieran|querer;Es normal que los jóvenes ___ libertad. <i>(querer)</i>=quieran|quieren|querer'),
+ MC('No es verdad que yo nunca ___. <i>(ayudar)</i>=ayude|ayudo|ayudar;Pienso que la paga ___ poca. <i>(ser)</i>=es|sea|ser;Es mejor que ___ un acuerdo. <i>(buscar, nosotros)</i>=busquemos|buscamos|buscar;No pienso que ___ razón. <i>(tener, ellos)</i>=tengan|tienen|tener;Es verdad que mi hermano ___ más. <i>(salir)</i>=sale|salga|salir'),
+ ['Puedo elegir entre indicativo y subjuntivo.','Ich kann zwischen Indikativ und Subjuntivo wählen.']);
+ADDG('b3-otros-jovenes','Repaso','Imperativo, para que','Wiederholung: Imperativ und para que',mk('Merke:','bejaht: ¡Habla! ¡Hazlo! · verneint: ¡No hables! ¡No lo hagas! (no + Subjuntivo, Pronomen davor)')+mk('Merke:','para + Infinitiv (gleiches Subjekt) · para que + Subjuntivo (anderes Subjekt)'),
+ MC('¡Cómpralo! → ¡No ___!=lo compres|lo compras|cómpralo;¡Id al mercado! → ¡No ___!=vayáis|vais|id;Trabajamos para ___ dinero. <i>(ganar)</i>=ganar|ganemos|ganamos;Os lo explico para que lo ___. <i>(entender)</i>=entendáis|entendéis|entender;¡Dímelo! → ¡No ___!=me lo digas|me lo dices|dímelo;¡Sal! → ¡No ___!=salgas|sales|sal'),
+ T('Sprich nicht!=¡no hables!;Geh nicht!=¡no vayas!;damit die Kinder lernen können=para que los niños puedan aprender;um zu helfen=para ayudar;Mach es nicht!=¡no lo hagas!'),
+ ['Puedo dar órdenes y explicar para qué.','Ich kann Aufforderungen geben und einen Zweck nennen.']);
+
+/* Aussprache-Stationen */
+const PH=(a,b)=>mk('Merke:',a)+(b?mk('Tipp:',b):'');
+ADDP('hola',pron('Las vocales','Die fünf Vokale',PH('Spanisch hat nur fünf Vokale: <b>a, e, i, o, u</b>. Sie klingen immer kurz und klar – auch am Wortende.','Das <b>h</b> spricht man nicht: <i>hola</i> = „ola“.'),
+ 'mesa|masa|misa;pelo|palo|polo;casa|cosa|caso;peso|piso|paso;dedo|dado|dudo;tela|tila|tala',
+ 'mano|mono|mina;cara|cura|cera;mala|mula|mola;pisa|pesa|posa;sol|sal|sel',
+ ['¡Hola! ¿Qué tal?','Me llamo Ana. ¿Y tú?','Muy bien, gracias.','¡Hasta luego!'],['Ich spreche jeden Vokal kurz und deutlich.','Bei Fragen geht meine Stimme am Ende nach oben.','Das h in hola spreche ich nicht.']),
+ ['Puedo pronunciar las vocales.','Ich kann die Vokale richtig aussprechen.',['P1']]);
+ADDP('mi-mundo',pron('La ñ','Das ñ',PH('<b>ñ</b> klingt wie „nj“ in Champagner: <i>España, año, compañero</i>.','Vergleiche: <i>mono</i> (Affe) – <i>moño</i> (Haarknoten).'),
+ 'caña|cana|cama;moño|mono|mojo;peña|pena|pela;niño|nino|nido;uña|una|uva;sueño|sueno|suelo',
+ 'España|Espana|espada;montaña|montana|mañana;señora|senora|señal;araña|arana|arena;compañero|companero|compañía',
+ ['Me llamo Begoña y soy de España.','Tengo un hermano pequeño.','Mi perro se llama Toño.','Mañana hablo con mi compañera.'],['Ich spreche ñ wie „nj“.','Ich betone die richtige Silbe: EsPAña, peQUEño.']),
+ ['Puedo pronunciar la ñ.','Ich kann das ñ aussprechen.',['P1']]);
+ADDP('el-barrio',pron('La r y la rr','r und rr',PH('<b>r</b> in der Wortmitte: einmal kurz mit der Zunge schlagen (<i>pero</i>). <b>rr</b> und <b>r</b> am Wortanfang: rollen (<i>perro, Roma</i>).','Übe das rr mit „tr-tr-tr“ – die Zunge vibriert hinter den Zähnen.'),
+ 'perro|pero|pelo;carro|caro|claro;cerro|cero|cielo;ahora|ahorra|alora;parra|para|pala;corre|core|cole',
+ 'pera|perra|pela;barrio|bario|bajo;Roma|loma|goma;rico|chico|pico;correo|coreo|colegio',
+ ['Mi barrio es muy bonito.','Hay un parque cerca de la torre.','El perro de Ramón corre por la calle.','¿Dónde está el restaurante?'],['Ich rolle das rr in perro, corre, torre.','Ich rolle das r am Wortanfang: Ramón, restaurante.']),
+ ['Puedo pronunciar la r y la rr.','Ich kann r und rr unterscheiden.',['P1']]);
+ADDP('mi-colegio',pron('La jota','j und g vor e, i',PH('<b>j</b> und <b>g</b> vor e und i klingen wie das deutsche „ch“ in Bach: <i>jueves, gente, biología</i>.','Vor a, o, u klingt g wie im Deutschen: <i>gato, amigo</i>. Hör zu: Welches Wort hörst du?'),
+ 'gato|jato|cato;gota|jota|cota;lago|lajo|laco;gente|guente|quente;rojo|rogo|roco;jardín|gardín|cardín',
+ 'gimnasio|guimnasio|quimnasio;mejor|megor|mecor;dibujo|dibugo|dibuco;Jorge|Jorgue|Jorque;biología|bioloquía|biolocía',
+ ['Los jueves tengo geografía y biología.','El gimnasio de mi colegio es grande.','Me gusta mucho el dibujo.','¿A qué hora empieza la clase de alemán?'],['Ich spreche j und ge/gi wie „ch“ in Bach.','Ich betone: geograFÍa, bioloGÍa.']),
+ ['Puedo pronunciar la jota.','Ich kann j und g aussprechen.',['P1']]);
+ADDP('mi-habitacion',pron('La z y la c','z und c vor e, i',PH('In Spanien spricht man <b>z</b> und <b>c</b> vor e, i wie das englische „th“ (think): <i>zapato, cine</i>. In Lateinamerika wie „s“.','Hör zu und wähle die richtige Schreibweise.'),
+ 'zapato|sapato|capato;cine|sine|kine;cocina|cosina|coquina;cerca|serca|querca;taza|tasa|taca;lápiz|lápis|lápic',
+ 'zumo|sumo|cumo;plaza|plasa|placa;cielo|sielo|kielo;nariz|naris|narik;once|onse|onque',
+ ['En mi habitación hay una cama azul.','El sábado vamos al cine.','Mi lápiz está cerca de la mesa.','¿Quieres un zumo?'],['Ich spreche z und ce/ci wie „th“ (oder wie s).','Ich verbinde die Wörter flüssig: vamos‿al cine.']),
+ ['Puedo pronunciar la z y la c.','Ich kann z und c aussprechen.',['P1']]);
+ADDP('el-cumpleanos',pron('El acento','Die Betonung',PH('Der Akzent zeigt die betonte Silbe: <i>papá</i> (Papa) – <i>papa</i> (Kartoffel), <i>hablo</i> (ich spreche) – <i>habló</i> (er sprach).','Hör genau: Welche Silbe ist lauter und länger?'),
+ 'papá|papa|papas;está|esta|estas;habló|hablo|hable;tómate|tomate|tomaté;celebré|célebre|celebre;inglés|ingles|inglesa',
+ 'terminó|término|termino;público|publico|publicó;bebé|bebe|beber;compró|compro|compre;llegó|llego|llegue',
+ ['Mi cumpleaños es el miércoles.','¿Vienes a mi fiesta el sábado?','Mi papá prepara una tarta de chocolate.','¡Feliz cumpleaños!'],['Ich betone MIÉRcoles, SÁbado, paPÁ.','Bei ¡…! spreche ich fröhlich und laut.']),
+ ['Puedo pronunciar el acento.','Ich kann die Betonung richtig setzen.',['P1']]);
+ADDP('la-ropa',pron('g, gu, gü','g, gu und gü',PH('<b>gue, gui</b>: das u spricht man nicht (<i>guitarra</i>). <b>güe, güi</b>: das ü spricht man (<i>pingüino, vergüenza</i>).','Hör zu und wähle die richtige Schreibweise.'),
+ 'guitarra|gitarra|quitarra;pingüino|pinguino|pinjino;gorra|jorra|gora;guapo|gapo|capo;guerra|gerra|querra;amigo|amijo|amico',
+ 'vergüenza|verguenza|verjuenza;jersey|guersey|yersey;gafas|jafas|cafas;juego|guego|güego;agua|aga|ajua',
+ ['Llevo una camiseta verde y una gorra gris.','Esta chaqueta me queda muy bien.','¿Te gustan mis gafas nuevas?','Mi amiga lleva un jersey amarillo.'],['Ich spreche das u in guitarra nicht.','Ich spreche j in jersey und naranja wie „ch“.']),
+ ['Puedo pronunciar g, gu y gü.','Ich kann g, gu und gü aussprechen.',['P1']]);
+ADDP('b2-vacaciones',pron('He, has, ha…','Perfekt hören',PH('Hör auf die Form von <b>haber</b>: he – has – ha – hemos – habéis – han.','Das h spricht man nicht: <i>he</i> klingt wie „e“.'),
+ 'he comido|ha comido|hemos comido;has visto|ha visto|han visto;hemos hecho|habéis hecho|han hecho;han dormido|ha dormido|he dormido;ha escrito|has escrito|he escrito;habéis ido|hemos ido|han ido',
+ 'he roto|ha roto|has roto;hemos puesto|han puesto|habéis puesto;ha llovido|han llovido|he llovido;has dicho|ha dicho|he dicho;han viajado|ha viajado|hemos viajado',
+ ['Este verano he estado en el norte de España.','Hemos dormido en un camping cerca de la playa.','Ha llovido mucho, pero ha sido genial.','¿Y vosotros? ¿Qué habéis hecho?'],['Ich verbinde: he‿estado, ha‿sido.','Ich spreche das h nicht.']),
+ ['Puedo entender y decir formas del perfecto.','Ich kann Perfektformen hören und sprechen.',['P1']]);
+ADDP('b2-dia-a-dia',pron('Me levanto…','Reflexive Verben hören',PH('Hör auf das Pronomen und die Endung: <i>me levant<b>o</b> – se levant<b>a</b> – nos levant<b>amos</b></i>.','Bei acostarse und despertarse wechselt der Vokal: <i>me ac<b>ue</b>sto, me desp<b>ie</b>rto</i>.'),
+ 'me levanto|se levanta|nos levantamos;te duchas|se ducha|os ducháis;se acuesta|se acuestan|me acuesto;nos vestimos|se visten|me visto;me despierto|se despierta|te despiertas;se peina|me peino|te peinas',
+ 'os levantáis|se levantan|nos levantamos;se lavan|se lava|nos lavamos;me acuesto|nos acostamos|se acuestan;te despiertas|me despierto|se despierta;nos duchamos|se duchan|me ducho',
+ ['Me levanto a las siete y media.','Primero me ducho y después desayuno.','Si llueve, voy en metro al instituto.','Por la noche me acuesto a las once.'],['Ich verbinde: me‿acuesto, voy‿en metro.','Ich spreche die Uhrzeit deutlich.']),
+ ['Puedo entender y decir verbos reflexivos.','Ich kann reflexive Verben hören und sprechen.',['P1']]);
+ADDP('b2-alimentos',pron('En el mercado','Lebensmittel deutlich sprechen',PH('Achte auf schwierige Laute: <b>j</b> (jamón, naranja), <b>ll</b> (pollo), <b>z</b> (zanahoria, arroz).','Hör zu und wähle das Wort, das du hörst.'),
+ 'jamón|ramón|camón;queso|beso|peso;lechuga|letuga|lechuza;zanahoria|sanahoria|zanaoria;pollo|bollo|polo;arroz|arros|arró',
+ 'pimiento|pimienta|pimento;naranja|narancha|naraja;huevo|hueco|nuevo;aceite|aceituna|aceto;cebolla|cebada|cerilla',
+ ['Para la tortilla necesitas huevos, patatas y cebolla.','¿Me pone un kilo de naranjas, por favor?','De primero quiero una ensalada.','La paella está riquísima.'],['Ich spreche das j in naranja wie „ch“.','Ich frage höflich mit steigender Stimme: ¿Me pone…?']),
+ ['Puedo pronunciar bien la comida.','Ich kann Lebensmittel richtig aussprechen.',['P1']]);
+ADDP('b2-chile',pron('Hablo o habló','Präsens oder Indefinido?',PH('Die Betonung entscheidet: <i>hablo</i> (ich spreche) – <i>habl<b>ó</b></i> (er sprach) – <i>habl<b>é</b></i> (ich sprach).','Hör genau auf die letzte Silbe.'),
+ 'habló|hablo|hablé;viajé|viajo|viajó;llegué|llego|llegó;compró|compro|compré;fui|fue|fueron;hizo|hice|hicimos',
+ 'visitó|visito|visité;nadé|nado|nadó;estuvo|estuve|estuvimos;tomo|tomó|tomé;fueron|fuimos|fue',
+ ['El verano pasado viajé a Chile con mi familia.','Primero visitamos el desierto de Atacama.','Un día hizo mucho frío en los Andes.','¡Fue un viaje increíble!'],['Ich betone die Endung: viaJÉ, visiTAmos.','Bei ¡…! spreche ich begeistert.']),
+ ['Puedo distinguir el presente y el indefinido.','Ich kann Präsens und Indefinido unterscheiden.',['P1']]);
+ADDP('b2-santiago',pron('Números grandes','Große Zahlen hören',PH('Hör genau: <i>trece – treinta – trescientos</i>. Bei Hunderten: <i>doscientos, quinientos, setecientos, novecientos</i>.','Schreib dir die Zahl beim Hören auf.'),
+ 'ciento veinte|doscientos veinte|ciento doce;quinientos|cincuenta|quince;setecientos|setenta|seiscientos;mil cien|mil|cien mil;novecientos|noventa|nueve mil;dos mil veintiséis|dos mil dieciséis|dos mil seis',
+ 'trescientos|treinta|trece;ochenta|ochocientos|dieciocho;un millón|mil millones|mil;cuatrocientos|cuarenta|catorce;mil quinientos|mil cincuenta|quinientos',
+ ['Santiago de Chile tiene más de seis millones de habitantes.','La Gran Torre mide trescientos metros.','Ayer tuve que esperar el metro veinte minutos.','Santiago es más grande que Valparaíso.'],['Ich spreche Zahlen langsam und deutlich.','Ich betone: treSCIENtos, haBItantes.']),
+ ['Puedo entender números grandes.','Ich kann große Zahlen verstehen.',['P1']]);
+ADDP('b2-internet',pron('¡Apágalo!','Imperativ mit Pronomen',PH('Beim Imperativ mit Pronomen bleibt die Betonung auf derselben Silbe: <i>A-pa-ga → a-PÁ-ga-lo</i>.','Hör zu: Mit oder ohne Pronomen?'),
+ 'apágalo|apaga|apágala;descárgala|descarga|descárgalo;dímelo|dime|díselo;súbelas|sube|súbela;llámame|llama|llámalo;escríbele|escribe|escríbeles',
+ 'mándamela|mándame|mándala;léelo|lee|léela;pruébala|prueba|pruébalo;bórralas|borra|bórralo;cómpralo|compra|cómprala',
+ ['Creo que usamos demasiado el móvil.','Por la noche, ¡apágalo!','No estoy de acuerdo: internet también es útil.','En mi opinión, nadie debe compartir su contraseña.'],['Ich betone aPÁgalo, deSCÁRgala.','Meine Meinung sage ich ruhig und klar.']),
+ ['Puedo pronunciar el imperativo con pronombre.','Ich kann den Imperativ mit Pronomen sprechen.',['P1']]);
+ADDP('b3-mexico',pron('Se habla…','Flüssig sprechen',PH('Im Spanischen verbindet man Wörter: <i>se‿habla‿español</i>, <i>lo‿interesante</i>.','Bei Adverbien auf -mente gibt es zwei Betonungen: <i>RÁ-pida-MEN-te</i>.'),
+ 'rápidamente|rápido|rápida;se habla|se hablan|hablan;se puede|se pueden|puede;lo mejor|el mejor|la mejor;tranquilamente|tranquilo|tranquila;normalmente|normal|normales',
+ 'se venden|se vende|venden;lo bueno|el bueno|los buenos;claramente|claro|clara;hay que|hay|ya que;lentamente|lento|lenta',
+ ['México es un país enorme y muy diverso.','En el mercado se venden frutas, flores y artesanía.','Lo más impresionante son las pirámides.','Aquí se come muy bien, ¡hay que probar los tacos!'],['Ich verbinde Wörter: se‿habla, lo‿impresionante.','Ich lese mit Pausen an Komma und Punkt.']),
+ ['Puedo leer un texto con fluidez.','Ich kann einen Text flüssig vorlesen.',['P1']]);
+ADDP('b3-anecdotas',pron('Vivía o viví','Imperfekt oder Indefinido?',PH('Hör auf die Endung: <i>viv<b>ía</b></i> (Imperfekt) – <i>viv<b>í</b></i> (Indefinido, ich) – <i>viv<b>ió</b></i> (Indefinido, er).','Beim Erzählen: Hintergrund ruhig, Ereignis betont.'),
+ 'vivía|viví|vivió;jugaba|jugué|jugó;era|fue|fui;tenía|tuve|tuvo;estaba|estuvo|estuve;íbamos|iba|iban',
+ 'hablaba|habló|hablé;comíamos|comimos|comemos;hacía|hizo|hice;veía|vio|vi;podía|pudo|pude',
+ ['Cuando era pequeño, vivía en un pueblito.','Todos los veranos íbamos al río.','Un día perdí el reloj de mi padre.','Desde entonces, cuido mucho las cosas pequeñas.'],['Ich erzähle spannend: Un día… mache ich eine kleine Pause.','Ich betone: viVÍa, ÍBamos.']),
+ ['Puedo contar una historia en voz alta.','Ich kann eine Geschichte laut erzählen.',['P1']]);
+ADDP('b3-galicia',pron('¿Usted…?','Höflich sprechen',PH('Hör auf die Endung: <i>tienes</i> (du) – <i>tiene</i> (Sie) – <i>tienen</i> (ihr/Sie Plural).','Höfliche Fragen beginnen oft mit <i>Perdone…</i>'),
+ 'tiene|tienes|tienen;siga|sigue|sigan;pase|pasa|pasen;se lo|se la|te lo;conmigo|contigo|con él;dice que|dices que|dicen que',
+ 'firme|firma|firmen;sabe|sabes|saben;deje|deja|dejen;se las|se los|te las;para mí|para ti|para él',
+ ['Perdone, ¿sabe usted dónde está el albergue?','Siga todo recto y gire a la derecha.','Jana dice que está muy cansada.','¡Buen Camino!'],['Ich spreche höflich und freundlich.','Bei der Frage geht meine Stimme am Ende hoch.']),
+ ['Puedo hablar con usted.','Ich kann höflich sprechen.',['P1']]);
+ADDP('b3-amistades',pron('Venga o viene','Subjuntivo hören',PH('Hör auf den Vokal der Endung: <i>viene</i> (Indikativ) – <i>venga</i> (Subjuntivo).','Gefühle zeigen: Lies mit passender Stimme – froh, traurig, wütend.'),
+ 'venga|viene|vienes;tenga|tiene|tengo;sea|es|eres;haga|hace|hago;esté|está|este;vaya|va|voy',
+ 'llame|llama|llamo;pueda|puede|puedo;diga|dice|digo;sepa|sabe|sé;salgamos|salimos|salgo',
+ ['Espero que hagamos las paces pronto.','Me molesta que cuentes mis secretos.','Quiero que me digas la verdad.','¡Ojalá seamos amigas para siempre!'],['Ich zeige Gefühle mit meiner Stimme.','Ich spreche die Subjuntivo-Endungen deutlich.']),
+ ['Puedo leer con emoción.','Ich kann mit Gefühl vorlesen.',['P1']]);
+ADDP('b3-conflictos',pron('No creo que…','Diskutieren',PH('Hör auf die Form nach <i>que</i>: <i>tienen</i> (Indikativ) oder <i>tengan</i> (Subjuntivo).','In Diskussionen: ruhig, deutlich, mit Pausen.'),
+ 'tengan|tienen|tenían;sea|es|está;discutan|discuten|discutieron;entiendan|entienden|entienda;puedas|puedes|pudiste;hablemos|hablamos|hablábamos',
+ 'deje|deja|dejó;vuelva|vuelve|volvió;busquemos|buscamos|buscábamos;limpie|limpia|limpió;salgas|sales|saliste',
+ ['No creo que sea buena idea, Carmen.','Es normal que me preocupe por ti.','Por un lado tienes razón, pero por otro lado…','Es importante que me mandes un mensaje.'],['Ich spreche ruhig und respektvoll.','Ich mache eine Pause nach „por un lado“.']),
+ ['Puedo discutir con buena pronunciación.','Ich kann in einer Diskussion deutlich sprechen.',['P1']]);
+ADDP('b3-otros-jovenes',pron('¡No lo hagas!','Verneinter Imperativ',PH('Hör genau: <i>¡Habla!</i> – <i>¡No hables!</i> Beim verneinten Imperativ wechselt der Vokal.','Namen aus dem Quechua: <i>Cusco, Wilmer, quechua</i> – deutlich sprechen.'),
+ 'no hables|no hablas|habla;no vayas|no vas|ve;no lo hagas|no lo haces|hazlo;para que tengan|para tener|que tienen;no comáis|no coméis|comed;sabe|puede|saben',
+ 'no tires|no tiras|tira;no salgáis|no salís|salid;no me lo digas|no me lo dices|dímelo;para que puedan|para poder|que pueden;no tengas|no tienes|ten',
+ ['Wilmer camina una hora y media para llegar a la escuela.','En casa habla quechua con sus abuelos.','Organizamos una fiesta para que los niños tengan ordenadores.','¡No olvidéis traer vuestras entradas!'],['Ich lese Zahlen und Namen deutlich.','Beim Aufruf am Ende spreche ich laut und motivierend.']),
+ ['Puedo leer en voz alta con claridad.','Ich kann deutlich vorlesen.',['P1']]);
+
+MODS.find(m=>m.id==='la-ropa').st.find(s=>s.id==='P1').g='bag';
+
 /* ---------- Allgemein ---------- */
-const LINES={V:['Vocabulario','Wortschatz'],G:['Gramática','Grammatik'],L:['Lectura','Lesen'],E:['Escritura','Schreiben']};
-const LCOL={V:'#2747c9',G:'#e84a27',L:'#7b3fb8',E:'#d81b72'};
+const LINES={V:['Vocabulario','Wortschatz'],G:['Gramática','Grammatik'],L:['Lectura','Lesen'],P:['Pronunciación','Aussprache'],E:['Escritura','Schreiben']};
+const LCOL={V:'#2747c9',G:'#e84a27',L:'#7b3fb8',P:'#0f8b6e',E:'#d81b72'};
 const GRADES=[
  {n:'7.º',c:'#2747c9',b:'¡Vamos! ¡Adelante! 1',mods:['hola','mi-mundo','el-barrio','mi-colegio','mi-habitacion']},
  {n:'8.º',c:'#e84a27',b:'¡Vamos! ¡Adelante! 1 und 2',mods:['el-cumpleanos','la-ropa','b2-vacaciones','b2-dia-a-dia','b2-alimentos']},
@@ -1338,7 +1542,7 @@ const scene=(id,cls)=>`<svg class="${cls||'scene'}" viewBox="0 0 400 200" role="
 
 /* ---------- Bilder: Kleiderstange (La ropa) und Stempelkarte ---------- */
 const HANG='<path d="M50 6c6 0 9 4 9 8 0 5-5 7-9 9L14 38h72L50 23" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>';
-const SHAPES={cap:'M18 84q0-40 34-40t34 40h20v10H18Z',shirt:'M30 38 14 48l8 14 8-4v48h40V58l8 4 8-14-16-10q-20 12-40 0Z',scarf:'M38 38h24v62l6 14H54l-4-9-4 9H32l6-14Z',skirt:'M34 40h32l16 68H18Z',jacket:'M30 38 12 52l-2 40h12l4-30 4-3v47h40V59l4 3 4 30h12l-2-40-18-14q-20 10-40 0Z',trousers:'M30 40h40l5 74H57l-7-52-7 52H25Z',dress:'M38 38l-4 22-18 54h68L66 60l-4-22q-12 9-24 0Z',sweater:'M30 38 10 54l-2 44h12l4-36 6-4v50h40V58l6 4 4 36h12l-2-44-20-16q-20 10-40 0Z',coat:'M30 38 12 52l-3 52h12l4-40 5-4v58h40V60l5 4 4 40h12l-3-52-18-14q-20 10-40 0Z'};
+const SHAPES={shoe:'M22 70h28l6 16q30 4 40 16v10H18Z',bag:'M30 52q0-22 20-22t20 22h14l-6 60H22l-6-60Z',cap:'M18 84q0-40 34-40t34 40h20v10H18Z',shirt:'M30 38 14 48l8 14 8-4v48h40V58l8 4 8-14-16-10q-20 12-40 0Z',scarf:'M38 38h24v62l6 14H54l-4-9-4 9H32l6-14Z',skirt:'M34 40h32l16 68H18Z',jacket:'M30 38 12 52l-2 40h12l4-30 4-3v47h40V59l4 3 4 30h12l-2-40-18-14q-20 10-40 0Z',trousers:'M30 40h40l5 74H57l-7-52-7 52H25Z',dress:'M38 38l-4 22-18 54h68L66 60l-4-22q-12 9-24 0Z',sweater:'M30 38 10 54l-2 44h12l4-36 6-4v50h40V58l6 4 4 36h12l-2-44-20-16q-20 10-40 0Z',coat:'M30 38 12 52l-3 52h12l4-40 5-4v58h40V60l5 4 4 40h12l-3-52-18-14q-20 10-40 0Z'};
 function railSVG(){
  const RW=Math.max(880,M.st.length*110);
  let h='<svg class="rail" viewBox="0 0 '+RW+' 250" role="group" aria-label="Kleiderstange mit den Stationen"><line x1="12" y1="12" x2="'+(RW-12)+'" y2="12" stroke="currentColor" stroke-width="7" stroke-linecap="round" style="color:var(--sunink)"/>';
@@ -1445,6 +1649,7 @@ function renderSt(){
  h+=`<p class="task">${esc(s.task[0])}</p><p class="de" style="margin-top:0">${esc(s.task[1])}</p>`;
  if(s.h)h+=`<details class="help"${mode==='p'?' open':''}><summary>Hilfe – Merke</summary>${s.h}</details>`;
  if(s.text)h+=scene(M.id,'scene sm')+`<div class="text">${esc(s.text).replace(/\n/g,'<br><br>')}</div><div class="actions"><button id="speak">Escuchar – Vorlesen</button></div>`;
+ if(s.read&&mode==='p')h+=readPanel(s);
  h+=mode==='p'?'<p class="small">Üben: so oft du willst. Nach zwei Versuchen kannst du dir die Lösung ansehen.</p>':'<p class="small">Control: ein Versuch. Ab 80 % bekommt die Station einen Stempel. Akzente zählen!</p>';
  const set=mode==='p'?s.p:s.c;
  h+='<ol class="items">'+set.map((it,i)=>{
