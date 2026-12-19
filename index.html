@@ -74,6 +74,9 @@ textarea{min-height:200px;resize:vertical}
 .faces button{padding:6px 10px;min-width:44px;font-weight:600;font-size:14px}
 .faces button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .codeout{font-size:clamp(22px,4vw,30px);font-weight:800;letter-spacing:.04em;background:var(--bg);border:2px dashed var(--ink);border-radius:12px;padding:10px 14px;display:inline-block;margin:6px 0}
+details.teach .mappe{margin:6px 0 22px;padding:16px;border-radius:18px;background:var(--card);border:2px solid var(--line)}
+.mtab{border-collapse:collapse;font-size:15px}.mtab th,.mtab td{padding:6px 10px;border:1px solid var(--line);text-align:center;white-space:nowrap}.mtab td:first-child,.mtab th:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+.mtab th .small{font-weight:400}.mc0{color:var(--soft)}.mc1{background:var(--kobg)}.mc2{background:var(--midbg)}.mc3{background:#dff5e8;color:#0b5c49;font-weight:800}
 details.teach{border-top:2px solid var(--line);margin-top:10px}
 details.teach summary{cursor:pointer;font-weight:800;padding:16px 0;font-size:19px}
 .scroll{overflow-x:auto}
@@ -310,6 +313,13 @@ button,.btn{border-radius:999px;border-width:2px}
 <section class="band"><div class="wrap">
 <details class="teach" lang="de">
   <summary>Für die Lehrkraft</summary>
+  <div class="mappe">
+    <h3>📁 Sammelmappe – alle Ergebnisse auf einen Blick</h3>
+    <p class="small">Jeder Code, den Sie unten auswerten, landet automatisch hier, aus allen Modulen. Die Mappe wird nur in diesem Browser auf Ihrem Gerät gespeichert. Pro Person und Modul zählt der beste Stand.</p>
+    <div class="scroll" id="mappe"></div>
+    <div class="actions"><button id="mcsv">⬇ Als Excel-Tabelle (CSV) speichern</button><button id="mclear">Mappe leeren</button></div>
+    <div id="mclearq" hidden><p><b>Wirklich alle gesammelten Ergebnisse löschen?</b> Speichern Sie vorher die Tabelle.</p><div class="actions"><button class="pri" id="mclearyes">Ja, leeren</button><button id="mclearno">Abbrechen</button></div></div>
+  </div>
   <div class="two">
     <div>
       <h3>Codes auswerten</h3>
@@ -1936,12 +1946,33 @@ function renderWrite(){
 }
 
 /* ---------- Lehrkraft ---------- */
+const MKEY='lm-mappe';
+const mLoad=()=>{try{return JSON.parse(localStorage.getItem(MKEY))||{}}catch(e){return {}}};
+const mSave=o=>{try{localStorage.setItem(MKEY,JSON.stringify(o))}catch(e){}};
+const mValid=c=>{const x=c.match(/([A-Z]\d)-([0-2]+)-([0-3]+)-(\d{2})/),m=x&&MODS.find(q=>q.pre===x[1]);return m&&x[2].length===m.st.length&&x[3].length===m.bil.length&&sum(x[2]+x[3])===+x[4]?{m,st:x[2]}:null};
+function mAdd(list){const o=mLoad(),now=Date.now();let n=0;
+ list.forEach(({c,name})=>{const v=mValid(c);if(!v)return;const k=(name||c).toLowerCase()+'|'+v.m.pre,sc=[...v.st].reduce((a,d)=>a+(+d),0),old=o[k];
+  if(!old||sc>=old.sc){o[k]={name:name||'(ohne Namen)',pre:v.m.pre,c,sc,t:now};n++}});
+ mSave(o);renderMappe();return n}
+function renderMappe(){const el=$('mappe');if(!el)return;const o=Object.values(mLoad());
+ if(!o.length){el.innerHTML='<p class="small"><i>Noch leer. Fügen Sie unten Codes ein und klicken Sie auf „Auswerten“.</i></p>';return}
+ const mods=MODS.filter(m=>o.some(e=>e.pre===m.pre)),names=[...new Set(o.map(e=>e.name))].sort((a,b)=>a.localeCompare(b,'de'));
+ const cell=(nm,m)=>{const e=o.find(x=>x.name===nm&&x.pre===m.pre);if(!e)return '<td class="mc0">–</td>';const v=mValid(e.c);if(!v)return '<td class="mc0">alt</td>';
+  const d=[...v.st].filter(x=>x==='2').length,n=v.st.length,cls=d===n?'mc3':d>=n/2?'mc2':'mc1';
+  const tip=m.st.map((s,i)=>s.id+' '+(v.st[i]==='2'?'✓':v.st[i]==='1'?'·':'–')).join('  ')+' | Stand '+new Date(e.t).toLocaleDateString('de-DE');
+  return `<td class="${cls}" title="${esc(tip)}">${d}/${n}${d===n?' ⭐':''}</td>`};
+ el.innerHTML=`<table class="mtab"><thead><tr><th>Name</th>${mods.map(m=>`<th title="${esc(m.unit)}">${m.pre}<br><span class="small">${esc(m.t)}</span></th>`).join('')}</tr></thead><tbody>${names.map(nm=>`<tr><td><b>${esc(nm)}</b></td>${mods.map(m=>cell(nm,m)).join('')}</tr>`).join('')}</tbody></table><p class="small">Zahl = Stationen mit Stempel. ⭐ = Modul komplett. Für Details mit der Maus über ein Feld fahren. ${names.length} Personen, ${o.length} Ergebnisse.</p>`}
+function mCSV(){const o=Object.values(mLoad());const rows=[['Name','Modul','Unidad','Stempel','Stationen gesamt','Stationen','Code','Stand']];
+ o.forEach(e=>{const v=mValid(e.c);if(!v)return;rows.push([e.name,e.pre,v.m.unit,[...v.st].filter(x=>x==='2').length,v.st.length,v.m.st.map((s,i)=>s.id+(v.st[i]==='2'?' ✓':v.st[i]==='1'?' geübt':' offen')).join(', '),e.c,new Date(e.t).toLocaleDateString('de-DE')])});
+ const csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='Spanisch_Lernmodule_Ergebnisse_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove()}
 function decode(){
  const raw=$('codes').value,found=new Map();
  raw.split(/\n/).forEach((ln,li,all)=>{const re=/\b([A-Za-z]\d)-([0-2]+)-([0-3]+)-(\d{2})\b/g;let x;while((x=re.exec(ln))){
   const v=ln.slice(0,x.index).match(/von\s+([^:]{1,40}?)\s*:\s*$/i);const name=v?v[1].trim():'';
   found.set(name?name.toLowerCase()+'|'+x[1].toUpperCase():x[0].toUpperCase(),{c:x[0].toUpperCase(),name})}});
  const list=[...found.values()].sort((a,b)=>a.c.slice(0,2).localeCompare(b.c.slice(0,2))||a.name.localeCompare(b.name,'de'));
+ const added=mAdd(list);
  const rows=list.map(({c,name})=>{
   const x=c.match(/([A-Z]\d)-([0-2]+)-([0-3]+)-(\d{2})/),m=x&&MODS.find(q=>q.pre===x[1]);
   if(!m||x[2].length!==m.st.length||x[3].length!==m.bil.length||sum(x[2]+x[3])!==+x[4])return `<tr><td>${esc(name)}</td><td>${esc(c)}</td><td colspan="3">Code ungültig (Tippfehler oder alter Code)</td></tr>`;
@@ -1950,7 +1981,7 @@ function decode(){
   const cmp=m.bil.map((b,i)=>{const r=b[2].every(id=>st[m.st.findIndex(s=>s.id===id)]==='2'),v=+bl[i];return v?`${v}${v===3&&!r?' (Ergebnis offen)':v===1&&r?' (besser als gedacht)':''}`:'–'}).join(' · ');
   return `<tr><td>${esc(name)}</td><td>${esc(x[0])}</td><td>${esc(m.unit)}</td><td>${stations}</td><td>${cmp}</td></tr>`;
  });
- $('dec').innerHTML=rows.length?`<p class="small">${rows.length} Code(s) gefunden. Hat jemand mehrfach gesendet, zählt die letzte Nachricht.</p>`+`<table><thead><tr><th>Name</th><th>Code</th><th>Modul</th><th>Stationen</th><th>Selbsteinschätzung</th></tr></thead><tbody>${rows.join('')}</tbody></table>`:'';
+ $('dec').innerHTML=rows.length?`<p class="small">${rows.length} Code(s) gefunden, ${added} davon neu oder besser in der Sammelmappe gespeichert. Hat jemand mehrfach gesendet, zählt die letzte Nachricht.</p>`+`<table><thead><tr><th>Name</th><th>Code</th><th>Modul</th><th>Stationen</th><th>Selbsteinschätzung</th></tr></thead><tbody>${rows.join('')}</tbody></table>`:'';
 }
 
 /* ---------- Routing und Ereignisse ---------- */
@@ -1958,7 +1989,7 @@ function route(){
  const m=byId(location.hash.slice(1));
  if(cur){$('ov').classList.remove('on');document.body.style.overflow='';cur=null}
  $('hub').hidden=!!m;$('mod').hidden=!m;
- if(m){M=m;S=load(m);SEL=null;renderMod()}else{M=S=null;renderHub()}
+ if(m){M=m;S=load(m);SEL=null;renderMod();renderMappe()}else{M=S=null;renderHub()}
  window.scrollTo(0,0);
 }
 document.addEventListener('click',e=>{
@@ -1986,6 +2017,10 @@ document.addEventListener('click',e=>{
   case 'resetno':$('resetq').hidden=true;break;
   case 'resetyes':SEL=null;ST[M.id]=S=blank(M);save(M);$('resetq').hidden=true;renderMod();break;
   case 'decode':decode();break;
+  case 'mcsv':mCSV();break;
+  case 'mclear':$('mclearq').hidden=false;break;
+  case 'mclearno':$('mclearq').hidden=true;break;
+  case 'mclearyes':mSave({});$('mclearq').hidden=true;renderMappe();break;
  }
 });
 document.addEventListener('keydown',e=>{
