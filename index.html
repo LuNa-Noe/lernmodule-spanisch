@@ -290,10 +290,13 @@ button,.btn{border-radius:999px;border-width:2px}
   </div>
   <div class="box">
     <h2>Tu código – Dein Code</h2>
-    <p>Dein Fortschritt bleibt nur in diesem Browser. Schreib den Code in dein Heft oder schick ihn deiner Lehrerin in Teams.</p>
+    <p>Dein Fortschritt bleibt nur in diesem Browser. Schick deinen Code deiner Lehrerin in Teams.</p>
     <div class="codeout" id="code"></div>
+    <label for="codename" class="small" style="display:block;margin-top:8px"><b>Dein Name</b> (steht nur in deiner Teams-Nachricht)</label>
+    <input type="text" id="codename" autocomplete="given-name" style="max-width:320px">
     <div class="actions">
-      <button id="copycode">Code kopieren</button>
+      <button class="pri" id="shareteams">📤 An Lehrerin senden (Teams)</button>
+      <button id="copycode">Nachricht kopieren</button>
       <button id="reset">Alles löschen</button>
     </div>
     <div id="resetq" hidden>
@@ -310,8 +313,8 @@ button,.btn{border-radius:999px;border-width:2px}
   <div class="two">
     <div>
       <h3>Codes auswerten</h3>
-      <p>Codes der Schüler*innen einfügen, einer pro Zeile. Codes aus allen Modulen können gemischt werden.</p>
-      <textarea id="codes" style="min-height:140px" placeholder="U6-22100210-3321-47"></textarea>
+      <p>Markieren Sie in Teams die Nachrichten mit den Codes, kopieren Sie sie und fügen Sie alles hier ein. Die Seite findet die Codes und Namen selbst, auch zwischen anderem Text. Codes aus allen Modulen können gemischt sein.</p>
+      <textarea id="codes" style="min-height:140px" placeholder="Spanisch-Code (Unidad 6) von Ana: U6-22100210-3321-47"></textarea>
       <div class="actions"><button class="pri" id="decode">Auswerten</button></div>
       <div class="scroll" id="dec"></div>
       <p class="small">✓ Control bestanden (≥ 80 %), · geübt, – offen. E1 = Text mit allen Häkchen und Mindestwortzahl abgegeben (nur Vollständigkeit; die Sprache bewerten Sie selbst). Selbsteinschätzung: 1 unsicher, 2 teilweise, 3 sicher.</p>
@@ -1859,12 +1862,13 @@ function renderMod(){
  renderHeroProgress();
  $('lines').innerHTML=Object.keys(LINES).filter(k=>M.st.some(s=>s.l===k)).map(k=>`<div class="lineb"><h3><span class="pill" style="background:${LCOL[k]}">${k}</span>${LINES[k][0]} <span class="de" style="font-weight:400">${LINES[k][1]}</span></h3>${M.st.filter(s=>s.l===k).map(s=>{const v=lvl(s.id);return `<button class="st" data-id="${s.id}"><span><span class="code">${s.id}</span>${esc(s.t)} <span class="de">– ${esc(s.de)}</span></span><span class="stamp s${v}">${v===2?(s.write?'entregado':'¡Sello!'):v===1?'geübt':'offen'}</span></button>`}).join('')}</div>`).join('');
  $('bil').innerHTML=M.bil.map((b,i)=>`<div><span><b>${esc(b[0])}</b><br><span class="de">${esc(b[1])}</span></span><span class="faces" role="group" aria-label="${esc(b[1])}">${['unsicher','teilweise','sicher'].map((f,j)=>`<button data-b="${i}" data-v="${j+1}" aria-pressed="${S.bil[i]===j+1}">${f}</button>`).join('')}</span></div>`).join('');
- $('code').textContent=makeCode();
+ $('code').textContent=makeCode();{const f=$('codename');if(f&&!f.value)try{f.value=localStorage.getItem('lm-name')||''}catch(e){}}
  $('tmod').textContent=`${M.unit} · ${M.t}`;
  $('tstations').innerHTML=M.st.map(s=>`<b>${s.id}</b> ${esc(s.t)}`).join(' · ');
  renderPuzzle();FRESH=null;
 }
 const sum=d=>[...d].reduce((t,c,i)=>t+(+c)*(i+3),7)%97;
+function codeMsg(){const n=($('codename').value||'').trim().replace(/[:\n]/g,' ');try{localStorage.setItem('lm-name',n)}catch(e){}return `Spanisch-Code (${M.unit})${n?' von '+n:''}: ${makeCode()}`}
 function makeCode(){const a=M.st.map(s=>lvl(s.id)).join(''),b=S.bil.join('');return `${M.pre}-${a}-${b}-${String(sum(a+b)).padStart(2,'0')}`}
 
 /* ---------- Station ---------- */
@@ -1933,15 +1937,20 @@ function renderWrite(){
 
 /* ---------- Lehrkraft ---------- */
 function decode(){
- const rows=$('codes').value.split(/\n/).map(x=>x.trim()).filter(Boolean).map(c=>{
-  const x=c.toUpperCase().match(/([A-Z]\d)-([0-2]+)-([0-3]+)-(\d{2})/),m=x&&MODS.find(q=>q.pre===x[1]);
-  if(!m||x[2].length!==m.st.length||x[3].length!==m.bil.length||sum(x[2]+x[3])!==+x[4])return `<tr><td>${esc(c)}</td><td colspan="3">Code ungültig (Tippfehler?)</td></tr>`;
+ const raw=$('codes').value,found=new Map();
+ raw.split(/\n/).forEach((ln,li,all)=>{const re=/\b([A-Za-z]\d)-([0-2]+)-([0-3]+)-(\d{2})\b/g;let x;while((x=re.exec(ln))){
+  const v=ln.slice(0,x.index).match(/von\s+([^:]{1,40}?)\s*:\s*$/i);const name=v?v[1].trim():'';
+  found.set(name?name.toLowerCase()+'|'+x[1].toUpperCase():x[0].toUpperCase(),{c:x[0].toUpperCase(),name})}});
+ const list=[...found.values()].sort((a,b)=>a.c.slice(0,2).localeCompare(b.c.slice(0,2))||a.name.localeCompare(b.name,'de'));
+ const rows=list.map(({c,name})=>{
+  const x=c.match(/([A-Z]\d)-([0-2]+)-([0-3]+)-(\d{2})/),m=x&&MODS.find(q=>q.pre===x[1]);
+  if(!m||x[2].length!==m.st.length||x[3].length!==m.bil.length||sum(x[2]+x[3])!==+x[4])return `<tr><td>${esc(name)}</td><td>${esc(c)}</td><td colspan="3">Code ungültig (Tippfehler oder alter Code)</td></tr>`;
   const st=[...x[2]],bl=[...x[3]];
   const stations=m.st.map((s,i)=>`${s.id} ${st[i]==='2'?'✓':st[i]==='1'?'·':'–'}`).join('  ');
   const cmp=m.bil.map((b,i)=>{const r=b[2].every(id=>st[m.st.findIndex(s=>s.id===id)]==='2'),v=+bl[i];return v?`${v}${v===3&&!r?' (Ergebnis offen)':v===1&&r?' (besser als gedacht)':''}`:'–'}).join(' · ');
-  return `<tr><td>${esc(x[0])}</td><td>${esc(m.unit)}</td><td>${stations}</td><td>${cmp}</td></tr>`;
+  return `<tr><td>${esc(name)}</td><td>${esc(x[0])}</td><td>${esc(m.unit)}</td><td>${stations}</td><td>${cmp}</td></tr>`;
  });
- $('dec').innerHTML=rows.length?`<table><thead><tr><th>Code</th><th>Modul</th><th>Stationen</th><th>Selbsteinschätzung</th></tr></thead><tbody>${rows.join('')}</tbody></table>`:'';
+ $('dec').innerHTML=rows.length?`<p class="small">${rows.length} Code(s) gefunden. Hat jemand mehrfach gesendet, zählt die letzte Nachricht.</p>`+`<table><thead><tr><th>Name</th><th>Code</th><th>Modul</th><th>Stationen</th><th>Selbsteinschätzung</th></tr></thead><tbody>${rows.join('')}</tbody></table>`:'';
 }
 
 /* ---------- Routing und Ereignisse ---------- */
@@ -1968,7 +1977,11 @@ document.addEventListener('click',e=>{
    if(w>=min&&all){const isNew=lvl(cur.id)<2;up(cur.id,2);if(isNew){FRESH=cur.id;confetti()}$('res').innerHTML=`<div class="result ok win">${isNew?`<span class="win-piece fly">${pieceSVG(M.st.indexOf(cur))}</span>`:''}<span>¡Entregado! Dein Text ist abgegeben${isNew?' und du hast ein Puzzleteil gewonnen':''}. Kopier ihn und schick ihn in Teams – du bekommst Rückmeldung zur Sprache.</span></div>`}
    else $('res').innerHTML=`<div class="result ko">Noch nicht fertig: ${w<min?`es fehlen ${min-w} Wörter`:''}${w<min&&!all?' und ':''}${!all?'nicht alle Punkte der Checkliste sind abgehakt':''}.</div>`;break}
   case 'copytxt':navigator.clipboard.writeText(S.txt).then(()=>{$('res').innerHTML='<div class="result ok">Text kopiert.</div>'},()=>{$('res').innerHTML='<div class="result ko">Kopieren hat nicht geklappt. Markiere den Text und kopiere ihn selbst.</div>'});break;
-  case 'copycode':navigator.clipboard.writeText(makeCode()).then(()=>$('copymsg').textContent='Code kopiert.',()=>$('copymsg').textContent='Kopieren nicht möglich – schreib den Code ab.');break;
+  case 'copycode':navigator.clipboard.writeText(codeMsg()).then(()=>$('copymsg').textContent='Nachricht kopiert. Füge sie in Teams in den Chat mit deiner Lehrerin ein.',()=>$('copymsg').textContent='Kopieren nicht möglich – schreib den Code ab.');break;
+  case 'shareteams':{const t=codeMsg();if(!$('codename').value.trim()){$('copymsg').textContent='Schreib bitte zuerst deinen Namen ins Feld.';$('codename').focus();break}
+   if(navigator.share)navigator.share({text:t}).then(()=>$('copymsg').textContent='Gesendet? Prüfe in Teams, ob die Nachricht angekommen ist.',()=>{});
+   else{navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{});window.open('https://teams.microsoft.com/share?href='+encodeURIComponent(location.href.split('#')[0])+'&msgText='+encodeURIComponent(t),'_blank','noopener');$('copymsg').textContent='Teams öffnet sich. Wähle deine Lehrerin aus und sende. (Die Nachricht ist auch kopiert.)'}
+   break}
   case 'reset':$('resetq').hidden=false;break;
   case 'resetno':$('resetq').hidden=true;break;
   case 'resetyes':SEL=null;ST[M.id]=S=blank(M);save(M);$('resetq').hidden=true;renderMod();break;
